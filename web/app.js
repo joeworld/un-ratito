@@ -1,0 +1,238 @@
+/* Un ratito: interfaz local, audio neuronal y práctica contextual. */
+(() => {
+  'use strict';
+  const data=window.PHRASE_DATA, core=window.Ratito;
+  const $=selector=>document.querySelector(selector);
+  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const categories=new Map(data.categories.map(c=>[c.id,c]));
+  const entries=new Map(data.entries.map(e=>[e.id,e]));
+  const isNative=Boolean(window.webkit?.messageHandlers?.desktop && window.NATIVE_STATE);
+  const canRecord=Boolean(isNative && window.NATIVE_CAPABILITIES?.recording);
+  let initialWarning='';
+  function readState(){
+    if(isNative) return window.NATIVE_STATE;
+    try{return JSON.parse(localStorage.getItem('un-ratito-v1')||'{}');}
+    catch(_){initialWarning='No se pudo leer el progreso anterior de este navegador.';return {};}
+  }
+  let state=core.cleanState(readState());
+  // La antigua preferencia global se sustituye por una consulta voluntaria en cada frase.
+  state.showEnglish=false;
+  let englishRevealed=false,phraseOpenTimer;
+  let view='today',page=1,query='',category='',date=core.dateKey();
+  let detailIds=[],detailIndex=0,detailTab='understand',returnFocus,toastTimer;
+  let practiceIndex=0,practiceMode='context',practiceRevealed=false,practiceAnswer='';
+  let recordRequest=null,recordClock=null,recordSeconds=0,recordStage='idle';
+  let lastSpeed='natural',playingId=null;
+  const main=$('#main'),detail=$('#detail'),audio=new Audio();
+  audio.preload='none';
+  function native(message){
+    if(!isNative) return false;
+    try{window.webkit.messageHandlers.desktop.postMessage(JSON.stringify(message));return true;}
+    catch(_){return false;}
+  }
+  function announce(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true;},3800);}
+  window.nativeSaveResult=success=>{$('#save-error').hidden=success;};
+  function save(){
+    if(isNative){if(!native({type:'state',state}))window.nativeSaveResult(false);}
+    else{try{localStorage.setItem('un-ratito-v1',JSON.stringify(state));window.nativeSaveResult(true);}catch(_){window.nativeSaveResult(false);}}
+  }
+  function levelControl(){
+    return `<div class="level-control"><label for="level-select">Tu nivel</label><select id="level-select" aria-label="Elegir nivel"><option value="" ${!state.level?'selected':''}>Todos · ${data.entries.length} frases</option>${data.levels.map(level=>`<option value="${level}" ${state.level===level?'selected':''}>${level} · ${data.counts[level]} frases</option>`).join('')}</select><button class="dictionary-launch" data-dictionary-open aria-label="Abrir diccionario" title="Diccionario en español">Aa</button></div>`;
+  }
+  const daily=()=>core.daily(core.rotation(data,state.level),state.startDate,date);
+  const activeEntry=()=>entries.get(detailIds[detailIndex]);
+  const practiceEntry=()=>{
+    const pool=core.rotation(data,state.level);
+    return pool[(core.ordinal(date)+practiceIndex)%pool.length];
+  };
+  function phraseRow(entry,index){
+    const learned=state.learned.includes(entry.id);
+    return `<li><button class="phrase-button ${learned?'is-learned':''}" data-phrase="${entry.id}" aria-label="${escape(entry.phrase)}${learned?' · Ya la entiendo':''}"><span class="phrase-number" aria-hidden="true">${String(index).padStart(2,'0')}</span><span class="phrase-copy"><span class="phrase-text">${escape(entry.phrase)}</span><span class="phrase-topic"><b class="inline-level">${entry.level}</b> ${escape(categories.get(entry.category).name)}${state.saved.includes(entry.id)?' · Guardada':''}</span></span><span class="phrase-arrow" aria-hidden="true">${learned?'✓':'›'}</span></button></li>`;
+  }
+  function renderHome(){
+    const items=daily(),known=items.filter(e=>state.learned.includes(e.id)).length;
+    const formatted=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'short'}).format(new Date());
+    main.innerHTML=`<section class="home"><div class="topline"><span class="eyebrow">ESPAÑOL DE AQUÍ</span><button class="icon-button info-button" id="show-about" aria-label="Cómo funciona Un ratito">i</button></div><div class="intro"><div><h1>Un ratito, cada día.</h1><p class="subheading">Escúchalo. Entiéndelo. Hazlo tuyo.</p></div><span class="small-sun" aria-hidden="true">☀</span></div>${levelControl()}<div class="today-label"><time datetime="${date}">${escape(formatted)}</time><span class="day-badge">5 frases para hoy</span></div><ol class="daily-list">${items.map((e,i)=>phraseRow(e,i+1)).join('')}</ol><div class="progress-area"><div class="progress-top"><span>${known===items.length?'Un poquito más tuyas.':`${known} de ${items.length} · ya las entiendo`}</span><div class="progress-dots" aria-hidden="true">${items.map(e=>`<span class="${state.learned.includes(e.id)?'done':''}"></span>`).join('')}</div></div><p class="little-note">Toca una frase para explorarla y escucharla.</p></div></section>`;
+  }
+  function filtered(){return core.filter(data.entries,{query,category,level:state.level,saved:view==='saved'?state.saved:null});}
+  function renderLibrary(){
+    const saved=view==='saved';
+    main.innerHTML=`<section class="library"><div class="page-header"><h1>${saved?'Para volver.':'La biblioteca.'}</h1><span class="nav-icon" aria-hidden="true">${saved?'♡':'▤'}</span></div><p class="collection-count">${saved?'Las frases que quieres tener cerca.':`${data.entries.length.toLocaleString('es-ES')} expresiones. De A1 a C2.`}</p>${levelControl()}<div class="library-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Una frase, palabra o matiz…" aria-label="Buscar expresiones" autocomplete="off" value="${escape(query)}"></label><select id="category" aria-label="Filtrar por tema"><option value="">Todos los temas</option>${data.categories.map(c=>`<option value="${c.id}" ${c.id===category?'selected':''}>${escape(c.name)}</option>`).join('')}</select></div><div id="results"></div></section>`;
+    renderResults();
+  }
+  function renderResults(){
+    const result=core.paginate(filtered(),page);page=result.page;
+    if(!result.total){
+      const empty=view==='saved'&&!state.saved.length;
+      $('#results').innerHTML=`<div class="empty"><div class="empty-symbol" aria-hidden="true">${empty?'♡':'⌕'}</div><h2>${empty?'Un rincón para tus favoritas.':'No hay coincidencias.'}</h2><p>${empty?'Abre una frase y pulsa «Guardar». La tendrás aquí cuando quieras volver.':'Prueba con otra palabra, tema o nivel.'}</p><button class="primary" data-action="${empty?'browse':'clear'}">${empty?'Explorar la biblioteca':'Quitar filtros'}</button></div>`;return;
+    }
+    $('#results').innerHTML=`<p class="result-meta" role="status">${result.total} ${result.total===1?'expresión':'expresiones'}</p><ol class="daily-list" start="${(page-1)*20+1}">${result.items.map((e,i)=>phraseRow(e,(page-1)*20+i+1)).join('')}</ol><div class="pagination" aria-label="Páginas de expresiones"><button data-action="previous-page" aria-label="Página anterior" ${page===1?'disabled':''}>←</button><span>Página ${page} de ${result.totalPages}</span><button data-action="next-page" aria-label="Página siguiente" ${page===result.totalPages?'disabled':''}>→</button></div>`;
+  }
+  function renderPractice(){
+    const entry=practiceEntry();
+    main.innerHTML=`<section class="library practice-page"><div class="page-header"><h1>Ahora, tú.</h1><span class="nav-icon" aria-hidden="true">✎</span></div><p class="collection-count">De reconocer una frase a saber usarla.</p>${levelControl()}<div class="segmented" aria-label="Tipo de práctica"><button data-practice-mode="context" aria-pressed="${practiceMode==='context'}">En contexto</button><button data-practice-mode="listen" aria-pressed="${practiceMode==='listen'}">Escucha y escribe</button></div><article class="practice-card"><div class="eyebrow">${entry.level} · ${escape(categories.get(entry.category).name)}</div><h2>${practiceMode==='context'?'¿Cómo lo dirías?':'Afina el oído.'}</h2>${practiceMode==='context'?`<p class="practice-situation">${escape(entry.usage)}</p><p class="context-hint">Intención: ${escape(entry.meaning)}</p>`:'<p class="practice-situation">Escucha la frase sin mirar el texto. Después escribe lo que has entendido.</p><div class="audio-buttons"><button class="primary" data-practice-audio="natural">▶ Escuchar</button><button class="secondary" data-practice-audio="slow">Despacio</button></div><p id="listen-status" class="audio-status" role="status">Voz neuronal de España · sin conexión</p>'}<label class="answer-label" for="practice-answer">${practiceMode==='context'?'Tu propuesta':'Lo que has oído'}</label><textarea id="practice-answer" rows="3" placeholder="Escribe aquí…">${escape(practiceAnswer)}</textarea><button class="primary full-width" data-action="reveal-practice">${practiceMode==='context'?'Ver una opción natural':'Comprobar lo que he oído'}</button><div id="practice-result" ${practiceRevealed?'':'hidden'}></div></article><button class="text-button full-width" data-action="next-practice">Probar con otra frase →</button></section>`;
+    if(practiceRevealed)renderPracticeAnswer();
+  }
+  function renderPracticeAnswer(){
+    const entry=practiceEntry();
+    const result=$('#practice-result');
+    let comparison='Puede haber varias respuestas válidas. Compara la intención y el registro de tu propuesta.';
+    if(practiceMode==='listen'){
+      const check=core.compareWords(entry.phrase,practiceAnswer);
+      comparison=check.exact?'Has reconocido todas las palabras. Repítela ahora imitando el ritmo.':`Compara tu respuesta con la frase y vuelve a escuchar los grupos que te hayan costado. Se ignoran tildes y puntuación en esta comprobación.`;
+    }
+    result.hidden=false;
+    result.innerHTML=`<h3>Una forma de decirlo</h3><p class="practice-solution">${escape(entry.phrase)}</p><p>${escape(comparison)}</p>${entry.nuance?`<p class="practice-nuance">${escape(entry.nuance)}</p>`:''}<button class="secondary full-width" data-action="practice-detail">Explorar y practicar en voz alta</button>`;
+  }
+  function render(){
+    const scroll=main.scrollTop;
+    if(view==='today')renderHome();else if(view==='practice')renderPractice();else renderLibrary();
+    document.querySelectorAll('[data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+    $('#saved-count').textContent=state.saved.length||'';main.scrollTop=scroll;
+  }
+  function changeView(next){stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
+  function detailPanel(entry){
+    if(detailTab==='understand')return `<p class="meaning">${escape(entry.meaning)}</p><button class="english-reveal" id="reveal-english" aria-expanded="${englishRevealed}" aria-controls="phrase-english">${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span></button><div id="phrase-english" class="english-translation" ${englishRevealed?'':'hidden'}><span class="section-label">SIGNIFICADO EN INGLÉS</span><p lang="en">${escape(entry.english)}</p></div><section class="usage-section"><h3>Cuándo y cómo usarla</h3><p>${escape(entry.usage)}</p></section><section class="conversation" aria-label="Ejemplo de conversación"><h3>En una conversación</h3>${entry.dialogue.map(line=>`<p>${escape(line)}</p>`).join('')}</section>`;
+    if(detailTab==='use')return `<section class="usage-section"><span class="section-label">EN QUÉ FIJARTE</span><h3 class="focus-title">${escape(entry.focus)}</h3><p>${escape(entry.nuance||entry.usage)}</p></section>${entry.alternative?`<section class="alternative"><h3>Otra forma de decirlo</h3><p class="alternative-phrase">${escape(entry.alternative)}</p><p class="tiny-note">Elige la versión que encaje con la confianza y la situación.</p></section>`:''}<section class="transfer-exercise"><h3>Llévala a tu vida</h3><p>Piensa en una situación parecida de tu casa, tu trabajo o tus amigos. Di la frase adaptándola a esa situación.</p><button class="secondary full-width" data-detail-tab="pronounce">Ensayarla en voz alta →</button></section>`;
+    return `<section class="phonetics"><span class="section-label">TRANSCRIPCIÓN FONÉTICA ORIENTATIVA</span><p class="ipa" lang="es">[${escape(entry.ipa)}]</p><p class="tiny-note">ˈ señala el acento principal: la siguiente vocal es tónica. ˌ indica un apoyo secundario. Guía automática de pronunciación peninsular, con variaciones según la persona y el contexto.</p><details><summary>Cómo leer los signos</summary><p class="tiny-note">θ: z de «zapato» · x: j de «jamón» · ɲ: ñ de «niño» · ʝ: y de «yo» · ɾ: r de «cara» · r: rr de «perro». β, ð y ɣ representan las formas suaves de b, d y g. Por ejemplo, [kˈasa] lleva el acento en «ca».</p></details><details><summary>Claves para pronunciarla</summary><ul>${entry.pronunciationTips.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></details></section><section class="oral-practice"><h3>Escucha. Repite. Compárate.</h3><p>Graba hasta 30 segundos. Escúchate y comprueba qué palabras reconoce el ordenador.</p><div class="record-buttons"><button class="primary" id="start-recording" ${canRecord?'':'disabled'}>● Grabar mi voz</button><button class="secondary" id="stop-recording" disabled>Terminar</button></div><p id="record-status" class="audio-status" role="status">${canRecord?'La grabación y el análisis se quedan en este ordenador.':(isNative?'La práctica oral no está disponible. Abre Un ratito con «abrir.sh» y comprueba el modelo local.':'El micrófono está disponible en la ventana de escritorio de Un ratito.')}</p><div id="record-result"></div><p class="tiny-note">La comparación es orientativa: reconoce palabras; no puntúa el acento ni todos los sonidos. Las tomas temporales se eliminan al terminar el análisis o al cerrar.</p></section>`;
+  }
+  function renderDetail(){
+    const entry=activeEntry();if(!entry)return;
+    const saved=state.saved.includes(entry.id),learned=state.learned.includes(entry.id);
+    $('#detail-content').innerHTML=`<div class="sheet-bar"><span class="detail-category">${escape(categories.get(entry.category).name)}</span><div class="sheet-tools"><button class="dictionary-launch" data-dictionary-open aria-label="Abrir diccionario" title="Diccionario en español">Aa</button><button class="icon-button" data-close="detail" aria-label="Cerrar explicación">×</button></div></div><h2 id="detail-title" tabindex="-1">${escape(entry.phrase)}</h2><p class="word-hint">Selecciona una palabra para ver qué significa.</p><div class="detail-tags"><span class="level-badge">${entry.level}</span><span class="detail-register">${entry.register==='Ambos'?'Formal e informal':escape(entry.register)}</span></div><div class="audio-toolbar" aria-label="Pronunciación de la frase"><div class="audio-buttons"><button class="audio-play" data-audio="natural" aria-label="Escuchar pronunciación natural">▶ Natural</button><button data-audio="slow" aria-label="Escuchar pronunciación lenta">Despacio</button><button data-audio="repeat" aria-label="Repetir pronunciación">↻ Repetir</button><button data-action="stop-audio" aria-label="Detener audio">■</button></div><p id="speech-status" class="audio-status" role="status">Voz neuronal · español de España · sin conexión</p></div><div class="detail-tabs" role="tablist" aria-label="Aprender esta frase">${[['understand','Entender'],['pronounce','Pronunciar'],['use','Usarla']].map(([key,label])=>`<button role="tab" data-detail-tab="${key}" aria-selected="${detailTab===key}" aria-controls="detail-panel" id="tab-${key}">${label}</button>`).join('')}</div><div id="detail-panel" role="tabpanel" aria-labelledby="tab-${detailTab}">${detailPanel(entry)}</div><div class="detail-actions"><button class="secondary" id="toggle-save" aria-pressed="${saved}">${saved?'♥ Guardada':'♡ Guardar'}</button><button class="primary" id="toggle-learned" aria-pressed="${learned}">${learned?'✓ Ya la entiendo':'Ya la entiendo'}</button></div><div class="detail-navigation"><button data-action="previous-phrase" ${detailIndex===0?'disabled':''}>← Anterior</button><span>${detailIndex+1} de ${detailIds.length}</span><button data-action="next-phrase" ${detailIndex===detailIds.length-1?'disabled':''}>Siguiente →</button></div>`;
+  }
+  function openPhrase(id,ids){
+    stopMedia();detailIds=ids||(view==='today'?daily():core.paginate(filtered(),page).items).map(e=>e.id);
+    detailIndex=detailIds.indexOf(id);if(detailIndex<0)return;
+    englishRevealed=false;detailTab='understand';returnFocus=document.activeElement;renderDetail();detail.showModal();detail.scrollTop=0;$('#detail-title').focus({preventScroll:true});
+  }
+  function toggle(key){
+    const id=activeEntry().id,exists=state[key].includes(id);
+    state[key]=exists?state[key].filter(item=>item!==id):[...state[key],id];save();
+    const button=$(key==='saved'?'#toggle-save':'#toggle-learned');button.setAttribute('aria-pressed',String(!exists));
+    button.textContent=key==='saved'?(exists?'♡ Guardar':'♥ Guardada'):(exists?'Ya la entiendo':'✓ Ya la entiendo');render();
+  }
+  function nextPhrase(direction){
+    const next=detailIndex+direction;if(next<0||next>=detailIds.length)return;
+    stopMedia();englishRevealed=false;detailIndex=next;renderDetail();detail.scrollTop=0;$('#detail-title').focus({preventScroll:true});
+  }
+  function audioStatus(text){for(const selector of ['#speech-status','#listen-status'])if($(selector))$(selector).textContent=text;}
+  function stopAudio(){audio.pause();audio.currentTime=0;playingId=null;audioStatus('Voz neuronal · español de España · sin conexión');}
+  function play(entry,speed){
+    cancelRecording();document.querySelectorAll('audio').forEach(item=>item.pause());lastSpeed=speed==='repeat'?lastSpeed:speed;playingId=entry.id;
+    audio.pause();audio.src=entry.audio[lastSpeed];audio.currentTime=0;
+    audioStatus(lastSpeed==='slow'?'Preparando la versión lenta…':'Preparando la pronunciación…');
+    audio.play().then(()=>audioStatus(lastSpeed==='slow'?'Escuchando despacio…':'Escuchando a ritmo natural…')).catch(()=>{if(playingId===entry.id)audioStatus('No se ha podido reproducir el audio. Comprueba la salida de sonido y vuelve a intentarlo.');});
+  }
+  audio.addEventListener('ended',()=>{playingId=null;audioStatus('Puedes repetirla tantas veces como quieras.');});
+  audio.addEventListener('error',()=>{if(playingId!==null)audioStatus('No se pudo abrir el audio local. Vuelve a intentarlo o revisa la instalación.');});
+  function cancelRecording(){
+    if(recordRequest)native({type:'record-cancel',request:recordRequest});
+    if(['starting','recording','analysing'].includes(recordStage)&&$('#record-status'))$('#record-status').textContent='Grabación cancelada. Puedes volver a intentarlo.';
+    recordRequest=null;recordStage='idle';clearInterval(recordClock);recordClock=null;
+    if($('#start-recording'))$('#start-recording').disabled=!canRecord;
+    if($('#stop-recording'))$('#stop-recording').disabled=true;
+  }
+  function stopMedia(){stopAudio();cancelRecording();document.querySelectorAll('audio').forEach(item=>item.pause());}
+  function startRecording(){
+    if(!canRecord)return;stopAudio();document.querySelectorAll('audio').forEach(item=>item.pause());cancelRecording();$('#record-result').innerHTML='';
+    recordRequest=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;recordStage='starting';
+    $('#start-recording').disabled=true;$('#record-status').textContent='Abriendo el micrófono…';
+    if(!native({type:'record-start',id:activeEntry().id,request:recordRequest})){
+      cancelRecording();$('#record-status').textContent='No se pudo abrir el micrófono.';
+    }
+  }
+  window.onNativeMessage=message=>{
+    if(message.type!=='recording'||message.request!==recordRequest||!detail.open||message.id!==activeEntry()?.id)return;
+    const status=$('#record-status');if(!status)return;
+    recordStage=message.stage;
+    if(message.stage==='recording'){
+      recordSeconds=0;status.textContent='● Grabando · 0 / 30 s';$('#stop-recording').disabled=false;
+      clearInterval(recordClock);recordClock=setInterval(()=>{recordSeconds++;status.textContent=`● Grabando · ${Math.min(recordSeconds,30)} / 30 s`;},1000);
+    }else if(message.stage==='analysing'){
+      clearInterval(recordClock);status.textContent='Reconociendo tu voz en este ordenador…';$('#stop-recording').disabled=true;
+    }else{
+      clearInterval(recordClock);$('#start-recording').disabled=false;$('#stop-recording').disabled=true;
+      if(message.stage==='error'){status.textContent=message.message;return;}
+      if(message.stage==='result'){
+        const result=message.comparison;status.textContent=`${result.matched} de ${result.total} palabras coinciden · ${message.duration} s`;
+        $('#record-result').innerHTML=`<div class="recognition-result"><h4>El ordenador ha entendido</h4><p class="transcript">${escape(message.transcript||'No se han reconocido palabras.')}</p><div class="word-comparison">${result.words.map(w=>`<span class="${w.matched?'word-matched':'word-unclear'}">${escape(w.word)}</span>`).join(' ')}</div><p>${escape(result.message)}</p>${message.rhythm?`<p>${escape(message.rhythm)}</p>`:''}<label class="section-label">ESCUCHAR MI GRABACIÓN</label><audio controls preload="metadata" src="${escape(message.recording)}" aria-label="Mi grabación"></audio></div>`;
+      }
+    }
+  };
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');if(!button||button.disabled)return;
+    if(button.dataset.view)return changeView(button.dataset.view);
+    if(button.dataset.close)return $(`#${button.dataset.close}`).close();
+    if(button.dataset.phrase){
+      clearTimeout(phraseOpenTimer);
+      const open=()=>{
+        const selection=window.getSelection();
+        if(!button.isConnected||detail.open||$('#dictionary').open)return;
+        if(selection&&!selection.isCollapsed&&button.contains(selection.anchorNode))return;
+        openPhrase(Number(button.dataset.phrase));
+      };
+      // Un doble clic selecciona la palabra; Enter y el clic sencillo abren la frase.
+      if(event.detail===0)open();
+      else if(event.detail===1)phraseOpenTimer=setTimeout(open,300);
+      return;
+    }
+    if(button.dataset.audio)return play(activeEntry(),button.dataset.audio);
+    if(button.dataset.practiceAudio)return play(practiceEntry(),button.dataset.practiceAudio);
+    if(button.dataset.detailTab){stopMedia();detailTab=button.dataset.detailTab;renderDetail();$(`#tab-${detailTab}`).focus();return;}
+    if(button.dataset.practiceMode){stopMedia();practiceMode=button.dataset.practiceMode;practiceRevealed=false;practiceAnswer='';renderPractice();return;}
+    if(button.id==='show-about')return $('#about').showModal();
+    if(button.id==='reveal-english'){englishRevealed=!englishRevealed;$('#phrase-english').hidden=!englishRevealed;button.setAttribute('aria-expanded',String(englishRevealed));button.innerHTML=`${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span>`;return;}
+    if(button.id==='retry-save')return save();
+    if(button.id==='toggle-save')return toggle('saved');
+    if(button.id==='toggle-learned')return toggle('learned');
+    if(button.id==='start-recording')return startRecording();
+    if(button.id==='stop-recording'){native({type:'record-stop',request:recordRequest});button.disabled=true;return;}
+    switch(button.dataset.action){
+      case 'stop-audio':return stopAudio();
+      case 'next-phrase':return nextPhrase(1);
+      case 'previous-phrase':return nextPhrase(-1);
+      case 'browse':return changeView('library');
+      case 'clear':query='';category='';state.level='';page=1;save();renderLibrary();return $('#search').focus();
+      case 'next-page':page++;break;
+      case 'previous-page':page--;break;
+      case 'reveal-practice':practiceAnswer=$('#practice-answer').value;practiceRevealed=true;return renderPracticeAnswer();
+      case 'next-practice':stopMedia();practiceIndex++;practiceRevealed=false;practiceAnswer='';renderPractice();main.scrollTop=0;return;
+      case 'practice-detail':return openPhrase(practiceEntry().id,[practiceEntry().id]);
+      default:return;
+    }
+    renderResults();main.scrollTop=0;$('#search').focus({preventScroll:true});
+  });
+  document.addEventListener('input',event=>{
+    if(event.target.id==='search'){query=event.target.value;page=1;renderResults();}
+    if(event.target.id==='practice-answer')practiceAnswer=event.target.value;
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.id==='category'){category=event.target.value;page=1;renderResults();}
+    if(event.target.id==='level-select'){stopMedia();state.level=event.target.value;page=1;practiceIndex=0;practiceAnswer='';practiceRevealed=false;save();render();main.scrollTop=0;$('#level-select').focus();}
+  });
+  document.addEventListener('keydown',event=>{
+    if(!detail.open||event.shiftKey||$('#dictionary').open||['INPUT','TEXTAREA','AUDIO'].includes(event.target.tagName))return;
+    if(event.target.getAttribute('role')==='tab'&&(event.key==='ArrowRight'||event.key==='ArrowLeft')){
+      event.preventDefault();const tabs=['understand','pronounce','use'];const shift=event.key==='ArrowRight'?1:-1;
+      stopMedia();detailTab=tabs[(tabs.indexOf(detailTab)+shift+3)%3];renderDetail();$(`#tab-${detailTab}`).focus();return;
+    }
+    if(event.key==='ArrowRight'){event.preventDefault();nextPhrase(1);}
+    if(event.key==='ArrowLeft'){event.preventDefault();nextPhrase(-1);}
+  });
+  detail.addEventListener('close',()=>{
+    stopMedia();const id=Number(returnFocus?.dataset?.phrase);const target=document.querySelector(`[data-phrase="${id}"]`);
+    if(target)target.focus({preventScroll:true});else document.querySelector(`[data-view="${view}"]`).focus();
+  });
+  for(const dialog of document.querySelectorAll('dialog:not(#dictionary)'))dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+  });
+  function checkDay(){const current=core.dateKey();if(current===date)return;date=current;if(view==='today')render();announce('Un nuevo día. Ya tienes otras cinco frases.');}
+  setInterval(checkDay,15000);window.addEventListener('focus',checkDay);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
+  window.addEventListener('beforeunload',stopMedia);
+  if(!isNative)$('#storage-description').textContent='Esta vista guarda tu progreso en este navegador, por separado de la aplicación de escritorio. El audio funciona sin internet; la grabación y su análisis están en la ventana de escritorio.';
+  render();save();
+  if(window.NATIVE_WARNING||initialWarning){$('#initial-warning').textContent=window.NATIVE_WARNING||initialWarning;$('#initial-warning').hidden=false;}
+})();

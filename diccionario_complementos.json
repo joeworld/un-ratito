@@ -1,0 +1,263 @@
+{
+  "desconectar": {
+    "sense": [
+      "Verbo",
+      "Dejar de prestar atención al trabajo o a las preocupaciones para descansar. También, separar un aparato de la corriente o interrumpir una conexión.",
+      ""
+    ],
+    "forms": [
+      "desconecto",
+      "desconectas",
+      "desconecta",
+      "desconectamos",
+      "desconectáis",
+      "desconectan",
+      "desconectado",
+      "desconectada",
+      "desconectados",
+      "desconectadas",
+      "desconectando"
+    ]
+  },
+  "rellenar": {
+    "sense": [
+      "Verbo",
+      "Llenar los espacios vacíos de algo. Por ejemplo, escribir los datos que pide un formulario o poner una mezcla dentro de un alimento.",
+      ""
+    ],
+    "forms": [
+      "relleno",
+      "rellenas",
+      "rellena",
+      "rellenamos",
+      "rellenáis",
+      "rellenan",
+      "rellenado",
+      "rellenada",
+      "rellenados",
+      "rellenadas",
+      "rellenando"
+    ]
+  },
+  "repasar": {
+    "sense": [
+      "Verbo",
+      "Volver a mirar, leer o practicar algo para recordarlo mejor o comprobar que está bien.",
+      ""
+    ],
+    "forms": [
+      "repaso",
+      "repasas",
+      "repasa",
+      "repasamos",
+      "repasáis",
+      "repasan",
+      "repasado",
+      "repasada",
+      "repasados",
+      "repasadas",
+      "repasando"
+    ]
+  },
+  "soltura": {
+    "sense": [
+      "Sustantivo femenino",
+      "Facilidad y naturalidad al hacer algo, sin mostrar mucha dificultad o nervios. Hablar con soltura es expresarse de forma fluida.",
+      ""
+    ],
+    "forms": [
+      "solturas"
+    ]
+  },
+  "wifi": {
+    "sense": [
+      "Sustantivo masculino o femenino",
+      "Sistema que permite conectar dispositivos a una red sin cables. En la vida diaria, suele referirse a la conexión inalámbrica a internet.",
+      ""
+    ],
+    "forms": [
+      "wifis"
+    ]
+  },
+  "reiniciar": {
+    "sense": [
+      "Verbo",
+      "Empezar de nuevo algo que se había detenido. En informática, apagar y volver a arrancar un dispositivo o programa.",
+      ""
+    ],
+    "forms": [
+      "reinicio",
+      "reinicias",
+      "reinicia",
+      "reiniciamos",
+      "reiniciáis",
+      "reinician",
+      "reinicie",
+      "reinicies",
+      "reiniciemos",
+      "reiniciéis",
+      "reinicien",
+      "reiniciado",
+      "reiniciada",
+      "reiniciados",
+      "reiniciadas",
+      "reiniciando"
+    ]
+  },
+  "madrugón": {
+    "sense": [
+      "Sustantivo masculino",
+      "El hecho de levantarse mucho más temprano de lo habitual, especialmente cuando cuesta hacerlo.",
+      "coloquial"
+    ],
+    "forms": [
+      "madrugones"
+    ]
+  },
+  "retomar": {
+    "sense": [
+      "Verbo",
+      "Continuar una actividad, una conversación o un tema que se había dejado por un tiempo.",
+      ""
+    ],
+    "forms": [
+      "retomo",
+      "retomas",
+      "retoma",
+      "retomamos",
+      "retomáis",
+      "retoman",
+      "retomado",
+      "retomada",
+      "retomados",
+      "retomadas",
+      "retomando"
+    ]
+  },
+  "decepcionar": {
+    "sense": [
+      "Verbo",
+      "Causar tristeza o desilusión porque algo o alguien no cumple lo que se esperaba.",
+      ""
+    ],
+    "forms": [
+      "decepciono",
+      "decepcionas",
+      "decepciona",
+      "decepcionamos",
+      "decepcionáis",
+      "decepcionan",
+      "decepcionado",
+      "decepcionada",
+      "decepcionados",
+      "decepcionadas",
+      "decepcionando"
+    ]
+  },
+  "reformular": {
+    "sense": [
+      "Verbo",
+      "Expresar de otra manera una idea, una pregunta o una propuesta, para aclararla o cambiar su enfoque.",
+      ""
+    ],
+    "forms": [
+      "reformulo",
+      "reformulas",
+      "reformula",
+      "reformulamos",
+      "reformuláis",
+      "reformulan",
+      "reformulado",
+      "reformulada",
+      "reformulados",
+      "reformuladas",
+      "reformulando"
+    ]
+  },
+  "posteriori": {
+    "sense": [
+      "Elemento de la expresión «a posteriori»",
+      "Se usa en «a posteriori»: después de que ocurra algo, cuando ya se conoce el resultado. Por ejemplo, valorar una decisión a posteriori.",
+      "La expresión completa es «a posteriori». La palabra aislada no se usa así en español."
+    ],
+    "forms": []
+  },
+  "suspense": {
+    "sense": [
+      "Sustantivo masculino",
+      "Tensión o curiosidad por saber qué va a pasar, especialmente ante una situación cuyo final se desconoce.",
+      ""
+    ],
+    "forms": []
+  },
+  "competitividad": {
+    "sense": [
+      "Sustantivo femenino",
+      "Capacidad para competir y obtener buenos resultados frente a otros. También puede referirse al deseo intenso de ganar o de superar a los demás.",
+      ""
+    ],
+    "forms": []
+  },
+  "turnar": {
+    "sense": [
+      "Verbo",
+      "Hacer algo por turnos. En «turnarse», varias personas se alternan para hacer una tarea: una la hace primero y otra después.",
+      ""
+    ],
+    "forms": [
+      "turnarse",
+      "turno",
+      "turnas",
+      "turna",
+      "turnamos",
+      "turnáis",
+      "turnan",
+      "turnado",
+      "turnada",
+      "turnados",
+      "turnadas",
+      "turnando"
+    ]
+  },
+  "posicionar": {
+    "sense": [
+      "Verbo",
+      "Situar algo en un lugar o darle una posición. En «posicionarse», expresar qué postura se adopta ante un asunto.",
+      ""
+    ],
+    "forms": [
+      "posicionarse",
+      "posiciono",
+      "posicionas",
+      "posiciona",
+      "posicionamos",
+      "posicionáis",
+      "posicionan",
+      "posicionado",
+      "posicionada",
+      "posicionados",
+      "posicionadas",
+      "posicionando"
+    ]
+  },
+  "restar": {
+    "sense": [
+      "Verbo",
+      "Quitar una cantidad de otra. También, reducir algo, como su importancia, su valor o su fuerza: «restarle importancia» es considerar que algo importa menos.",
+      ""
+    ],
+    "forms": [
+      "resto",
+      "restas",
+      "resta",
+      "restamos",
+      "restáis",
+      "restan",
+      "restado",
+      "restada",
+      "restados",
+      "restadas",
+      "restando"
+    ]
+  }
+}

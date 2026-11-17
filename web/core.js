@@ -1,0 +1,77 @@
+(function (root) {
+  'use strict';
+  const DAY = 86400000;
+  const normalize = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
+  function dateKey(date = new Date()) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+  function ordinal(key) {
+    if (typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return NaN;
+    const [y, m, d] = key.split('-').map(Number);
+    const date = new Date(0);
+    date.setUTCFullYear(y, m - 1, d);
+    date.setUTCHours(0, 0, 0, 0);
+    return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d
+      ? date.getTime() / DAY : NaN;
+  }
+  function cleanState(value, today = dateKey()) {
+    const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    const ids = list => Array.isArray(list) ? [...new Set(list.filter(id => Number.isInteger(id) && id >= 1 && id <= 1100))] : [];
+    return {version: 2, startDate: Number.isFinite(ordinal(source.startDate)) ? source.startDate : today,
+      saved: ids(source.saved), learned: ids(source.learned),
+      level: ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(source.level) ? source.level : '',
+      showEnglish: source.showEnglish === true};
+  }
+  function shuffle(items, seed) {
+    const result = [...items];
+    let value = seed >>> 0;
+    for (let i = result.length - 1; i > 0; i--) {
+      value = (Math.imul(value, 1664525) + 1013904223) >>> 0;
+      const j = value % (i + 1);
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+  function rotation(data, level = '') {
+    const categories = shuffle(data.categories, 1087);
+    const groups = categories.map((category, i) => shuffle(data.entries.filter(e => e.category === category.id && (!level || e.level === level)), 8713 + i * 127));
+    const sequence = [];
+    for (let round = 0; round < Math.max(0, ...groups.map(group => group.length)); round++) {
+      for (const group of groups) if (group[round]) sequence.push(group[round]);
+    }
+    return sequence;
+  }
+  function daily(sequence, startDate, today = dateKey()) {
+    if (!sequence.length) return [];
+    const difference = ordinal(today) - ordinal(startDate);
+    const day = Number.isFinite(difference) ? Math.max(0, difference) : 0;
+    const offset = (day * 5) % sequence.length;
+    return Array.from({length: Math.min(5, sequence.length)}, (_, i) => sequence[(offset + i) % sequence.length]);
+  }
+  function filter(entries, {query = '', category = '', saved = null, level = ''} = {}) {
+    const words = normalize(query).split(/\s+/).filter(Boolean);
+    return entries.filter(entry => (!category || entry.category === category) && (!level || entry.level === level)
+      && (!saved || saved.includes(entry.id))
+      && words.every(word => normalize(`${entry.phrase} ${entry.meaning} ${entry.english || ''} ${entry.focus || ''}`).includes(word)));
+  }
+  function compareWords(expected, actual) {
+    const words = text => String(text).toLocaleLowerCase('es').replace(/ñ/g,'~').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/~/g,'ñ').replace(/[^a-zñ0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+    const target = words(expected), heard = words(actual);
+    const matrix = Array.from({length: target.length + 1}, () => Array(heard.length + 1).fill(0));
+    for (let i = 0; i <= target.length; i++) matrix[i][0] = i;
+    for (let j = 0; j <= heard.length; j++) matrix[0][j] = j;
+    for (let i = 1; i <= target.length; i++) for (let j = 1; j <= heard.length; j++)
+      matrix[i][j] = Math.min(matrix[i-1][j]+1, matrix[i][j-1]+1, matrix[i-1][j-1]+(target[i-1]===heard[j-1]?0:1));
+    const differences = matrix[target.length][heard.length];
+    return {exact: differences === 0, differences, total: target.length,
+      similarity: target.length ? Math.max(0, Math.round(100 * (1 - differences / target.length))) : 0};
+  }
+  function paginate(entries, page = 1, size = 20) {
+    const totalPages = Math.max(1, Math.ceil(entries.length / size));
+    const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
+    return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
+  }
+  const api = {normalize, dateKey, ordinal, cleanState, rotation, daily, filter, paginate, compareWords, shuffle};
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Ratito = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

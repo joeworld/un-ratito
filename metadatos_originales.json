@@ -1,0 +1,5002 @@
+[
+  {
+    "id": 1,
+    "level": "A1",
+    "english": "How's it going?",
+    "register": "Ambos",
+    "usage": "Al saludar a alguien o preguntar cómo ha ido una actividad.",
+    "focus": "Pregunta breve con qué tal.",
+    "nuance": "También sirve para preguntar por una experiencia: «¿Qué tal el viaje?».",
+    "alternative": "¿Cómo estás?"
+  },
+  {
+    "id": 2,
+    "level": "A1",
+    "english": "Hi there.",
+    "register": "Informal",
+    "usage": "Al entrar en una tienda o saludar de manera cercana.",
+    "focus": "Saludo abreviado de buenos días o buenas tardes.",
+    "nuance": "Es habitual en tiendas y bares. En una presentación muy formal conviene «Buenos días» o «Buenas tardes».",
+    "alternative": "Hola."
+  },
+  {
+    "id": 3,
+    "level": "A1",
+    "english": "How's everything going?",
+    "register": "Ambos",
+    "usage": "Al interesarte por la vida de una persona conocida.",
+    "focus": "Ir para preguntar por la evolución de algo.",
+    "nuance": null,
+    "alternative": "¿Qué tal todo?"
+  },
+  {
+    "id": 4,
+    "level": "B1",
+    "english": "Getting by.",
+    "register": "Informal",
+    "usage": "Al responder con poco entusiasmo a una pregunta sobre tu estado.",
+    "focus": "Gerundio como respuesta independiente.",
+    "nuance": "Suele comunicar que sigues adelante sin estar especialmente bien; el tono puede ser resignado.",
+    "alternative": "Voy tirando."
+  },
+  {
+    "id": 5,
+    "level": "A2",
+    "english": "I'm happy to see you.",
+    "register": "Ambos",
+    "usage": "Al reencontrarte con alguien a quien aprecias.",
+    "focus": "Alegrarse de más infinitivo.",
+    "nuance": null,
+    "alternative": "¡Qué alegría verte!"
+  },
+  {
+    "id": 6,
+    "level": "A2",
+    "english": "Long time no see.",
+    "register": "Ambos",
+    "usage": "Al encontrarte con alguien después de una larga ausencia.",
+    "focus": "Exclamación con cuánto tiempo sin más infinitivo.",
+    "nuance": "Funciona como exclamación aunque no lleve un verbo conjugado.",
+    "alternative": "¡Cuánto tiempo!"
+  },
+  {
+    "id": 7,
+    "level": "A1",
+    "english": "See you later.",
+    "register": "Ambos",
+    "usage": "Al despedirte en una tienda, en la calle o de una persona conocida.",
+    "focus": "Fórmula habitual de despedida.",
+    "nuance": "No promete un encuentro posterior: también se usa al despedirse de alguien a quien quizá no vuelvas a ver.",
+    "alternative": null
+  },
+  {
+    "id": 8,
+    "level": "A1",
+    "english": "See you.",
+    "register": "Informal",
+    "usage": "Al despedirte de amigos o compañeros.",
+    "focus": "Presente con sentido de futuro.",
+    "nuance": null,
+    "alternative": "Hasta luego."
+  },
+  {
+    "id": 9,
+    "level": "B1",
+    "english": "Hope it goes well.",
+    "register": "Ambos",
+    "usage": "Al despedir a alguien que va a hacer algo importante.",
+    "focus": "Deseo con que más presente de subjuntivo.",
+    "nuance": "El deseo puede referirse al día en general o a una actividad concreta.",
+    "alternative": "Que te vaya bien."
+  },
+  {
+    "id": 10,
+    "level": "A1",
+    "english": "You too.",
+    "register": "Ambos",
+    "usage": "Al responder a un buen deseo, como que tengas buen día.",
+    "focus": "Respuesta que devuelve un deseo.",
+    "nuance": "Tiene sentido cuando devuelves un deseo que también se aplica a la otra persona.",
+    "alternative": null
+  },
+  {
+    "id": 11,
+    "level": "A1",
+    "english": "Please.",
+    "register": "Ambos",
+    "usage": "Al pedir un favor o algo que necesitas.",
+    "focus": "Fórmula básica de cortesía.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 12,
+    "level": "A1",
+    "english": "Thank you very much.",
+    "register": "Ambos",
+    "usage": "Al agradecer una ayuda, un regalo o una atención.",
+    "focus": "Agradecimiento con intensificador.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 13,
+    "level": "A1",
+    "english": "You're welcome.",
+    "register": "Ambos",
+    "usage": "Al responder después de que alguien te dé las gracias.",
+    "focus": "Respuesta convencional al agradecimiento.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 14,
+    "level": "A1",
+    "english": "Excuse me.",
+    "register": "Ambos",
+    "usage": "Al llamar la atención de alguien o disculparte por una molestia pequeña.",
+    "focus": "Imperativo usado para pedir atención o disculpas.",
+    "nuance": "«Perdona» trata de tú. Con usted se dice «Perdone».",
+    "alternative": null
+  },
+  {
+    "id": 15,
+    "level": "A1",
+    "english": "I'm sorry.",
+    "register": "Ambos",
+    "usage": "Al disculparte por un error o mostrar comprensión ante una mala noticia.",
+    "focus": "Sentir para expresar disculpa o pesar.",
+    "nuance": "Sirve tanto para asumir un error como para mostrar empatía ante una desgracia ajena.",
+    "alternative": null
+  },
+  {
+    "id": 16,
+    "level": "A2",
+    "english": "It's all right.",
+    "register": "Ambos",
+    "usage": "Al tranquilizar a quien se disculpa por una pequeña molestia.",
+    "focus": "Negación con no y nada.",
+    "nuance": null,
+    "alternative": "No te preocupes."
+  },
+  {
+    "id": 17,
+    "level": "A1",
+    "english": "OK.",
+    "register": "Informal",
+    "usage": "Al aceptar un plan o confirmar que has entendido.",
+    "focus": "Marcador de aceptación muy habitual en España.",
+    "nuance": "Una entonación cálida expresa acuerdo; muy seco puede sonar impaciente.",
+    "alternative": null
+  },
+  {
+    "id": 18,
+    "level": "A1",
+    "english": "Agreed.",
+    "register": "Ambos",
+    "usage": "Al aceptar una propuesta, también en el trabajo.",
+    "focus": "Fórmula neutra de acuerdo.",
+    "nuance": null,
+    "alternative": "Vale."
+  },
+  {
+    "id": 19,
+    "level": "A1",
+    "english": "Of course.",
+    "register": "Ambos",
+    "usage": "Al aceptar algo con seguridad o entusiasmo.",
+    "focus": "Refuerzo afirmativo con claro que.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 20,
+    "level": "A2",
+    "english": "No idea.",
+    "register": "Informal",
+    "usage": "Al reconocer entre conocidos que no sabes una respuesta.",
+    "focus": "Respuesta negativa sin verbo expreso.",
+    "nuance": "Es breve y coloquial. Para atender a un cliente, «No lo sé, pero lo consulto» resulta más atento.",
+    "alternative": "No tengo ni idea."
+  },
+  {
+    "id": 21,
+    "level": "A2",
+    "english": "I'm not sure about it.",
+    "register": "Ambos",
+    "usage": "Al expresar dudas sobre una decisión o una explicación.",
+    "focus": "Tener claro más objeto directo.",
+    "nuance": null,
+    "alternative": "No estoy seguro."
+  },
+  {
+    "id": 22,
+    "level": "A2",
+    "english": "It depends.",
+    "register": "Ambos",
+    "usage": "Al explicar que tu respuesta cambia según las circunstancias.",
+    "focus": "Depender como respuesta y depender de.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 23,
+    "level": "A1",
+    "english": "What did you say?",
+    "register": "Ambos",
+    "usage": "Al pedir que repitan algo que no has oído bien.",
+    "focus": "Interrogación para reparar una conversación.",
+    "nuance": "Con tono suave pide repetición; con tono brusco puede expresar enfado o incredulidad.",
+    "alternative": "Perdona, ¿puedes repetirlo?"
+  },
+  {
+    "id": 24,
+    "level": "A1",
+    "english": "Can you speak more slowly?",
+    "register": "Ambos",
+    "usage": "Al pedir a tu interlocutor un ritmo más fácil de seguir.",
+    "focus": "Poder más infinitivo para pedir algo.",
+    "nuance": null,
+    "alternative": "¿Puedes ir un poco más despacio?"
+  },
+  {
+    "id": 25,
+    "level": "A2",
+    "english": "What do you mean?",
+    "register": "Ambos",
+    "usage": "Al pedir que te aclaren el sentido de una idea.",
+    "focus": "Querer decir para preguntar por un significado.",
+    "nuance": "Puede pedir una aclaración o cuestionar lo dicho, según la entonación.",
+    "alternative": null
+  },
+  {
+    "id": 26,
+    "level": "A2",
+    "english": "Come in, make yourself at home.",
+    "register": "Ambos",
+    "usage": "Al recibir a una visita y hacer que se sienta bienvenida.",
+    "focus": "Imperativo de pasar y fórmula de acogida.",
+    "nuance": "Es una fórmula de hospitalidad, no una afirmación literal sobre la propiedad de la vivienda.",
+    "alternative": "Pasa, ponte cómodo."
+  },
+  {
+    "id": 27,
+    "level": "A2",
+    "english": "Make yourself comfortable.",
+    "register": "Ambos",
+    "usage": "Al invitar a una visita a relajarse o sentarse.",
+    "focus": "Imperativo pronominal ponte y concordancia de cómodo.",
+    "nuance": "Se adapta a la persona: «cómoda», «cómodos» o «cómodas».",
+    "alternative": "Siéntete como en casa."
+  },
+  {
+    "id": 28,
+    "level": "A2",
+    "english": "Would you mind closing the door?",
+    "register": "Ambos",
+    "usage": "Al pedir que cierren una puerta sin dar una orden directa.",
+    "focus": "Importar más infinitivo en peticiones corteses.",
+    "nuance": "Responder «No, claro» significa que no te molesta cerrar la puerta y que aceptas hacerlo.",
+    "alternative": "¿Puedes cerrar la puerta, por favor?"
+  },
+  {
+    "id": 29,
+    "level": "A2",
+    "english": "We need to tidy up.",
+    "register": "Ambos",
+    "usage": "Al recordar a quienes viven contigo que hay cosas que ordenar.",
+    "focus": "Obligación impersonal con hay que.",
+    "nuance": null,
+    "alternative": "Tenemos que recoger un poco."
+  },
+  {
+    "id": 30,
+    "level": "B1",
+    "english": "There's stuff all over the place.",
+    "register": "Informal",
+    "usage": "Al quejarte de objetos desordenados que estorban en casa.",
+    "focus": "Locución por medio para objetos que estorban.",
+    "nuance": null,
+    "alternative": "Está todo por ahí tirado."
+  },
+  {
+    "id": 31,
+    "level": "A2",
+    "english": "I'm going to put a wash on.",
+    "register": "Ambos",
+    "usage": "Al anunciar una tarea doméstica y reunir la ropa sucia.",
+    "focus": "Ir a más infinitivo y poner la lavadora.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 32,
+    "level": "A2",
+    "english": "It's your turn to wash up.",
+    "register": "Ambos",
+    "usage": "Al repartir la limpieza de los platos después de comer.",
+    "focus": "Tocar más infinitivo para asignar turnos.",
+    "nuance": "Fregar suele aludir a los platos en este contexto; también puede ser limpiar el suelo con agua.",
+    "alternative": null
+  },
+  {
+    "id": 33,
+    "level": "A1",
+    "english": "Take out the rubbish, please.",
+    "register": "Ambos",
+    "usage": "Al pedir ayuda con una tarea doméstica concreta.",
+    "focus": "Imperativo afirmativo de sacar.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 34,
+    "level": "B1",
+    "english": "The bulb has blown.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué una lámpara no enciende.",
+    "focus": "Pretérito perfecto y fundirse para una avería.",
+    "nuance": "No es lo mismo que un corte eléctrico: aquí falla una bombilla concreta.",
+    "alternative": null
+  },
+  {
+    "id": 35,
+    "level": "A1",
+    "english": "There's no milk left.",
+    "register": "Ambos",
+    "usage": "Al comprobar lo que falta antes de desayunar o comprar.",
+    "focus": "Quedar para expresar cantidad disponible.",
+    "nuance": null,
+    "alternative": "Se ha acabado la leche."
+  },
+  {
+    "id": 36,
+    "level": "A1",
+    "english": "There's something in the fridge.",
+    "register": "Ambos",
+    "usage": "Al indicar que hay comida guardada para comer.",
+    "focus": "Hay para expresar existencia y algo indefinido.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 37,
+    "level": "B1",
+    "english": "I've left my keys behind.",
+    "register": "Ambos",
+    "usage": "Al explicar que has olvidado las llaves en otro lugar.",
+    "focus": "Dejarse algo para un olvido involuntario.",
+    "nuance": "«Me he dejado» destaca un olvido involuntario; «he dejado» puede ser una acción deliberada.",
+    "alternative": "Se me han olvidado las llaves."
+  },
+  {
+    "id": 38,
+    "level": "A2",
+    "english": "Have you locked the door?",
+    "register": "Ambos",
+    "usage": "Al salir de casa y comprobar que la puerta está cerrada.",
+    "focus": "Pretérito perfecto en una comprobación reciente.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 39,
+    "level": "A2",
+    "english": "The tap is dripping.",
+    "register": "Ambos",
+    "usage": "Al avisar de un problema de fontanería.",
+    "focus": "Presente para describir un fallo persistente.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 40,
+    "level": "B1",
+    "english": "The power has gone out.",
+    "register": "Ambos",
+    "usage": "Al explicar un corte de electricidad en casa.",
+    "focus": "Irse la luz como construcción de cambio.",
+    "nuance": null,
+    "alternative": "Nos hemos quedado sin luz."
+  },
+  {
+    "id": 41,
+    "level": "A2",
+    "english": "There's a draught.",
+    "register": "Ambos",
+    "usage": "Al notar aire que entra por puertas o ventanas.",
+    "focus": "Corriente con sentido de movimiento de aire.",
+    "nuance": "Aquí se habla de aire. En otros contextos, «corriente» también puede referirse a la electricidad.",
+    "alternative": null
+  },
+  {
+    "id": 42,
+    "level": "A1",
+    "english": "Put the heating on.",
+    "register": "Ambos",
+    "usage": "Al pedir que calienten la casa.",
+    "focus": "Imperativo irregular pon y vocabulario doméstico.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 43,
+    "level": "B1",
+    "english": "Rent is sky-high.",
+    "register": "Informal",
+    "usage": "Al comentar lo caro que resulta alquilar una vivienda.",
+    "focus": "Estar por las nubes para precios muy altos.",
+    "nuance": "La imagen expresa un precio excesivo, no una medida exacta.",
+    "alternative": "Los alquileres están carísimos."
+  },
+  {
+    "id": 44,
+    "level": "A2",
+    "english": "I'm looking for a room in a shared flat.",
+    "register": "Ambos",
+    "usage": "Al explicar qué vivienda buscas a una agencia o a conocidos.",
+    "focus": "Piso compartido y participio como adjetivo.",
+    "nuance": "En España se suele buscar «habitación en un piso compartido» cuando solo se alquila una parte de la vivienda.",
+    "alternative": "Busco habitación en un piso compartido."
+  },
+  {
+    "id": 45,
+    "level": "A2",
+    "english": "Bills are extra.",
+    "register": "Ambos",
+    "usage": "Al aclarar qué pagos no están incluidos en un alquiler.",
+    "focus": "Ir aparte para costes adicionales.",
+    "nuance": "Conviene preguntar cuáles son esos gastos: la frase no especifica qué conceptos se cobran aparte.",
+    "alternative": "Los gastos no están incluidos."
+  },
+  {
+    "id": 46,
+    "level": "A1",
+    "english": "We need to do the food shopping.",
+    "register": "Ambos",
+    "usage": "Al planificar la compra de alimentos y productos de casa.",
+    "focus": "Tener que más infinitivo para una necesidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 47,
+    "level": "A2",
+    "english": "I'm going to hang the washing out.",
+    "register": "Ambos",
+    "usage": "Al anunciar qué harás cuando termine la lavadora.",
+    "focus": "Tender y vocabulario del cuidado de la ropa.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 48,
+    "level": "A1",
+    "english": "Make your bed.",
+    "register": "Ambos",
+    "usage": "Al recordar una tarea de la mañana en casa.",
+    "focus": "Imperativo irregular haz.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 49,
+    "level": "A2",
+    "english": "I'm moving to another flat.",
+    "register": "Ambos",
+    "usage": "Al contar que vas a mudarte.",
+    "focus": "Cambiarse de más nombre.",
+    "nuance": null,
+    "alternative": "Me mudo."
+  },
+  {
+    "id": 50,
+    "level": "B1",
+    "english": "The place is getting too small for me.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué necesitas una vivienda más grande.",
+    "focus": "Quedársele pequeño algo a alguien.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 51,
+    "level": "B1",
+    "english": "How's your family?",
+    "register": "Ambos",
+    "usage": "Al interesarte por los familiares de alguien conocido.",
+    "focus": "Posesivo sustantivado los tuyos.",
+    "nuance": "«Los tuyos» suele referirse a la familia o a las personas más cercanas.",
+    "alternative": "¿Qué tal tu familia?"
+  },
+  {
+    "id": 52,
+    "level": "A2",
+    "english": "Give them my regards.",
+    "register": "Ambos",
+    "usage": "Al pedir que transmitan tu saludo a una persona ausente.",
+    "focus": "Imperativo con pronombre y de mi parte.",
+    "nuance": "«Dale» se usa para una persona; «dales», para varias.",
+    "alternative": "Salúdale de mi parte."
+  },
+  {
+    "id": 53,
+    "level": "A2",
+    "english": "Who do they take after?",
+    "register": "Ambos",
+    "usage": "Al comentar el parecido de un bebé o de un familiar.",
+    "focus": "Parecerse a y pregunta con a quién.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 54,
+    "level": "A2",
+    "english": "He's just like his dad.",
+    "register": "Informal",
+    "usage": "Al destacar el gran parecido de un niño con su padre.",
+    "focus": "Diminutivo intensificador en igualito.",
+    "nuance": "El diminutivo de «igualito» refuerza el parecido y puede expresar cariño.",
+    "alternative": "Es clavado a su padre."
+  },
+  {
+    "id": 55,
+    "level": "B1",
+    "english": "It runs in the family.",
+    "register": "Ambos",
+    "usage": "Al explicar que una cualidad se repite entre familiares.",
+    "focus": "Locución venir de familia.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 56,
+    "level": "A2",
+    "english": "We're a large family.",
+    "register": "Ambos",
+    "usage": "Al hablar del tamaño de tu familia.",
+    "focus": "Ser más grupo nominal para describir la familia.",
+    "nuance": "Puede ser una descripción cotidiana o referirse al reconocimiento administrativo de familia numerosa.",
+    "alternative": null
+  },
+  {
+    "id": 57,
+    "level": "A2",
+    "english": "We get on well.",
+    "register": "Ambos",
+    "usage": "Al describir una buena relación entre familiares o conocidos.",
+    "focus": "Llevarse bien para las relaciones personales.",
+    "nuance": null,
+    "alternative": "Tenemos buena relación."
+  },
+  {
+    "id": 58,
+    "level": "A2",
+    "english": "We're three years apart.",
+    "register": "Ambos",
+    "usage": "Al comparar tu edad con la de un hermano o una pareja.",
+    "focus": "Llevarse más cantidad de años.",
+    "nuance": "La frase indica la diferencia de edad, pero no dice quién es mayor.",
+    "alternative": null
+  },
+  {
+    "id": 59,
+    "level": "B1",
+    "english": "I'm keeping an eye on my mum.",
+    "register": "Ambos",
+    "usage": "Al explicar que estás atento a las necesidades de tu madre.",
+    "focus": "Estar pendiente de alguien.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 60,
+    "level": "B1",
+    "english": "We need to lend a hand.",
+    "register": "Ambos",
+    "usage": "Al animar a colaborar con una tarea familiar.",
+    "focus": "Echar una mano como expresión de ayuda.",
+    "nuance": null,
+    "alternative": "Tenemos que ayudar un poco."
+  },
+  {
+    "id": 61,
+    "level": "A2",
+    "english": "I'm going to pick up the children.",
+    "register": "Ambos",
+    "usage": "Al organizar la salida del colegio o el cuidado de los hijos.",
+    "focus": "Recoger a una persona y la a personal.",
+    "nuance": null,
+    "alternative": "Voy a buscar a los niños."
+  },
+  {
+    "id": 62,
+    "level": "A2",
+    "english": "It's my turn today.",
+    "register": "Ambos",
+    "usage": "Al repartir tareas o responsabilidades por días.",
+    "focus": "Duplicación enfática me y a mí.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 63,
+    "level": "A2",
+    "english": "We take turns.",
+    "register": "Ambos",
+    "usage": "Al explicar cómo repartís una responsabilidad.",
+    "focus": "Hacer turnos para organizar tareas compartidas.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 64,
+    "level": "B1",
+    "english": "They've grown up.",
+    "register": "Ambos",
+    "usage": "Al comentar que un niño ya actúa con más autonomía.",
+    "focus": "Hacerse más adjetivo para cambios graduales.",
+    "nuance": "Según el contexto, «hacerse mayor» puede ser crecer o envejecer; en el diálogo se habla de un niño que crece.",
+    "alternative": "Ya no es un niño."
+  },
+  {
+    "id": 65,
+    "level": "B2",
+    "english": "He's as lively as a youngster.",
+    "register": "Informal",
+    "usage": "Al elogiar la vitalidad de una persona adulta.",
+    "focus": "Estar hecho un más nombre con valor expresivo.",
+    "nuance": "Es un elogio coloquial de la energía, no una descripción de la edad real.",
+    "alternative": "Está como un chaval."
+  },
+  {
+    "id": 66,
+    "level": "B1",
+    "english": "He never sits still.",
+    "register": "Ambos",
+    "usage": "Al describir a una persona muy activa, especialmente un niño.",
+    "focus": "No parar quieto como combinación fija.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 67,
+    "level": "B1",
+    "english": "She has a strong personality.",
+    "register": "Ambos",
+    "usage": "Al comentar que alguien expresa sus deseos con firmeza.",
+    "focus": "Carácter como rasgo de personalidad.",
+    "nuance": "Puede reconocer firmeza o sugerir que alguien es difícil de tratar: el contexto decide.",
+    "alternative": null
+  },
+  {
+    "id": 68,
+    "level": "B2",
+    "english": "He's very set in his ways.",
+    "register": "Informal",
+    "usage": "Al describir con cierta cautela las costumbres particulares de alguien.",
+    "focus": "Posesivo suyo con significado valorativo.",
+    "nuance": "Puede expresar tolerancia o una crítica suave hacia una persona poco flexible.",
+    "alternative": null
+  },
+  {
+    "id": 69,
+    "level": "B1",
+    "english": "Everyone is the way they are.",
+    "register": "Ambos",
+    "usage": "Al aceptar diferencias de personalidad entre personas.",
+    "focus": "Cada uno y repetición de ser con valor de aceptación.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 70,
+    "level": "A2",
+    "english": "We'll talk it over at home.",
+    "register": "Ambos",
+    "usage": "Al posponer una decisión para consultarla con la familia.",
+    "focus": "Presente con valor futuro y pronombre lo.",
+    "nuance": null,
+    "alternative": "Lo comentamos en casa."
+  },
+  {
+    "id": 71,
+    "level": "A1",
+    "english": "We're all going to have lunch together.",
+    "register": "Ambos",
+    "usage": "Al proponer una comida en familia.",
+    "focus": "Ir a más infinitivo y todos juntos.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 72,
+    "level": "A2",
+    "english": "Family comes first.",
+    "register": "Ambos",
+    "usage": "Al explicar una decisión tomada por tus seres queridos.",
+    "focus": "Lo más adjetivo ordinal con valor de prioridad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 73,
+    "level": "B1",
+    "english": "How are you coping?",
+    "register": "Ambos",
+    "usage": "Al interesarte por cómo vive una familia una situación nueva o difícil.",
+    "focus": "Llevarlo para gestionar una experiencia.",
+    "nuance": "No pregunta cómo transportáis algo: «llevarlo» aquí significa vivir o afrontar una situación.",
+    "alternative": "¿Qué tal lo estáis llevando?"
+  },
+  {
+    "id": 74,
+    "level": "A2",
+    "english": "I miss you.",
+    "register": "Ambos",
+    "usage": "Al expresar afecto a alguien que está lejos.",
+    "focus": "Echar de menos a una persona.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 75,
+    "level": "A2",
+    "english": "Take good care of yourself.",
+    "register": "Ambos",
+    "usage": "Al despedirte de alguien con afecto.",
+    "focus": "Imperativo pronominal y mucho como intensificador.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 76,
+    "level": "B1",
+    "english": "What's new with you?",
+    "register": "Informal",
+    "usage": "Al retomar una conversación con un amigo.",
+    "focus": "Contarse como fórmula coloquial para pedir novedades.",
+    "nuance": null,
+    "alternative": "¿Qué hay de nuevo?"
+  },
+  {
+    "id": 77,
+    "level": "B1",
+    "english": "We need to catch up.",
+    "register": "Ambos",
+    "usage": "Al quedar con alguien a quien llevas tiempo sin ver.",
+    "focus": "Ponerse al día para compartir novedades.",
+    "nuance": null,
+    "alternative": "Tenemos que contarnos las novedades."
+  },
+  {
+    "id": 78,
+    "level": "A1",
+    "english": "Shall we get a drink?",
+    "register": "Ambos",
+    "usage": "Al proponer una pausa en un bar o una cafetería.",
+    "focus": "Presente interrogativo para hacer propuestas.",
+    "nuance": null,
+    "alternative": "¿Nos tomamos algo?"
+  },
+  {
+    "id": 79,
+    "level": "A1",
+    "english": "This one's on me.",
+    "register": "Ambos",
+    "usage": "Al ofrecerte a pagar la consumición de otra persona.",
+    "focus": "Invitar y sujeto yo al final para enfatizar.",
+    "nuance": "«Invitar» aquí significa pagar, no solo proponer que alguien venga.",
+    "alternative": "Hoy pago yo."
+  },
+  {
+    "id": 80,
+    "level": "A2",
+    "english": "The next one's on me.",
+    "register": "Informal",
+    "usage": "Al aceptar una invitación y ofrecerte a pagar otro día.",
+    "focus": "Elipsis del verbo en una respuesta breve.",
+    "nuance": "Se sobreentiende «La próxima vez pago yo».",
+    "alternative": "La siguiente la pago yo."
+  },
+  {
+    "id": 81,
+    "level": "A2",
+    "english": "Let's go halves.",
+    "register": "Ambos",
+    "usage": "Al acordar compartir un pago por igual.",
+    "focus": "A medias para repartir costes o cantidades.",
+    "nuance": null,
+    "alternative": "Lo pagamos a medias."
+  },
+  {
+    "id": 82,
+    "level": "B1",
+    "english": "You can count on me.",
+    "register": "Ambos",
+    "usage": "Al ofrecer ayuda o confirmar que participarás en un plan.",
+    "focus": "Contar con alguien e imperativo cuenta.",
+    "nuance": "Puede ofrecer ayuda o confirmar participación. La traducción depende del plan que se esté comentando.",
+    "alternative": "Puedes contar conmigo."
+  },
+  {
+    "id": 83,
+    "level": "B1",
+    "english": "That's what friends are for.",
+    "register": "Ambos",
+    "usage": "Al quitar importancia a un favor que te agradecen.",
+    "focus": "Eso para aludir a la ayuda prestada.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 84,
+    "level": "A2",
+    "english": "I like you.",
+    "register": "Ambos",
+    "usage": "Al decir a alguien que te gusta su manera de ser.",
+    "focus": "Caer bien frente a gustar.",
+    "nuance": "Expresa simpatía personal; por sí sola no indica atracción romántica.",
+    "alternative": null
+  },
+  {
+    "id": 85,
+    "level": "A2",
+    "english": "We have a lot in common.",
+    "register": "Ambos",
+    "usage": "Al hablar de afinidades con otra persona.",
+    "focus": "Tener en común y cantidad con mucho.",
+    "nuance": null,
+    "alternative": "Coincidimos en muchas cosas."
+  },
+  {
+    "id": 86,
+    "level": "A2",
+    "english": "She's trustworthy.",
+    "register": "Ambos",
+    "usage": "Al recomendar a alguien para un favor o una responsabilidad.",
+    "focus": "Ser de confianza para describir fiabilidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 87,
+    "level": "B2",
+    "english": "We're inseparable.",
+    "register": "Informal",
+    "usage": "Al describir una amistad muy estrecha.",
+    "focus": "Metáfora fija ser uña y carne.",
+    "nuance": "Describe mucha cercanía, especialmente entre amigos o familiares.",
+    "alternative": "Estamos siempre juntos."
+  },
+  {
+    "id": 88,
+    "level": "A2",
+    "english": "I have a great time with you.",
+    "register": "Ambos",
+    "usage": "Al expresar que disfrutas de la compañía de alguien.",
+    "focus": "Pasárselo bien y pronombre fijo lo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 89,
+    "level": "B2",
+    "english": "What an afternoon we've had!",
+    "register": "Informal",
+    "usage": "Al comentar una tarde memorable con quienes la han compartido.",
+    "focus": "Menudo como exclamativo valorativo.",
+    "nuance": "El tono y lo sucedido indican si la tarde ha sido estupenda, agotadora o desagradable.",
+    "alternative": null
+  },
+  {
+    "id": 90,
+    "level": "B1",
+    "english": "Don't be shy.",
+    "register": "Informal",
+    "usage": "Al animar a una visita o a un amigo a participar sin vergüenza.",
+    "focus": "Cortarse con sentido de sentirse cohibido.",
+    "nuance": "Con «cortarse» se habla de vergüenza o inhibición, no de hacerse una herida.",
+    "alternative": "No tengas vergüenza."
+  },
+  {
+    "id": 91,
+    "level": "B1",
+    "english": "Make yourself at home.",
+    "register": "Ambos",
+    "usage": "Al acoger a una visita y darle libertad para estar cómoda.",
+    "focus": "Imperativo irregular siéntete y comparación como.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 92,
+    "level": "A1",
+    "english": "I'll come with you.",
+    "register": "Ambos",
+    "usage": "Al ofrecer compañía para ir a algún lugar.",
+    "focus": "Presente para una decisión inmediata.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 93,
+    "level": "A2",
+    "english": "I'll give you a lift.",
+    "register": "Ambos",
+    "usage": "Al ofrecer llevar a alguien en coche.",
+    "focus": "Acercar a alguien como servicio de transporte.",
+    "nuance": "Suele implicar un favor en coche; el destino puede estar cerca o encajar en tu trayecto.",
+    "alternative": "Te llevo en coche."
+  },
+  {
+    "id": 94,
+    "level": "B1",
+    "english": "Let me know when you get there.",
+    "register": "Ambos",
+    "usage": "Al despedirte y pedir una confirmación de llegada.",
+    "focus": "Cuando más subjuntivo para una acción futura.",
+    "nuance": null,
+    "alternative": "Escríbeme al llegar."
+  },
+  {
+    "id": 95,
+    "level": "B1",
+    "english": "You don't need to bring anything.",
+    "register": "Ambos",
+    "usage": "Al responder a un invitado que pregunta qué llevar.",
+    "focus": "No hace falta que más subjuntivo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 96,
+    "level": "B1",
+    "english": "I owe you one.",
+    "register": "Informal",
+    "usage": "Al agradecer con confianza un favor y ofrecer reciprocidad.",
+    "focus": "Deber una con el favor sobrentendido.",
+    "nuance": "No establece una deuda económica; expresa agradecimiento por un favor.",
+    "alternative": "Te debo un favor."
+  },
+  {
+    "id": 97,
+    "level": "B1",
+    "english": "I'm so happy for you!",
+    "register": "Ambos",
+    "usage": "Al felicitar a alguien por una buena noticia.",
+    "focus": "Exclamativo cuánto y alegrarse por alguien.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 98,
+    "level": "B1",
+    "english": "I'm here for you.",
+    "register": "Ambos",
+    "usage": "Al ofrecer escucha o apoyo emocional.",
+    "focus": "Aquí más tener como fórmula de disponibilidad.",
+    "nuance": null,
+    "alternative": "Puedes contar conmigo."
+  },
+  {
+    "id": 99,
+    "level": "B1",
+    "english": "Let's keep in touch.",
+    "register": "Ambos",
+    "usage": "Al despedirte de alguien a quien verás menos.",
+    "focus": "Subjuntivo para una propuesta negativa compartida.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 100,
+    "level": "A2",
+    "english": "We should do this again.",
+    "register": "Ambos",
+    "usage": "Al terminar una comida o un plan que has disfrutado.",
+    "focus": "Hay que más infinitivo como propuesta entusiasta.",
+    "nuance": null,
+    "alternative": "Tenemos que repetir."
+  },
+  {
+    "id": 101,
+    "level": "A2",
+    "english": "How's work?",
+    "register": "Informal",
+    "usage": "Al preguntar a un amigo por su empleo.",
+    "focus": "Curro como equivalente coloquial de trabajo.",
+    "nuance": "«Curro» es coloquial. «Trabajo» sirve también en contextos más formales.",
+    "alternative": "¿Qué tal el trabajo?"
+  },
+  {
+    "id": 102,
+    "level": "B1",
+    "english": "I'm snowed under.",
+    "register": "Informal",
+    "usage": "Al explicar a un compañero de confianza que tienes muchas tareas.",
+    "focus": "Hasta arriba para expresar saturación.",
+    "nuance": null,
+    "alternative": "Tengo un montón de trabajo."
+  },
+  {
+    "id": 103,
+    "level": "B1",
+    "english": "I'm flat out.",
+    "register": "Informal",
+    "usage": "Al avisar de que estás trabajando con mucha intensidad.",
+    "focus": "Ir a tope como expresión de actividad intensa.",
+    "nuance": "Puede expresar mucha actividad, velocidad o capacidad máxima según el contexto.",
+    "alternative": "No paro."
+  },
+  {
+    "id": 104,
+    "level": "B2",
+    "english": "I can't keep up.",
+    "register": "Ambos",
+    "usage": "Al reconocer que el volumen de trabajo supera tu capacidad.",
+    "focus": "Locución negativa no dar abasto.",
+    "nuance": null,
+    "alternative": "No llego a todo."
+  },
+  {
+    "id": 105,
+    "level": "B1",
+    "english": "I'll get started on it.",
+    "register": "Ambos",
+    "usage": "Al aceptar una tarea y anunciar que vas a empezarla.",
+    "focus": "Ponerse con más nombre o pronombre.",
+    "nuance": null,
+    "alternative": "Ahora me pongo."
+  },
+  {
+    "id": 106,
+    "level": "B1",
+    "english": "I still need to do it.",
+    "register": "Ambos",
+    "usage": "Al reconocer que una tarea sigue sin terminar.",
+    "focus": "Tener más objeto y adjetivo pendiente.",
+    "nuance": null,
+    "alternative": "Todavía no lo he hecho."
+  },
+  {
+    "id": 107,
+    "level": "B1",
+    "english": "As soon as I can.",
+    "register": "Ambos",
+    "usage": "Al prometer que harás algo cuando tengas disponibilidad.",
+    "focus": "En cuanto más presente de subjuntivo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 108,
+    "level": "A2",
+    "english": "Let's leave it until tomorrow.",
+    "register": "Ambos",
+    "usage": "Al aplazar una tarea al día siguiente.",
+    "focus": "Dejar algo para más referencia temporal.",
+    "nuance": null,
+    "alternative": "Mañana seguimos."
+  },
+  {
+    "id": 109,
+    "level": "B1",
+    "english": "Let's take this one step at a time.",
+    "register": "Ambos",
+    "usage": "Al ordenar una conversación con varios problemas o asuntos.",
+    "focus": "Por partes para organizar el discurso.",
+    "nuance": null,
+    "alternative": "Vamos una cosa cada vez."
+  },
+  {
+    "id": 110,
+    "level": "B2",
+    "english": "Let's get to the point.",
+    "register": "Informal",
+    "usage": "Al pedir brevedad cuando hay poco tiempo para hablar.",
+    "focus": "Al grano como petición elíptica de concisión.",
+    "nuance": "Puede sonar brusco si se interrumpe a alguien. «Vamos al grano, si os parece» suaviza la petición.",
+    "alternative": "Vamos a lo importante."
+  },
+  {
+    "id": 111,
+    "level": "B1",
+    "english": "Where do we stand?",
+    "register": "Ambos",
+    "usage": "Al pedir una actualización sobre el avance de un proyecto.",
+    "focus": "Punto como fase dentro de un proceso.",
+    "nuance": null,
+    "alternative": "¿Cómo vamos con esto?"
+  },
+  {
+    "id": 112,
+    "level": "B1",
+    "english": "We need to get our act together.",
+    "register": "Informal",
+    "usage": "Al animar al equipo a trabajar con más energía.",
+    "focus": "Ponerse las pilas como metáfora de activación.",
+    "nuance": "Es habitual entre compañeros con confianza; como reproche puede sonar exigente.",
+    "alternative": "Hay que espabilar."
+  },
+  {
+    "id": 113,
+    "level": "B1",
+    "english": "We'll make it happen.",
+    "register": "Ambos",
+    "usage": "Al dar confianza ante un proyecto difícil.",
+    "focus": "Sacar adelante más objeto directo.",
+    "nuance": null,
+    "alternative": "Lo conseguimos."
+  },
+  {
+    "id": 114,
+    "level": "B1",
+    "english": "It looks promising.",
+    "register": "Informal",
+    "usage": "Al valorar positivamente una propuesta o un primer resultado.",
+    "focus": "Tener buena pinta para una impresión inicial.",
+    "nuance": "La valoración se basa en la apariencia o en una primera impresión, no en una comprobación completa.",
+    "alternative": "Pinta bien."
+  },
+  {
+    "id": 115,
+    "level": "B1",
+    "english": "This doesn't add up.",
+    "register": "Ambos",
+    "usage": "Al detectar datos o explicaciones que parecen incompatibles.",
+    "focus": "Cuadrar con sentido de resultar coherente.",
+    "nuance": null,
+    "alternative": "Aquí hay algo que no encaja."
+  },
+  {
+    "id": 116,
+    "level": "B2",
+    "english": "We need to rethink it.",
+    "register": "Informal",
+    "usage": "Al sugerir que una idea necesita más trabajo.",
+    "focus": "Darle una vuelta para reconsiderar o mejorar.",
+    "nuance": "En una conversación de trabajo significa reconsiderar una idea, no girar un objeto.",
+    "alternative": "Hay que pensarlo un poco más."
+  },
+  {
+    "id": 117,
+    "level": "B1",
+    "english": "I'll keep you updated.",
+    "register": "Ambos",
+    "usage": "Al comprometerte a comunicar novedades a un compañero.",
+    "focus": "Mantener a alguien al tanto.",
+    "nuance": null,
+    "alternative": "Te voy contando."
+  },
+  {
+    "id": 118,
+    "level": "A2",
+    "english": "I'll copy you in.",
+    "register": "Ambos",
+    "usage": "Al organizar quién recibirá un correo de trabajo.",
+    "focus": "Poner en copia y pronombre de persona.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 119,
+    "level": "A2",
+    "english": "That time works for me.",
+    "register": "Ambos",
+    "usage": "Al aceptar la hora propuesta para una reunión o una cita.",
+    "focus": "Venir bien para la conveniencia de un horario.",
+    "nuance": null,
+    "alternative": "A esa hora me va bien."
+  },
+  {
+    "id": 120,
+    "level": "A1",
+    "english": "I've got a meeting.",
+    "register": "Ambos",
+    "usage": "Al explicar tu disponibilidad durante la jornada laboral.",
+    "focus": "Tener más actividad programada.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 121,
+    "level": "B1",
+    "english": "I'm on sick leave.",
+    "register": "Ambos",
+    "usage": "Al explicar una ausencia laboral por motivos de salud.",
+    "focus": "Estar de baja como situación laboral temporal.",
+    "nuance": "En este contexto es una baja médica; no equivale a estar de vacaciones.",
+    "alternative": null
+  },
+  {
+    "id": 122,
+    "level": "A1",
+    "english": "I'm on holiday.",
+    "register": "Ambos",
+    "usage": "Al comunicar unos días de descanso del trabajo.",
+    "focus": "Estar de más nombre para una situación temporal.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 123,
+    "level": "A1",
+    "english": "I finish at six.",
+    "register": "Ambos",
+    "usage": "Al decir a qué hora termina tu jornada.",
+    "focus": "Salir más referencia horaria.",
+    "nuance": null,
+    "alternative": "Acabo a las seis."
+  },
+  {
+    "id": 124,
+    "level": "A2",
+    "english": "I work overtime.",
+    "register": "Ambos",
+    "usage": "Al explicar que trabajas más horas de las habituales.",
+    "focus": "Hacer horas extra como combinación laboral.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 125,
+    "level": "A1",
+    "english": "Good job.",
+    "register": "Ambos",
+    "usage": "Al felicitar a alguien por una tarea terminada.",
+    "focus": "Valoración breve con adjetivo antes del nombre.",
+    "nuance": null,
+    "alternative": "¡Bien hecho!"
+  },
+  {
+    "id": 126,
+    "level": "A1",
+    "english": "Are you new around here?",
+    "register": "Ambos",
+    "usage": "Al iniciar una conversación con alguien que no conoces del barrio.",
+    "focus": "Ser nuevo y localización aproximada por aquí.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 127,
+    "level": "A1",
+    "english": "I live just nearby.",
+    "register": "Ambos",
+    "usage": "Al explicar que tu casa está muy cerca.",
+    "focus": "Localización con aquí al lado.",
+    "nuance": null,
+    "alternative": "Vivo aquí cerca."
+  },
+  {
+    "id": 128,
+    "level": "A2",
+    "english": "It's just around the corner.",
+    "register": "Ambos",
+    "usage": "Al indicar dónde está un local cercano.",
+    "focus": "Locución espacial a la vuelta de la esquina.",
+    "nuance": "Puede ser una indicación literal o una manera aproximada de decir que algo está muy cerca.",
+    "alternative": null
+  },
+  {
+    "id": 129,
+    "level": "A1",
+    "english": "Is there a pharmacy nearby?",
+    "register": "Ambos",
+    "usage": "Al buscar un servicio en una zona que no conoces.",
+    "focus": "Hay interrogativo y adverbio cerca.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 130,
+    "level": "A1",
+    "english": "Keep going straight ahead.",
+    "register": "Ambos",
+    "usage": "Al dar indicaciones en la calle.",
+    "focus": "Imperativo irregular sigue y todo recto.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 131,
+    "level": "A1",
+    "english": "Turn right.",
+    "register": "Ambos",
+    "usage": "Al explicar un recorrido a pie o en vehículo.",
+    "focus": "Imperativo y dirección con a la derecha.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 132,
+    "level": "B1",
+    "english": "You can't miss it.",
+    "register": "Ambos",
+    "usage": "Al tranquilizar a quien busca un sitio fácil de identificar.",
+    "focus": "No tener pérdida como garantía de orientación.",
+    "nuance": null,
+    "alternative": "Es muy fácil de encontrar."
+  },
+  {
+    "id": 133,
+    "level": "A2",
+    "english": "I've got lost.",
+    "register": "Ambos",
+    "usage": "Al pedir ayuda para orientarte.",
+    "focus": "Perderse en pretérito perfecto.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 134,
+    "level": "A2",
+    "english": "Who's last in the queue?",
+    "register": "Ambos",
+    "usage": "Al llegar a una cola sin una fila claramente formada.",
+    "focus": "Último sustantivado para organizar una espera.",
+    "nuance": "Muy útil en comercios donde se guarda el turno sin formar una fila visible.",
+    "alternative": "¿Quién da la vez?"
+  },
+  {
+    "id": 135,
+    "level": "A2",
+    "english": "Save my place.",
+    "register": "Ambos",
+    "usage": "Al ausentarte brevemente de una cola o de un asiento.",
+    "focus": "Imperativo con pronombre enclítico me.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 136,
+    "level": "B1",
+    "english": "It's really lively.",
+    "register": "Ambos",
+    "usage": "Al describir una plaza, una calle o un bar con animación.",
+    "focus": "Ambiente para la vida social de un lugar.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 137,
+    "level": "A1",
+    "english": "It's a quiet neighbourhood.",
+    "register": "Ambos",
+    "usage": "Al describir la zona donde vives.",
+    "focus": "Ser más nombre y adjetivo descriptivo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 138,
+    "level": "B1",
+    "english": "We know each other by sight.",
+    "register": "Ambos",
+    "usage": "Al aclarar que reconoces a alguien sin tener trato cercano.",
+    "focus": "Conocerse de vista y reciprocidad.",
+    "nuance": "Reconocer a alguien de vista no implica conocer su nombre ni haber conversado con esa persona.",
+    "alternative": "Solo nos conocemos de vernos."
+  },
+  {
+    "id": 139,
+    "level": "A2",
+    "english": "Have they left you a parcel?",
+    "register": "Ambos",
+    "usage": "Al comprobar si alguien ha recibido un envío.",
+    "focus": "Pretérito perfecto con pronombre de destinatario.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 140,
+    "level": "A2",
+    "english": "The lift is out of order.",
+    "register": "Ambos",
+    "usage": "Al avisar de una avería en el edificio.",
+    "focus": "Estar más participio para un estado resultante.",
+    "nuance": null,
+    "alternative": "El ascensor no funciona."
+  },
+  {
+    "id": 141,
+    "level": "A2",
+    "english": "There are roadworks.",
+    "register": "Ambos",
+    "usage": "Al explicar ruidos o problemas de paso en una calle.",
+    "focus": "Hay más nombre plural de una actividad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 142,
+    "level": "B1",
+    "english": "What a racket.",
+    "register": "Informal",
+    "usage": "Al quejarte de un ruido fuerte entre conocidos.",
+    "focus": "Menudo como intensificador exclamativo.",
+    "nuance": null,
+    "alternative": "¡Vaya ruido!"
+  },
+  {
+    "id": 143,
+    "level": "A2",
+    "english": "Could you turn the music down a bit?",
+    "register": "Ambos",
+    "usage": "Al pedir a varios vecinos que reduzcan el volumen.",
+    "focus": "Poder en vosotros y un poco como atenuante.",
+    "nuance": "«Podéis» se dirige a varias personas tratadas de vosotros, habitual en España.",
+    "alternative": null
+  },
+  {
+    "id": 144,
+    "level": "A2",
+    "english": "There's a residents' meeting.",
+    "register": "Ambos",
+    "usage": "Al informar de una reunión de la comunidad del edificio.",
+    "focus": "Hay para anunciar un acontecimiento.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 145,
+    "level": "B1",
+    "english": "The intercom has stopped working.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué no puedes contestar desde el portal.",
+    "focus": "Estropearse y vocabulario de acceso al edificio.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 146,
+    "level": "B1",
+    "english": "What a small world.",
+    "register": "Ambos",
+    "usage": "Al descubrir una coincidencia entre personas conocidas.",
+    "focus": "Exclamación con qué más adjetivo.",
+    "nuance": null,
+    "alternative": "¡El mundo es un pañuelo!"
+  },
+  {
+    "id": 147,
+    "level": "A2",
+    "english": "See you around the neighbourhood.",
+    "register": "Ambos",
+    "usage": "Al despedirte de un vecino o de alguien de la zona.",
+    "focus": "Por más lugar para una localización habitual.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 148,
+    "level": "A1",
+    "english": "The stop is opposite.",
+    "register": "Ambos",
+    "usage": "Al indicar dónde coger un autobús.",
+    "focus": "Estar para localizar y enfrente.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 149,
+    "level": "A2",
+    "english": "It's a five-minute walk.",
+    "register": "Ambos",
+    "usage": "Al explicar la distancia a un lugar cercano.",
+    "focus": "Estar a más tiempo y gerundio de desplazamiento.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 150,
+    "level": "B1",
+    "english": "Do you know where this goes for recycling?",
+    "register": "Ambos",
+    "usage": "Al preguntar qué contenedor corresponde a un residuo.",
+    "focus": "Interrogativa indirecta y se impersonal.",
+    "nuance": "En el diálogo se pregunta por el contenedor o punto de recogida adecuado para una pila.",
+    "alternative": null
+  },
+  {
+    "id": 151,
+    "level": "A1",
+    "english": "I'm joking.",
+    "register": "Ambos",
+    "usage": "Al aclarar que un comentario no debe tomarse en serio.",
+    "focus": "Fórmula para señalar intención humorística.",
+    "nuance": null,
+    "alternative": "Es una broma."
+  },
+  {
+    "id": 152,
+    "level": "B1",
+    "english": "I'm kidding.",
+    "register": "Informal",
+    "usage": "Al aclarar una broma entre personas de confianza.",
+    "focus": "Estar de coña en registro muy coloquial.",
+    "nuance": "Es muy informal; conviene reservarla para relaciones de confianza.",
+    "alternative": "Estoy de broma."
+  },
+  {
+    "id": 153,
+    "level": "B1",
+    "english": "Don't pull my leg.",
+    "register": "Informal",
+    "usage": "Al mostrar que sospechas que intentan engañarte en broma.",
+    "focus": "Tomar el pelo y subjuntivo en orden negativa.",
+    "nuance": null,
+    "alternative": "No te quedes conmigo."
+  },
+  {
+    "id": 154,
+    "level": "B2",
+    "english": "Are you winding me up?",
+    "register": "Informal",
+    "usage": "Al preguntar si alguien se está burlando de ti.",
+    "focus": "Vacilar a alguien con sentido coloquial de burla.",
+    "nuance": "Puede ser una pregunta divertida o una protesta molesta; la entonación cambia mucho su efecto.",
+    "alternative": "¿Te estás quedando conmigo?"
+  },
+  {
+    "id": 155,
+    "level": "A2",
+    "english": "That really makes me laugh.",
+    "register": "Ambos",
+    "usage": "Al reaccionar a algo que te resulta divertido.",
+    "focus": "Hacer gracia con pronombre de persona.",
+    "nuance": "Con entonación irónica también puede comunicar que algo te molesta; aquí el sentido es positivo.",
+    "alternative": null
+  },
+  {
+    "id": 156,
+    "level": "B1",
+    "english": "That cracks me up.",
+    "register": "Informal",
+    "usage": "Al reaccionar con mucha risa entre amigos.",
+    "focus": "Partirse con sentido figurado de reírse.",
+    "nuance": null,
+    "alternative": "Me parto de risa."
+  },
+  {
+    "id": 157,
+    "level": "B1",
+    "english": "I'm dying of laughter.",
+    "register": "Informal",
+    "usage": "Al describir una broma o imitación muy divertida.",
+    "focus": "Hipérbole con morirse de más nombre.",
+    "nuance": null,
+    "alternative": "No puedo parar de reírme."
+  },
+  {
+    "id": 158,
+    "level": "A2",
+    "english": "That's not funny at all.",
+    "register": "Ambos",
+    "usage": "Al marcar un límite cuando una broma te molesta.",
+    "focus": "Negación reforzada con ninguna.",
+    "nuance": null,
+    "alternative": "Eso no hace gracia."
+  },
+  {
+    "id": 159,
+    "level": "B2",
+    "english": "I was only trying to be funny.",
+    "register": "Informal",
+    "usage": "Al explicar por qué hiciste una broma que no gustó.",
+    "focus": "Imperfecto y por más infinitivo para la intención.",
+    "nuance": "Explica la intención, pero no equivale a pedir disculpas si la broma ha hecho daño.",
+    "alternative": null
+  },
+  {
+    "id": 160,
+    "level": "A2",
+    "english": "Are you serious?",
+    "register": "Ambos",
+    "usage": "Al confirmar una noticia inesperada.",
+    "focus": "En serio frente a en broma.",
+    "nuance": null,
+    "alternative": "¿En serio?"
+  },
+  {
+    "id": 161,
+    "level": "B1",
+    "english": "Not a chance.",
+    "register": "Informal",
+    "usage": "Al rechazar con firmeza una propuesta entre conocidos.",
+    "focus": "Ni de broma como negación enfática.",
+    "nuance": null,
+    "alternative": "Ni hablar."
+  },
+  {
+    "id": 162,
+    "level": "B2",
+    "english": "Oh, come on.",
+    "register": "Informal",
+    "usage": "Al reaccionar con incredulidad a lo que te cuentan.",
+    "focus": "Anda ya como marcador de incredulidad.",
+    "nuance": "No es una orden literal de caminar: expresa que te cuesta creer algo.",
+    "alternative": null
+  },
+  {
+    "id": 163,
+    "level": "B2",
+    "english": "You can't be serious.",
+    "register": "Informal",
+    "usage": "Al expresar sorpresa o desacuerdo ante algo exagerado.",
+    "focus": "Venga ya como marcador expresivo.",
+    "nuance": "Suele expresar incredulidad o protesta; una entonación fuerte puede resultar confrontativa.",
+    "alternative": null
+  },
+  {
+    "id": 164,
+    "level": "B1",
+    "english": "Really? I had no idea.",
+    "register": "Ambos",
+    "usage": "Al mostrar sorpresa por una noticia.",
+    "focus": "Imperativo negativo con valor de reacción.",
+    "nuance": "Aunque la forma es negativa, normalmente invita a que la persona siga contando la noticia.",
+    "alternative": "¿De verdad?"
+  },
+  {
+    "id": 165,
+    "level": "B2",
+    "english": "That's all we needed.",
+    "register": "Informal",
+    "usage": "Al reaccionar con fastidio a un problema añadido.",
+    "focus": "Lo que faltaba como comentario irónico.",
+    "nuance": "Se suele decir con ironía cuando empeora una situación.",
+    "alternative": "Encima, esto."
+  },
+  {
+    "id": 166,
+    "level": "B2",
+    "english": "I wish the ground would swallow me up.",
+    "register": "Informal",
+    "usage": "Al contar una situación en la que sentiste mucha vergüenza.",
+    "focus": "Personificación e imperativo figurado trágame.",
+    "nuance": "Es una exageración humorística de la vergüenza; no debe entenderse literalmente.",
+    "alternative": null
+  },
+  {
+    "id": 167,
+    "level": "B2",
+    "english": "Unbelievable.",
+    "register": "Informal",
+    "usage": "Al expresar asombro o indignación con personas de confianza.",
+    "focus": "Vaya tela como valoración dependiente del tono.",
+    "nuance": "Puede expresar sorpresa positiva o negativa; en el diálogo muestra fastidio.",
+    "alternative": null
+  },
+  {
+    "id": 168,
+    "level": "B1",
+    "english": "What a mess.",
+    "register": "Informal",
+    "usage": "Al reaccionar a una situación confusa.",
+    "focus": "Menudo más nombre como exclamación.",
+    "nuance": null,
+    "alternative": "¡Qué lío!"
+  },
+  {
+    "id": 169,
+    "level": "B2",
+    "english": "You're amazing.",
+    "register": "Informal",
+    "usage": "Al elogiar de manera muy coloquial una habilidad sorprendente.",
+    "focus": "Ser la leche como valoración expresiva.",
+    "nuance": "Con admiración es un elogio; con enfado puede ser una crítica. Es muy coloquial.",
+    "alternative": "¡Eres un crack!"
+  },
+  {
+    "id": 170,
+    "level": "B1",
+    "english": "What an idea.",
+    "register": "Ambos",
+    "usage": "Al reaccionar a una propuesta inesperada o divertida.",
+    "focus": "Ocurrencia para una idea espontánea.",
+    "nuance": "Según el tono, puede celebrar una idea ingeniosa o cuestionar una idea poco sensata.",
+    "alternative": null
+  },
+  {
+    "id": 171,
+    "level": "B1",
+    "english": "Don't go too far.",
+    "register": "Informal",
+    "usage": "Al poner un límite a una broma o una conducta.",
+    "focus": "Pasarse y prohibición con subjuntivo.",
+    "nuance": null,
+    "alternative": "No te pases de la raya."
+  },
+  {
+    "id": 172,
+    "level": "B1",
+    "english": "Just don't overdo it.",
+    "register": "Ambos",
+    "usage": "Al permitir algo con la condición de moderarse.",
+    "focus": "Sin más infinitivo pronominal como límite.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 173,
+    "level": "B2",
+    "english": "You overdid it.",
+    "register": "Informal",
+    "usage": "Al comentar que alguien ha añadido o hecho demasiado.",
+    "focus": "Írsele la mano a alguien.",
+    "nuance": "Se usa con cantidades y también con comentarios, bromas o castigos excesivos.",
+    "alternative": "Te has pasado."
+  },
+  {
+    "id": 174,
+    "level": "B2",
+    "english": "It's just a figure of speech.",
+    "register": "Ambos",
+    "usage": "Al aclarar que una exageración no es literal.",
+    "focus": "Un decir como sustantivación del infinitivo.",
+    "nuance": null,
+    "alternative": "Es una forma de hablar."
+  },
+  {
+    "id": 175,
+    "level": "B2",
+    "english": "I mean that affectionately, you know.",
+    "register": "Informal",
+    "usage": "Al suavizar una broma dirigida a alguien cercano.",
+    "focus": "Con cariño y eh como apelación al interlocutor.",
+    "nuance": "Decirlo no garantiza que la broma resulte agradable; importa la confianza y la reacción de la otra persona.",
+    "alternative": null
+  },
+  {
+    "id": 176,
+    "level": "A2",
+    "english": "How many sets have you got left?",
+    "register": "Ambos",
+    "usage": "Al preguntar a otro usuario cuándo dejará libre una máquina.",
+    "focus": "Quedar para una cantidad pendiente.",
+    "nuance": null,
+    "alternative": "¿Cuánto te queda?"
+  },
+  {
+    "id": 177,
+    "level": "A2",
+    "english": "Can we take turns?",
+    "register": "Ambos",
+    "usage": "Al proponer compartir una máquina mientras entrenáis.",
+    "focus": "Poder más infinitivo pronominal recíproco.",
+    "nuance": null,
+    "alternative": "¿Nos vamos turnando?"
+  },
+  {
+    "id": 178,
+    "level": "A2",
+    "english": "I'm warming up.",
+    "register": "Ambos",
+    "usage": "Al explicar que estás preparando el cuerpo antes de entrenar.",
+    "focus": "Estar más gerundio para una acción en curso.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 179,
+    "level": "A2",
+    "english": "I'm going to stretch a bit.",
+    "register": "Ambos",
+    "usage": "Al anunciar una parte de tu rutina de ejercicio.",
+    "focus": "Ir a más infinitivo y un poco.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 180,
+    "level": "B1",
+    "english": "It's leg day today.",
+    "register": "Informal",
+    "usage": "Al contar qué grupo muscular vas a entrenar.",
+    "focus": "Tocar para una actividad programada y pierna colectiva.",
+    "nuance": "«Pierna» en singular nombra de forma abreviada el entrenamiento de los músculos de las piernas.",
+    "alternative": null
+  },
+  {
+    "id": 181,
+    "level": "A2",
+    "english": "I'm out of shape.",
+    "register": "Ambos",
+    "usage": "Al explicar que te falta resistencia física.",
+    "focus": "Estar en baja forma como estado temporal.",
+    "nuance": null,
+    "alternative": "Estoy fuera de forma."
+  },
+  {
+    "id": 182,
+    "level": "A2",
+    "english": "I want to get fit.",
+    "register": "Ambos",
+    "usage": "Al hablar de tus objetivos de actividad física.",
+    "focus": "Ponerse en forma como cambio de estado.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 183,
+    "level": "A2",
+    "english": "I'm out of breath.",
+    "register": "Ambos",
+    "usage": "Al pedir una pausa porque necesitas recuperar la respiración.",
+    "focus": "Faltar con pronombre de persona.",
+    "nuance": "Puede describir el cansancio al entrenar, pero no identifica por sí sola la causa de una dificultad respiratoria.",
+    "alternative": null
+  },
+  {
+    "id": 184,
+    "level": "B1",
+    "english": "I'm exhausted.",
+    "register": "Informal",
+    "usage": "Al describir mucho cansancio después de un esfuerzo.",
+    "focus": "Reventado como adjetivo coloquial intensivo.",
+    "nuance": "Es un intensificador coloquial del cansancio; no describe una lesión concreta.",
+    "alternative": "Estoy molido."
+  },
+  {
+    "id": 185,
+    "level": "A2",
+    "english": "My muscles are sore.",
+    "register": "Ambos",
+    "usage": "Al explicar molestias musculares después de entrenar.",
+    "focus": "Tener agujetas como combinación habitual.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 186,
+    "level": "A1",
+    "english": "I can't do any more.",
+    "register": "Ambos",
+    "usage": "Al indicar que necesitas detener un esfuerzo.",
+    "focus": "Poder negativo y más con verbo sobrentendido.",
+    "nuance": "También puede expresar agotamiento emocional, según la situación.",
+    "alternative": "No doy más de mí."
+  },
+  {
+    "id": 187,
+    "level": "A2",
+    "english": "I'm going at my own pace.",
+    "register": "Ambos",
+    "usage": "Al explicar que adaptas el esfuerzo a tus posibilidades.",
+    "focus": "A mi ritmo como expresión de manera.",
+    "nuance": null,
+    "alternative": "Voy a mi propio ritmo."
+  },
+  {
+    "id": 188,
+    "level": "A1",
+    "english": "Little by little.",
+    "register": "Ambos",
+    "usage": "Al animar a avanzar de forma gradual.",
+    "focus": "Locución adverbial de progresión.",
+    "nuance": null,
+    "alternative": "Paso a paso."
+  },
+  {
+    "id": 189,
+    "level": "B1",
+    "english": "Just one more and that's it.",
+    "register": "Informal",
+    "usage": "Al animar a terminar una serie o un último intento.",
+    "focus": "Elipsis del nombre y ya como cierre.",
+    "nuance": "El femenino «una» retoma una repetición, una vuelta u otra actividad ya mencionada.",
+    "alternative": "La última y acabamos."
+  },
+  {
+    "id": 190,
+    "level": "B1",
+    "english": "I'm taking it easy today.",
+    "register": "Ambos",
+    "usage": "Al decidir que harás una actividad sin exigirte demasiado.",
+    "focus": "Tomárselo con calma y pronombre fijo lo.",
+    "nuance": null,
+    "alternative": "Hoy voy tranquilo."
+  },
+  {
+    "id": 191,
+    "level": "A2",
+    "english": "I've joined the gym.",
+    "register": "Ambos",
+    "usage": "Al contar una actividad nueva en tu rutina.",
+    "focus": "Apuntarse a más actividad o lugar.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 192,
+    "level": "B1",
+    "english": "I haven't trained for a while.",
+    "register": "Ambos",
+    "usage": "Al explicar una pausa larga en tu práctica deportiva.",
+    "focus": "Llevar más tiempo sin más infinitivo.",
+    "nuance": null,
+    "alternative": "Hace tiempo que no entreno."
+  },
+  {
+    "id": 193,
+    "level": "B1",
+    "english": "You need to be consistent.",
+    "register": "Ambos",
+    "usage": "Al hablar de cómo mantener una rutina que dé resultados.",
+    "focus": "Hay que para consejos generales.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 194,
+    "level": "B2",
+    "english": "I find it hard to get going.",
+    "register": "Informal",
+    "usage": "Al explicar que empezar una actividad te exige esfuerzo.",
+    "focus": "Costar más infinitivo y arrancar figurado.",
+    "nuance": null,
+    "alternative": "Me cuesta empezar."
+  },
+  {
+    "id": 195,
+    "level": "A2",
+    "english": "I feel better afterwards.",
+    "register": "Ambos",
+    "usage": "Al explicar el efecto positivo de una actividad.",
+    "focus": "Sentirse más adjetivo y luego temporal.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 196,
+    "level": "A1",
+    "english": "Is this machine free?",
+    "register": "Ambos",
+    "usage": "Al comprobar si puedes usar una máquina del gimnasio.",
+    "focus": "Estar libre para disponibilidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 197,
+    "level": "A2",
+    "english": "I'm going to get some water.",
+    "register": "Ambos",
+    "usage": "Al anunciar una pausa para buscar agua.",
+    "focus": "Ir a por como construcción habitual de España.",
+    "nuance": "La combinación «a por» es habitual y natural en España.",
+    "alternative": "Voy a buscar agua."
+  },
+  {
+    "id": 198,
+    "level": "A2",
+    "english": "I've hurt myself.",
+    "register": "Ambos",
+    "usage": "Al avisar de dolor después de un golpe o movimiento.",
+    "focus": "Hacerse daño en pretérito perfecto.",
+    "nuance": null,
+    "alternative": "Me he lastimado."
+  },
+  {
+    "id": 199,
+    "level": "A1",
+    "english": "I'm resting today.",
+    "register": "Ambos",
+    "usage": "Al indicar que hoy no vas a entrenar.",
+    "focus": "Presente para un plan del día.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 200,
+    "level": "B1",
+    "english": "The important thing is to keep moving.",
+    "register": "Ambos",
+    "usage": "Al valorar la actividad física aunque sea sencilla.",
+    "focus": "Lo más adjetivo e infinitivo como atributo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 201,
+    "level": "A2",
+    "english": "Have you seen the news?",
+    "register": "Ambos",
+    "usage": "Al abrir una conversación sobre un acontecimiento reciente.",
+    "focus": "Pretérito perfecto para noticias del día.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 202,
+    "level": "A2",
+    "english": "What do you think about this?",
+    "register": "Ambos",
+    "usage": "Al invitar a alguien a expresar su opinión.",
+    "focus": "Opinar de más asunto.",
+    "nuance": null,
+    "alternative": "¿Tú qué piensas?"
+  },
+  {
+    "id": 203,
+    "level": "B1",
+    "english": "From my point of view.",
+    "register": "Ambos",
+    "usage": "Al presentar tu opinión antes de explicar tus razones.",
+    "focus": "Marcador de perspectiva personal.",
+    "nuance": "Normalmente introduce una opinión completa: «Desde mi punto de vista, necesitamos más tiempo».",
+    "alternative": "Yo creo que…"
+  },
+  {
+    "id": 204,
+    "level": "B1",
+    "english": "I see it differently.",
+    "register": "Ambos",
+    "usage": "Al discrepar sin descalificar a tu interlocutor.",
+    "focus": "Ver algo de una manera como interpretación.",
+    "nuance": null,
+    "alternative": "Yo no lo veo así."
+  },
+  {
+    "id": 205,
+    "level": "A2",
+    "english": "I agree with you.",
+    "register": "Ambos",
+    "usage": "Al apoyar la opinión de una persona.",
+    "focus": "Estar de acuerdo con y pronombre contigo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 206,
+    "level": "A2",
+    "english": "I don't agree.",
+    "register": "Ambos",
+    "usage": "Al expresar una discrepancia de forma directa.",
+    "focus": "Negación de una fórmula de acuerdo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 207,
+    "level": "B1",
+    "english": "You're partly right.",
+    "register": "Ambos",
+    "usage": "Al reconocer algo válido antes de añadir una objeción.",
+    "focus": "En parte como limitador del acuerdo.",
+    "nuance": "Permite reconocer algo antes de añadir una objeción: «En parte tienes razón, pero…».",
+    "alternative": "En eso tienes razón, pero…"
+  },
+  {
+    "id": 208,
+    "level": "A1",
+    "english": "That's true.",
+    "register": "Ambos",
+    "usage": "Al confirmar una observación que acaba de hacer alguien.",
+    "focus": "Eso para retomar una afirmación anterior.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 209,
+    "level": "B1",
+    "english": "It's not that simple.",
+    "register": "Ambos",
+    "usage": "Al introducir dificultades que todavía no se han considerado.",
+    "focus": "Tan más adjetivo para cuestionar una simplificación.",
+    "nuance": null,
+    "alternative": "No es tan fácil."
+  },
+  {
+    "id": 210,
+    "level": "B1",
+    "english": "There's a bit of everything.",
+    "register": "Ambos",
+    "usage": "Al recordar que en un grupo hay casos distintos.",
+    "focus": "De todo como cantidad o variedad indefinida.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 211,
+    "level": "B1",
+    "english": "You can't generalise.",
+    "register": "Ambos",
+    "usage": "Al rechazar una afirmación que atribuye lo mismo a todo un grupo.",
+    "focus": "Se impersonal con poder.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 212,
+    "level": "B1",
+    "english": "Everyone has their own opinion.",
+    "register": "Ambos",
+    "usage": "Al aceptar que varias personas piensen de manera diferente.",
+    "focus": "Cada cual como pronombre distributivo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 213,
+    "level": "B2",
+    "english": "We'd need to look at the figures.",
+    "register": "Ambos",
+    "usage": "Al aplazar una conclusión hasta comprobar la información.",
+    "focus": "Condicional de haber que para una propuesta prudente.",
+    "nuance": "El condicional suaviza la propuesta y evita presentar una conclusión como segura.",
+    "alternative": "Primero habría que comprobarlo."
+  },
+  {
+    "id": 214,
+    "level": "B1",
+    "english": "Where did you get that from?",
+    "register": "Ambos",
+    "usage": "Al pedir la fuente de una afirmación sorprendente.",
+    "focus": "De dónde para preguntar por el origen de información.",
+    "nuance": "Con tono brusco puede sonar a desconfianza; «¿Dónde lo has leído?» es una opción más concreta.",
+    "alternative": "¿Dónde lo has leído?"
+  },
+  {
+    "id": 215,
+    "level": "B1",
+    "english": "Don't believe everything you read.",
+    "register": "Ambos",
+    "usage": "Al recomendar que alguien contraste una información.",
+    "focus": "Imperativo negativo y relativa todo lo que.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 216,
+    "level": "B1",
+    "english": "We'll have to find out more.",
+    "register": "Ambos",
+    "usage": "Al reconocer que falta información antes de decidir.",
+    "focus": "Futuro de haber que e infinitivo pronominal.",
+    "nuance": null,
+    "alternative": "Tendremos que informarnos."
+  },
+  {
+    "id": 217,
+    "level": "B2",
+    "english": "That remains to be seen.",
+    "register": "Ambos",
+    "usage": "Al expresar reservas sobre una promesa o una previsión.",
+    "focus": "Estar por más infinitivo con valor pendiente.",
+    "nuance": "Suele expresar escepticismo, no solo que falta una información.",
+    "alternative": "Eso ya lo veremos."
+  },
+  {
+    "id": 218,
+    "level": "B2",
+    "english": "Saying it is one thing; doing it is another.",
+    "register": "Ambos",
+    "usage": "Al señalar la distancia entre una promesa y su cumplimiento.",
+    "focus": "Contraste paralelo una cosa es y otra.",
+    "nuance": "Puede cuestionar una promesa o recordar que llevarla a la práctica exige esfuerzo.",
+    "alternative": "Del dicho al hecho hay un trecho."
+  },
+  {
+    "id": 219,
+    "level": "A2",
+    "english": "This affects all of us.",
+    "register": "Ambos",
+    "usage": "Al mostrar que un asunto tiene consecuencias compartidas.",
+    "focus": "Afectar con pronombre y complemento a todos.",
+    "nuance": null,
+    "alternative": "Nos toca a todos de cerca."
+  },
+  {
+    "id": 220,
+    "level": "B1",
+    "english": "We need to reach an agreement.",
+    "register": "Ambos",
+    "usage": "Al buscar una solución aceptable para varias partes.",
+    "focus": "Llegar a un acuerdo como combinación fija.",
+    "nuance": null,
+    "alternative": "Tenemos que ponernos de acuerdo."
+  },
+  {
+    "id": 221,
+    "level": "B1",
+    "english": "Let's take turns speaking.",
+    "register": "Ambos",
+    "usage": "Al moderar una conversación en la que hablan varias personas.",
+    "focus": "Vamos a como exhortación colectiva.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 222,
+    "level": "B1",
+    "english": "Without being disrespectful.",
+    "register": "Ambos",
+    "usage": "Al poner un límite al tono de un desacuerdo.",
+    "focus": "Sin más infinitivo para fijar una condición.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 223,
+    "level": "A2",
+    "english": "I'd rather change the subject.",
+    "register": "Ambos",
+    "usage": "Al cerrar una conversación incómoda o agotada.",
+    "focus": "Preferir más infinitivo para expresar una elección.",
+    "nuance": null,
+    "alternative": "Mejor hablamos de otra cosa."
+  },
+  {
+    "id": 224,
+    "level": "A1",
+    "english": "I'm going to vote.",
+    "register": "Ambos",
+    "usage": "Al contar tus planes para una jornada electoral.",
+    "focus": "Ir a más infinitivo para una intención.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 225,
+    "level": "B1",
+    "english": "The cost of living has gone up.",
+    "register": "Ambos",
+    "usage": "Al comentar el aumento de los gastos cotidianos.",
+    "focus": "Subir intransitivo y coste de la vida.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 226,
+    "level": "A1",
+    "english": "How much does it cost?",
+    "register": "Ambos",
+    "usage": "Al preguntar el precio de un artículo concreto.",
+    "focus": "Cuánto con el verbo costar.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 227,
+    "level": "A1",
+    "english": "How much is it altogether?",
+    "register": "Ambos",
+    "usage": "Al pedir el importe total de una compra o consumición.",
+    "focus": "Cuánto es como fórmula de pago.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 228,
+    "level": "A1",
+    "english": "I'm just looking.",
+    "register": "Ambos",
+    "usage": "Al responder al personal de una tienda sin pedir ayuda.",
+    "focus": "Estar más gerundio y solo como limitador.",
+    "nuance": null,
+    "alternative": "De momento solo miro, gracias."
+  },
+  {
+    "id": 229,
+    "level": "A1",
+    "english": "Do you have another size?",
+    "register": "Ambos",
+    "usage": "Al pedir una talla diferente en una tienda de ropa.",
+    "focus": "Tener en vosotros y otra como determinante.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 230,
+    "level": "A1",
+    "english": "It's too big for me.",
+    "register": "Ambos",
+    "usage": "Al probarte una prenda de una talla demasiado grande.",
+    "focus": "Quedar más adjetivo para el ajuste de la ropa.",
+    "nuance": "El adjetivo concuerda con la prenda: «Los pantalones me quedan grandes».",
+    "alternative": null
+  },
+  {
+    "id": 231,
+    "level": "A1",
+    "english": "It fits me well.",
+    "register": "Ambos",
+    "usage": "Al valorar cómo te sienta o te ajusta una prenda.",
+    "focus": "Quedar bien con pronombre de persona.",
+    "nuance": "Puede referirse a la talla adecuada o a que la prenda te favorece.",
+    "alternative": null
+  },
+  {
+    "id": 232,
+    "level": "A2",
+    "english": "Can I try it on?",
+    "register": "Ambos",
+    "usage": "Al pedir permiso para probarte una prenda.",
+    "focus": "Posición de me y lo con poder más infinitivo.",
+    "nuance": null,
+    "alternative": "¿Puedo probármelo?"
+  },
+  {
+    "id": 233,
+    "level": "A1",
+    "english": "Where are the fitting rooms?",
+    "register": "Ambos",
+    "usage": "Al buscar dónde probarte ropa en una tienda.",
+    "focus": "Dónde y estar para localizar un lugar.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 234,
+    "level": "A2",
+    "english": "I'll take it.",
+    "register": "Ambos",
+    "usage": "Al confirmar que has decidido comprar un artículo.",
+    "focus": "Llevarse algo como fórmula de compra.",
+    "nuance": null,
+    "alternative": "Me quedo con este."
+  },
+  {
+    "id": 235,
+    "level": "B1",
+    "english": "I'll think about it.",
+    "register": "Ambos",
+    "usage": "Al aplazar una decisión de compra sin comprometerte.",
+    "focus": "Pensárselo e ir a para una intención.",
+    "nuance": "A veces es una manera cortés de no aceptar una compra en ese momento.",
+    "alternative": "Voy a darle una vuelta."
+  },
+  {
+    "id": 236,
+    "level": "B2",
+    "english": "It's over my budget.",
+    "register": "Ambos",
+    "usage": "Al explicar que el precio supera lo que puedes gastar.",
+    "focus": "Írsele algo de presupuesto a alguien.",
+    "nuance": null,
+    "alternative": "Se me sale del presupuesto."
+  },
+  {
+    "id": 237,
+    "level": "B1",
+    "english": "It's a bargain.",
+    "register": "Informal",
+    "usage": "Al destacar una compra muy buena por su precio.",
+    "focus": "Ganga como valoración positiva del precio.",
+    "nuance": null,
+    "alternative": "Está tirado de precio."
+  },
+  {
+    "id": 238,
+    "level": "A1",
+    "english": "It's on special offer.",
+    "register": "Ambos",
+    "usage": "Al comentar una promoción temporal de una tienda.",
+    "focus": "Estar de oferta como estado comercial.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 239,
+    "level": "A1",
+    "english": "It's been reduced.",
+    "register": "Ambos",
+    "usage": "Al indicar que un artículo cuesta menos que antes.",
+    "focus": "Estar más participio para el resultado de una rebaja.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 240,
+    "level": "A1",
+    "english": "Can I pay by card?",
+    "register": "Ambos",
+    "usage": "Al comprobar qué medios de pago acepta un comercio.",
+    "focus": "Se puede para preguntar por una posibilidad general.",
+    "nuance": "La forma impersonal evita elegir entre tú y usted.",
+    "alternative": null
+  },
+  {
+    "id": 241,
+    "level": "A1",
+    "english": "I'll pay cash.",
+    "register": "Ambos",
+    "usage": "Al indicar el medio de pago que vas a usar.",
+    "focus": "En efectivo como locución de pago.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 242,
+    "level": "A2",
+    "english": "Have you got any change?",
+    "register": "Informal",
+    "usage": "Al pedir monedas o billetes pequeños para pagar.",
+    "focus": "Suelto como nombre de dinero fraccionado.",
+    "nuance": null,
+    "alternative": "¿Tienes cambio?"
+  },
+  {
+    "id": 243,
+    "level": "A2",
+    "english": "Keep the change.",
+    "register": "Ambos",
+    "usage": "Al dejar como propina el dinero que te tienen que devolver.",
+    "focus": "Imperativo pronominal quédate y complemento con.",
+    "nuance": "Solo se refiere a la cantidad que deben devolverte después de pagar.",
+    "alternative": null
+  },
+  {
+    "id": 244,
+    "level": "A1",
+    "english": "Can I have the receipt?",
+    "register": "Ambos",
+    "usage": "Al pedir el comprobante de una compra.",
+    "focus": "Presente interrogativo para pedir un objeto.",
+    "nuance": null,
+    "alternative": "¿Me das el recibo?"
+  },
+  {
+    "id": 245,
+    "level": "A2",
+    "english": "I'd like to return this.",
+    "register": "Ambos",
+    "usage": "Al solicitar la devolución de un producto comprado.",
+    "focus": "Imperfecto de cortesía con querer.",
+    "nuance": "El imperfecto expresa cortesía aunque la petición se haga ahora.",
+    "alternative": "Venía a devolver esto."
+  },
+  {
+    "id": 246,
+    "level": "A2",
+    "english": "Can it be exchanged?",
+    "register": "Ambos",
+    "usage": "Al consultar la posibilidad de cambiar un artículo.",
+    "focus": "Se puede más infinitivo para condiciones de compra.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 247,
+    "level": "A2",
+    "english": "It's sold out.",
+    "register": "Ambos",
+    "usage": "Al explicar que ya no quedan unidades de un producto.",
+    "focus": "Agotado como estado de las existencias.",
+    "nuance": null,
+    "alternative": "No quedan."
+  },
+  {
+    "id": 248,
+    "level": "B1",
+    "english": "We can get it to order.",
+    "register": "Ambos",
+    "usage": "Al explicar a un cliente que el producto requiere pedido previo.",
+    "focus": "Por encargo como modalidad de venta.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 249,
+    "level": "A1",
+    "english": "Do you need a bag?",
+    "register": "Ambos",
+    "usage": "Al terminar una venta y ofrecer una bolsa.",
+    "focus": "Necesitar más objeto concreto.",
+    "nuance": null,
+    "alternative": "¿Quieres una bolsa?"
+  },
+  {
+    "id": 250,
+    "level": "A1",
+    "english": "Nothing else, thank you.",
+    "register": "Ambos",
+    "usage": "Al cerrar un pedido o una compra.",
+    "focus": "Nada más para indicar que has terminado.",
+    "nuance": null,
+    "alternative": "Eso es todo, gracias."
+  },
+  {
+    "id": 251,
+    "level": "A1",
+    "english": "What's for lunch?",
+    "register": "Ambos",
+    "usage": "Al preguntar qué vais a comer en casa.",
+    "focus": "Qué hay de más infinitivo en una pregunta cotidiana.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 252,
+    "level": "B2",
+    "english": "I'm absolutely starving.",
+    "register": "Informal",
+    "usage": "Al expresar mucha hambre entre amigos o familiares.",
+    "focus": "Que no veas como intensificador coloquial.",
+    "nuance": "«Que no veas» intensifica el hambre; no habla de la capacidad de ver de la otra persona.",
+    "alternative": "Tengo un hambre tremenda."
+  },
+  {
+    "id": 253,
+    "level": "A2",
+    "english": "I feel like something light.",
+    "register": "Ambos",
+    "usage": "Al elegir comida poco pesada.",
+    "focus": "Apetecer con pronombre y algo más adjetivo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 254,
+    "level": "A2",
+    "english": "What can I get you?",
+    "register": "Ambos",
+    "usage": "Al atender a alguien en un bar o servir comida en casa.",
+    "focus": "Poner para ofrecer comida o bebida.",
+    "nuance": "Es una pregunta muy habitual de camareros, dependientes y anfitriones.",
+    "alternative": "¿Qué vas a tomar?"
+  },
+  {
+    "id": 255,
+    "level": "A1",
+    "english": "A coffee with milk, please.",
+    "register": "Ambos",
+    "usage": "Al pedir una bebida en una cafetería.",
+    "focus": "Grupo nominal como petición cortés.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 256,
+    "level": "A1",
+    "english": "I'll have the same.",
+    "register": "Ambos",
+    "usage": "Al pedir lo que ya ha elegido otra persona.",
+    "focus": "Lo mismo para evitar repetir un pedido.",
+    "nuance": null,
+    "alternative": "Yo también quiero eso."
+  },
+  {
+    "id": 257,
+    "level": "A2",
+    "english": "Do you have a set lunch menu?",
+    "register": "Ambos",
+    "usage": "Al preguntar por la comida de precio fijo de un restaurante.",
+    "focus": "Menú del día como concepto de restauración.",
+    "nuance": "Suele referirse a una comida de precio fijo. Qué incluye depende del establecimiento.",
+    "alternative": null
+  },
+  {
+    "id": 258,
+    "level": "A2",
+    "english": "What's in this dish?",
+    "register": "Ambos",
+    "usage": "Al consultar los ingredientes antes de pedir.",
+    "focus": "Llevar con sentido de contener ingredientes.",
+    "nuance": null,
+    "alternative": "¿Qué ingredientes lleva?"
+  },
+  {
+    "id": 259,
+    "level": "A1",
+    "english": "No onion, please.",
+    "register": "Ambos",
+    "usage": "Al adaptar un plato a tus preferencias.",
+    "focus": "Sin más ingrediente para una petición breve.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 260,
+    "level": "A2",
+    "english": "I'm allergic to nuts.",
+    "register": "Ambos",
+    "usage": "Al informar al personal de un restaurante de una alergia.",
+    "focus": "Ser alérgico a y vocabulario alimentario.",
+    "nuance": "La frase comunica una alergia; «no me gusta» solo expresa una preferencia y no significa lo mismo.",
+    "alternative": null
+  },
+  {
+    "id": 261,
+    "level": "A2",
+    "english": "Can we order now?",
+    "register": "Ambos",
+    "usage": "Al avisar al camarero de que ya habéis elegido.",
+    "focus": "Poder más infinitivo y ya para indicar disposición.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 262,
+    "level": "A1",
+    "english": "To share.",
+    "register": "Ambos",
+    "usage": "Al aclarar que un plato es para varias personas.",
+    "focus": "Para más infinitivo con valor de finalidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 263,
+    "level": "A1",
+    "english": "Could you pass me the salt?",
+    "register": "Ambos",
+    "usage": "Al pedir que te acerquen algo en la mesa.",
+    "focus": "Pasar algo a alguien en una petición cotidiana.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 264,
+    "level": "A2",
+    "english": "Enjoy your meal.",
+    "register": "Ambos",
+    "usage": "Al saludar a alguien que va a comer o está comiendo.",
+    "focus": "Deseo fijo con que más subjuntivo.",
+    "nuance": "Puede decirse antes de empezar a comer o al pasar junto a alguien que está comiendo.",
+    "alternative": null
+  },
+  {
+    "id": 265,
+    "level": "A2",
+    "english": "It's delicious.",
+    "register": "Ambos",
+    "usage": "Al elogiar la comida que estás probando.",
+    "focus": "Superlativo en -ísimo y concordancia.",
+    "nuance": "Concuerda con la comida: «La sopa está buenísima».",
+    "alternative": "Está de muerte."
+  },
+  {
+    "id": 266,
+    "level": "B1",
+    "english": "It's cooked just right.",
+    "register": "Ambos",
+    "usage": "Al valorar positivamente la cocción de un plato.",
+    "focus": "En su punto como expresión de preparación adecuada.",
+    "nuance": "El punto puede referirse a la cocción, la maduración o el equilibrio del sabor según el alimento.",
+    "alternative": "Está justo en el punto."
+  },
+  {
+    "id": 267,
+    "level": "A2",
+    "english": "It needs more salt.",
+    "register": "Ambos",
+    "usage": "Al dar una opinión sobre el sabor de un plato.",
+    "focus": "Faltar para un ingrediente insuficiente.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 268,
+    "level": "A2",
+    "english": "It's bland.",
+    "register": "Ambos",
+    "usage": "Al describir comida que tiene poco sabor.",
+    "focus": "Estar más adjetivo para valorar un plato.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 269,
+    "level": "A2",
+    "english": "I'm full now.",
+    "register": "Ambos",
+    "usage": "Al rechazar más comida porque ya has comido suficiente.",
+    "focus": "Quedarse más adjetivo para el estado resultante.",
+    "nuance": "Se adapta a la persona: «Me he quedado llena».",
+    "alternative": "Estoy lleno."
+  },
+  {
+    "id": 270,
+    "level": "B1",
+    "english": "I can't finish it all.",
+    "register": "Ambos",
+    "usage": "Al explicar que una ración es demasiado grande.",
+    "focus": "Poder con más objeto para la capacidad de terminar.",
+    "nuance": "Aquí se refiere a comida; en otros contextos también puede expresar exceso de trabajo.",
+    "alternative": "No me lo puedo acabar."
+  },
+  {
+    "id": 271,
+    "level": "A2",
+    "english": "Could you pack this up to take away?",
+    "register": "Ambos",
+    "usage": "Al pedir que preparen para llevar la comida que sobra.",
+    "focus": "Poner para llevar y combinación me lo.",
+    "nuance": null,
+    "alternative": "¿Me lo preparáis para llevar?"
+  },
+  {
+    "id": 272,
+    "level": "A1",
+    "english": "The bill, please.",
+    "register": "Ambos",
+    "usage": "Al terminar de comer y querer pagar.",
+    "focus": "Petición nominal sin verbo expreso.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 273,
+    "level": "A2",
+    "english": "Could we pay separately?",
+    "register": "Ambos",
+    "usage": "Al pedir que cada comensal pague su parte.",
+    "focus": "Cobrar a alguien y por separado.",
+    "nuance": null,
+    "alternative": "¿Podemos pagar cada uno lo suyo?"
+  },
+  {
+    "id": 274,
+    "level": "A2",
+    "english": "We booked a table for two.",
+    "register": "Ambos",
+    "usage": "Al llegar a un restaurante y anunciar tu reserva.",
+    "focus": "Reservamos como presente o pretérito según el contexto.",
+    "nuance": "En el diálogo significa que ya se hizo la reserva. Sin contexto, «reservamos» también puede ser presente.",
+    "alternative": "Tenemos una reserva para dos."
+  },
+  {
+    "id": 275,
+    "level": "A2",
+    "english": "They've found us a table.",
+    "register": "Ambos",
+    "usage": "Al contar que un restaurante ha podido sentaros.",
+    "focus": "Dar mesa y pronombre de destinatario nos.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 276,
+    "level": "A1",
+    "english": "Does this bus go to the city centre?",
+    "register": "Ambos",
+    "usage": "Al comprobar el destino antes de subir al autobús.",
+    "focus": "Ir a más destino y contracción al.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 277,
+    "level": "A2",
+    "english": "Which stop should I get off at?",
+    "register": "Ambos",
+    "usage": "Al preguntar dónde debes bajar del transporte público.",
+    "focus": "Bajarse y pregunta con en qué.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 278,
+    "level": "B1",
+    "english": "I've missed my stop.",
+    "register": "Ambos",
+    "usage": "Al explicar que no has bajado donde debías.",
+    "focus": "Pasarse de más límite o lugar.",
+    "nuance": null,
+    "alternative": "Me he saltado la parada."
+  },
+  {
+    "id": 279,
+    "level": "A2",
+    "english": "I have to change.",
+    "register": "Ambos",
+    "usage": "Al explicar que tu trayecto requiere cambiar de línea o vehículo.",
+    "focus": "Tener que y hacer transbordo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 280,
+    "level": "A2",
+    "english": "How long until it gets here?",
+    "register": "Ambos",
+    "usage": "Al preguntar cuánto falta para que llegue el transporte.",
+    "focus": "Tardar en más infinitivo y cuánto temporal.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 281,
+    "level": "A2",
+    "english": "It's running late.",
+    "register": "Ambos",
+    "usage": "Al avisar de que un transporte no sigue su horario.",
+    "focus": "Llevar retraso como combinación de estado.",
+    "nuance": null,
+    "alternative": "Va con retraso."
+  },
+  {
+    "id": 282,
+    "level": "B2",
+    "english": "I just missed it.",
+    "register": "Informal",
+    "usage": "Al contar que no llegaste al transporte por muy poco.",
+    "focus": "Por los pelos para un margen mínimo.",
+    "nuance": "Aquí «por los pelos» indica que faltó muy poco para llegar a tiempo; también aparece con acciones que sí se consiguen.",
+    "alternative": "Se me ha escapado por nada."
+  },
+  {
+    "id": 283,
+    "level": "A2",
+    "english": "I've arrived just in time.",
+    "register": "Ambos",
+    "usage": "Al contar que has llegado antes de que fuera demasiado tarde.",
+    "focus": "Justo como intensificador de precisión temporal.",
+    "nuance": null,
+    "alternative": "He llegado por los pelos."
+  },
+  {
+    "id": 284,
+    "level": "B1",
+    "english": "I've allowed plenty of time.",
+    "register": "Ambos",
+    "usage": "Al explicar que has salido pronto para evitar las prisas.",
+    "focus": "Ir con tiempo como previsión suficiente.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 285,
+    "level": "A1",
+    "english": "I'm running late.",
+    "register": "Ambos",
+    "usage": "Al avisar de un retraso o explicar por qué tienes prisa.",
+    "focus": "Ir tarde como estado durante un desplazamiento.",
+    "nuance": "Puedes decirlo antes de llegar, cuando ya sabes que vas con retraso.",
+    "alternative": "Voy con retraso."
+  },
+  {
+    "id": 286,
+    "level": "A2",
+    "english": "I'm on my way.",
+    "register": "Ambos",
+    "usage": "Al avisar a quien te espera de que ya has salido.",
+    "focus": "Estar de camino como situación de tránsito.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 287,
+    "level": "A2",
+    "english": "I'm almost there.",
+    "register": "Ambos",
+    "usage": "Al indicar que falta muy poco para llegar.",
+    "focus": "Estar más gerundio con ya.",
+    "nuance": null,
+    "alternative": "Estoy al llegar."
+  },
+  {
+    "id": 288,
+    "level": "A1",
+    "english": "There's a traffic jam.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué el trayecto en coche va despacio.",
+    "focus": "Hay más nombre de una situación vial.",
+    "nuance": null,
+    "alternative": "Está todo atascado."
+  },
+  {
+    "id": 289,
+    "level": "B2",
+    "english": "It's impossible to find parking.",
+    "register": "Informal",
+    "usage": "Al quejarte de la falta de aparcamiento.",
+    "focus": "No hay quien más subjuntivo como imposibilidad enfática.",
+    "nuance": "Es una exageración habitual para quejarse de lo difícil que resulta aparcar.",
+    "alternative": "No hay manera de aparcar."
+  },
+  {
+    "id": 290,
+    "level": "A1",
+    "english": "Can you give me a lift?",
+    "register": "Ambos",
+    "usage": "Al pedir que alguien te lleve en su vehículo.",
+    "focus": "Poder más llevar y pronombre de persona.",
+    "nuance": null,
+    "alternative": "¿Me acercas?"
+  },
+  {
+    "id": 291,
+    "level": "A2",
+    "english": "I'll drop you off here.",
+    "register": "Ambos",
+    "usage": "Al detener el coche en el lugar donde baja tu acompañante.",
+    "focus": "Dejar a alguien en un lugar.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 292,
+    "level": "A2",
+    "english": "Put your seat belt on.",
+    "register": "Ambos",
+    "usage": "Al recordar una acción necesaria antes de salir en coche.",
+    "focus": "Imperativo pronominal de abrocharse.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 293,
+    "level": "A1",
+    "english": "I'm walking.",
+    "register": "Ambos",
+    "usage": "Al explicar cómo vas a desplazarte.",
+    "focus": "Ir más gerundio para la forma de desplazamiento.",
+    "nuance": null,
+    "alternative": "Voy a pie."
+  },
+  {
+    "id": 294,
+    "level": "B1",
+    "english": "It's on my way.",
+    "register": "Informal",
+    "usage": "Al aceptar un recado porque no exige desviarte mucho.",
+    "focus": "Pillar de paso en español coloquial.",
+    "nuance": null,
+    "alternative": "Me viene de camino."
+  },
+  {
+    "id": 295,
+    "level": "B1",
+    "english": "It's a long way from me.",
+    "register": "Informal",
+    "usage": "Al explicar que un sitio te resulta demasiado lejano.",
+    "focus": "Pillar lejos con pronombre de persona.",
+    "nuance": null,
+    "alternative": "Me queda lejos."
+  },
+  {
+    "id": 296,
+    "level": "A2",
+    "english": "Which way is it?",
+    "register": "Ambos",
+    "usage": "Al pedir indicaciones para llegar a un lugar.",
+    "focus": "Por dónde y se impersonal.",
+    "nuance": null,
+    "alternative": "¿Por dónde tengo que ir?"
+  },
+  {
+    "id": 297,
+    "level": "A2",
+    "english": "They've closed the street.",
+    "register": "Ambos",
+    "usage": "Al explicar un cambio de ruta por una restricción de paso.",
+    "focus": "Cortar una calle con sentido de impedir el tráfico.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 298,
+    "level": "B1",
+    "english": "We need to take a detour.",
+    "register": "Ambos",
+    "usage": "Al explicar que hace falta seguir un camino más largo.",
+    "focus": "Dar un rodeo como combinación de desplazamiento.",
+    "nuance": null,
+    "alternative": "Hay que ir por otro lado."
+  },
+  {
+    "id": 299,
+    "level": "A1",
+    "english": "A return ticket.",
+    "register": "Ambos",
+    "usage": "Al comprar un billete para ir y volver.",
+    "focus": "De ida y vuelta para el tipo de billete.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 300,
+    "level": "A1",
+    "english": "Is this seat taken?",
+    "register": "Ambos",
+    "usage": "Al comprobar si puedes sentarte junto a alguien.",
+    "focus": "Estar más participio para disponibilidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 301,
+    "level": "A1",
+    "english": "What's wrong?",
+    "register": "Ambos",
+    "usage": "Al interesarte por alguien que parece enfermo, triste o preocupado.",
+    "focus": "Pasarle algo a alguien.",
+    "nuance": "Con tono suave muestra interés; con tono brusco puede sonar a reproche.",
+    "alternative": null
+  },
+  {
+    "id": 302,
+    "level": "A1",
+    "english": "I don't feel well.",
+    "register": "Ambos",
+    "usage": "Al explicar un malestar o rechazar un plan por salud.",
+    "focus": "Encontrarse más adverbio de estado.",
+    "nuance": null,
+    "alternative": "Me encuentro mal."
+  },
+  {
+    "id": 303,
+    "level": "A1",
+    "english": "My throat hurts.",
+    "register": "Ambos",
+    "usage": "Al describir un síntoma a un profesional o a alguien cercano.",
+    "focus": "Doler con pronombre y parte del cuerpo como sujeto.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 304,
+    "level": "A1",
+    "english": "I've got a cold.",
+    "register": "Ambos",
+    "usage": "Al explicar síntomas como estornudos o congestión.",
+    "focus": "Estar más adjetivo de estado de salud.",
+    "nuance": null,
+    "alternative": "Tengo un catarro."
+  },
+  {
+    "id": 305,
+    "level": "A1",
+    "english": "I've got a fever.",
+    "register": "Ambos",
+    "usage": "Al comunicar un síntoma de enfermedad.",
+    "focus": "Tener más síntoma.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 306,
+    "level": "A1",
+    "english": "I've got a cough.",
+    "register": "Ambos",
+    "usage": "Al describir una molestia respiratoria.",
+    "focus": "Nombre de síntoma sin artículo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 307,
+    "level": "A2",
+    "english": "I've felt dizzy.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué has tenido que sentarte o parar.",
+    "focus": "Marearse en pretérito perfecto.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 308,
+    "level": "B1",
+    "english": "I'm worn out.",
+    "register": "Informal",
+    "usage": "Al describir mucho cansancio o malestar a alguien de confianza.",
+    "focus": "Estar hecho polvo como metáfora de agotamiento.",
+    "nuance": "Puede referirse a cansancio físico, malestar o tristeza; el contexto concreta el sentido.",
+    "alternative": "Estoy para el arrastre."
+  },
+  {
+    "id": 309,
+    "level": "A2",
+    "english": "I've slept terribly.",
+    "register": "Ambos",
+    "usage": "Al explicar cansancio después de una mala noche.",
+    "focus": "Fatal como adverbio intensivo.",
+    "nuance": null,
+    "alternative": "He dormido muy mal."
+  },
+  {
+    "id": 310,
+    "level": "A1",
+    "english": "I need to rest.",
+    "register": "Ambos",
+    "usage": "Al pedir una pausa o rechazar una actividad por cansancio.",
+    "focus": "Necesitar más infinitivo.",
+    "nuance": null,
+    "alternative": "Necesito parar un rato."
+  },
+  {
+    "id": 311,
+    "level": "A2",
+    "english": "I'm going to make an appointment.",
+    "register": "Ambos",
+    "usage": "Al decidir que vas a solicitar atención médica.",
+    "focus": "Pedir cita como combinación de gestión.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 312,
+    "level": "A1",
+    "english": "I've got a doctor's appointment.",
+    "register": "Ambos",
+    "usage": "Al explicar una ausencia o una obligación de tu agenda.",
+    "focus": "Tener cita con una persona.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 313,
+    "level": "A2",
+    "english": "Could someone help me, please?",
+    "register": "Ambos",
+    "usage": "Al pedir atención en una recepción o un servicio.",
+    "focus": "Poder cortés y pronombre indefinido alguien.",
+    "nuance": "«Alguien» es el sujeto de «puede»; esta frase no necesita dirigirse a una persona concreta.",
+    "alternative": null
+  },
+  {
+    "id": 314,
+    "level": "A2",
+    "english": "How long has this been happening?",
+    "register": "Ambos",
+    "usage": "Al preguntar desde qué momento existe una molestia.",
+    "focus": "Desde cuándo para el inicio de una situación.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 315,
+    "level": "A2",
+    "english": "It happens to me from time to time.",
+    "register": "Ambos",
+    "usage": "Al describir la frecuencia de un síntoma o problema.",
+    "focus": "De vez en cuando como frecuencia ocasional.",
+    "nuance": null,
+    "alternative": "Me pasa a veces."
+  },
+  {
+    "id": 316,
+    "level": "A1",
+    "english": "I'm feeling better now.",
+    "register": "Ambos",
+    "usage": "Al responder a alguien que pregunta por tu recuperación.",
+    "focus": "Ya para señalar un cambio de estado.",
+    "nuance": null,
+    "alternative": "Me encuentro mejor."
+  },
+  {
+    "id": 317,
+    "level": "B1",
+    "english": "I'm getting better.",
+    "register": "Ambos",
+    "usage": "Al explicar que tu recuperación avanza gradualmente.",
+    "focus": "Ir más gerundio para una evolución progresiva.",
+    "nuance": null,
+    "alternative": "Poco a poco voy mejor."
+  },
+  {
+    "id": 318,
+    "level": "A2",
+    "english": "I've recovered.",
+    "register": "Ambos",
+    "usage": "Al contar que una enfermedad o lesión ha terminado.",
+    "focus": "Recuperarse en pretérito perfecto.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 319,
+    "level": "B1",
+    "english": "Get well soon.",
+    "register": "Ambos",
+    "usage": "Al despedirte de una persona enferma con un buen deseo.",
+    "focus": "Que más subjuntivo para desear una mejoría.",
+    "nuance": null,
+    "alternative": "Espero que te mejores pronto."
+  },
+  {
+    "id": 320,
+    "level": "A2",
+    "english": "Look after yourself a bit.",
+    "register": "Ambos",
+    "usage": "Al animar a alguien cercano a descansar o cuidarse.",
+    "focus": "Imperativo pronominal atenuado con un poco.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 321,
+    "level": "A1",
+    "english": "I've got no energy.",
+    "register": "Ambos",
+    "usage": "Al explicar que te falta energía para una actividad.",
+    "focus": "Fuerzas en plural para la capacidad física.",
+    "nuance": null,
+    "alternative": "Estoy sin energía."
+  },
+  {
+    "id": 322,
+    "level": "A2",
+    "english": "It doesn't agree with me.",
+    "register": "Ambos",
+    "usage": "Al explicar que un alimento te produce malestar.",
+    "focus": "Sentar mal con un alimento como sujeto.",
+    "nuance": "Aquí se habla de comida. Un comentario también puede «sentar mal» si molesta emocionalmente.",
+    "alternative": null
+  },
+  {
+    "id": 323,
+    "level": "B1",
+    "english": "I'm fasting.",
+    "register": "Ambos",
+    "usage": "Al indicar que no has comido antes de una prueba o situación concreta.",
+    "focus": "En ayunas como locución de estado.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 324,
+    "level": "B1",
+    "english": "I've been discharged.",
+    "register": "Ambos",
+    "usage": "Al contar que te permiten salir del hospital o terminar una baja.",
+    "focus": "Dar el alta como expresión del ámbito sanitario.",
+    "nuance": "Puede referirse al alta hospitalaria o al final de una baja médica; no son la misma situación.",
+    "alternative": null
+  },
+  {
+    "id": 325,
+    "level": "A2",
+    "english": "Health comes first.",
+    "register": "Ambos",
+    "usage": "Al justificar que antepongas el descanso a otras obligaciones.",
+    "focus": "Lo primero para establecer una prioridad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 326,
+    "level": "A1",
+    "english": "What time is it?",
+    "register": "Ambos",
+    "usage": "Al preguntar la hora a otra persona.",
+    "focus": "Ser en preguntas sobre la hora.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 327,
+    "level": "B1",
+    "english": "I've let it get late.",
+    "register": "Ambos",
+    "usage": "Al explicar que se te ha pasado la hora de salir.",
+    "focus": "Hacérsele tarde a alguien como hecho involuntario.",
+    "nuance": null,
+    "alternative": "Se me ha echado el tiempo encima."
+  },
+  {
+    "id": 328,
+    "level": "B2",
+    "english": "Time has flown by.",
+    "register": "Ambos",
+    "usage": "Al comentar que una conversación o actividad te ha absorbido.",
+    "focus": "Pasársele el tiempo volando a alguien.",
+    "nuance": "La imagen de «volando» indica que el tiempo parece pasar muy deprisa.",
+    "alternative": "Se me ha pasado el tiempo sin darme cuenta."
+  },
+  {
+    "id": 329,
+    "level": "A1",
+    "english": "Right now.",
+    "register": "Ambos",
+    "usage": "Al indicar que algo sucede o se hará inmediatamente.",
+    "focus": "Ahora reforzado por mismo.",
+    "nuance": null,
+    "alternative": "Enseguida."
+  },
+  {
+    "id": 330,
+    "level": "A1",
+    "english": "In a little while.",
+    "register": "Ambos",
+    "usage": "Al señalar un momento futuro próximo sin dar una hora exacta.",
+    "focus": "Dentro de más intervalo de tiempo.",
+    "nuance": null,
+    "alternative": "Luego, en un ratito."
+  },
+  {
+    "id": 331,
+    "level": "A2",
+    "english": "In a little while.",
+    "register": "Ambos",
+    "usage": "Al decir que falta poco para que algo ocurra.",
+    "focus": "De aquí a más intervalo temporal.",
+    "nuance": null,
+    "alternative": "Dentro de un rato."
+  },
+  {
+    "id": 332,
+    "level": "A1",
+    "english": "In a moment.",
+    "register": "Ambos",
+    "usage": "Al responder que vas a atender algo enseguida.",
+    "focus": "En más período breve para una respuesta inmediata.",
+    "nuance": null,
+    "alternative": "Ahora voy."
+  },
+  {
+    "id": 333,
+    "level": "A1",
+    "english": "I'm not in a hurry.",
+    "register": "Ambos",
+    "usage": "Al tranquilizar a alguien que te hace esperar.",
+    "focus": "Tener prisa como combinación fija.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 334,
+    "level": "A2",
+    "english": "Hurry up.",
+    "register": "Ambos",
+    "usage": "Al pedir que alguien acelere porque se acaba el tiempo.",
+    "focus": "Imperativo irregular de darse prisa.",
+    "nuance": "Es una orden directa. «¿Te puedes dar un poco de prisa?» puede resultar más suave.",
+    "alternative": "Venga, que llegamos tarde."
+  },
+  {
+    "id": 335,
+    "level": "B2",
+    "english": "Steadily, without rushing.",
+    "register": "Ambos",
+    "usage": "Al proponer un ritmo de trabajo continuo y tranquilo.",
+    "focus": "Paralelismo y contraste en una fórmula hecha.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 336,
+    "level": "B1",
+    "english": "Better late than never.",
+    "register": "Ambos",
+    "usage": "Al valorar que alguien haya hecho por fin algo pendiente.",
+    "focus": "Comparativa más vale y contraste temporal.",
+    "nuance": "Puede animar o contener un reproche suave por el retraso, según el tono.",
+    "alternative": null
+  },
+  {
+    "id": 337,
+    "level": "A2",
+    "english": "I usually get up early.",
+    "register": "Ambos",
+    "usage": "Al describir tu rutina de las mañanas.",
+    "focus": "Soler más infinitivo para un hábito.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 338,
+    "level": "B2",
+    "english": "I've overslept.",
+    "register": "Informal",
+    "usage": "Al explicar con humor que te has levantado tarde.",
+    "focus": "Pegársele las sábanas como expresión figurada.",
+    "nuance": "Se suele usar con humor para explicar que te has levantado tarde.",
+    "alternative": "Me he quedado dormido."
+  },
+  {
+    "id": 339,
+    "level": "A2",
+    "english": "I'm going to have a nap.",
+    "register": "Ambos",
+    "usage": "Al anunciar que vas a dormir un rato durante el día.",
+    "focus": "Echarse una siesta como combinación habitual.",
+    "nuance": null,
+    "alternative": "Voy a dormir un rato."
+  },
+  {
+    "id": 340,
+    "level": "A1",
+    "english": "I'm going to bed.",
+    "register": "Ambos",
+    "usage": "Al despedirte por la noche para acostarte.",
+    "focus": "Irse a un lugar para abandonar la situación actual.",
+    "nuance": null,
+    "alternative": "Me voy a dormir."
+  },
+  {
+    "id": 341,
+    "level": "A1",
+    "english": "What a lovely day.",
+    "register": "Ambos",
+    "usage": "Al comentar que hace un tiempo agradable.",
+    "focus": "Hacer para el tiempo y qué exclamativo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 342,
+    "level": "B1",
+    "english": "It's absolutely freezing.",
+    "register": "Informal",
+    "usage": "Al expresar mucho frío en una conversación informal.",
+    "focus": "Que pela como intensificador de frío.",
+    "nuance": null,
+    "alternative": "Hace un frío tremendo."
+  },
+  {
+    "id": 343,
+    "level": "B2",
+    "english": "It's ridiculously hot.",
+    "register": "Informal",
+    "usage": "Al quejarte del calor con personas de confianza.",
+    "focus": "De narices como intensificador coloquial.",
+    "nuance": "Es enfática e informal, sin ser tan fuerte como otras expresiones malsonantes.",
+    "alternative": "Hace un calor horrible."
+  },
+  {
+    "id": 344,
+    "level": "B1",
+    "english": "It's pouring down.",
+    "register": "Ambos",
+    "usage": "Al describir una lluvia muy intensa.",
+    "focus": "A cántaros como locución de intensidad.",
+    "nuance": null,
+    "alternative": "Llueve a mares."
+  },
+  {
+    "id": 345,
+    "level": "B1",
+    "english": "It looks like rain.",
+    "register": "Informal",
+    "usage": "Al interpretar el cielo y decidir si llevar paraguas.",
+    "focus": "Tener pinta de más infinitivo para una predicción.",
+    "nuance": null,
+    "alternative": "Parece que va a llover."
+  },
+  {
+    "id": 346,
+    "level": "A2",
+    "english": "The sun has come out.",
+    "register": "Ambos",
+    "usage": "Al comentar que vuelve a haber sol tras las nubes.",
+    "focus": "Pretérito perfecto para un cambio reciente del tiempo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 347,
+    "level": "A2",
+    "english": "It's clouded over.",
+    "register": "Ambos",
+    "usage": "Al observar que el cielo se ha cubierto de nubes.",
+    "focus": "Verbo pronominal nublarse de cambio atmosférico.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 348,
+    "level": "A2",
+    "english": "It's getting cooler.",
+    "register": "Ambos",
+    "usage": "Al notar que empieza a bajar la temperatura.",
+    "focus": "Estar más gerundio con verbo meteorológico.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 349,
+    "level": "B1",
+    "english": "It's really windy.",
+    "register": "Informal",
+    "usage": "Al comentar viento fuerte en una conversación cotidiana.",
+    "focus": "Aire como viento y tremendo como intensificador.",
+    "nuance": null,
+    "alternative": "Hace muchísimo viento."
+  },
+  {
+    "id": 350,
+    "level": "B1",
+    "english": "Hopefully the weather will improve.",
+    "register": "Ambos",
+    "usage": "Al expresar el deseo de que haga mejor tiempo para un plan.",
+    "focus": "A ver si más indicativo con valor de deseo.",
+    "nuance": "«A ver si» expresa aquí un deseo, no una comprobación visual.",
+    "alternative": "Ojalá mejore el tiempo."
+  },
+  {
+    "id": 351,
+    "level": "A2",
+    "english": "I feel comfortable here.",
+    "register": "Ambos",
+    "usage": "Al decir que estás bien en un lugar o con ciertas personas.",
+    "focus": "Estar a gusto como expresión de bienestar.",
+    "nuance": null,
+    "alternative": "Estoy muy bien aquí."
+  },
+  {
+    "id": 352,
+    "level": "B1",
+    "english": "I'm excited about it.",
+    "register": "Ambos",
+    "usage": "Al hablar con alegría de un plan o una noticia que esperas.",
+    "focus": "Hacer ilusión con pronombre de persona.",
+    "nuance": "«Ilusión» aquí es entusiasmo o alegría anticipada; no significa una percepción falsa.",
+    "alternative": "Me hace mucha ilusión."
+  },
+  {
+    "id": 353,
+    "level": "A2",
+    "english": "I'm really looking forward to it.",
+    "register": "Ambos",
+    "usage": "Al expresar entusiasmo por una actividad próxima.",
+    "focus": "Tener ganas de más infinitivo, a veces omitido.",
+    "nuance": "Normalmente el contexto completa la actividad: «Tengo muchas ganas de verte».",
+    "alternative": "Estoy deseando hacerlo."
+  },
+  {
+    "id": 354,
+    "level": "A1",
+    "english": "That's wonderful!",
+    "register": "Ambos",
+    "usage": "Al reaccionar a una noticia positiva.",
+    "focus": "Qué más nombre para una emoción.",
+    "nuance": null,
+    "alternative": "¡Qué bien!"
+  },
+  {
+    "id": 355,
+    "level": "A2",
+    "english": "It makes me sad.",
+    "register": "Ambos",
+    "usage": "Al expresar tristeza por una pérdida o un cambio.",
+    "focus": "Dar pena con pronombre de persona.",
+    "nuance": "Puede expresar tristeza o compasión. No equivale siempre a sentir lástima por una persona.",
+    "alternative": null
+  },
+  {
+    "id": 356,
+    "level": "A2",
+    "english": "How frustrating.",
+    "register": "Ambos",
+    "usage": "Al reaccionar a un pequeño contratiempo.",
+    "focus": "Qué más nombre para expresar disgusto.",
+    "nuance": "En esta exclamación, «rabia» suele expresar frustración ante un contratiempo.",
+    "alternative": "¡Qué fastidio!"
+  },
+  {
+    "id": 357,
+    "level": "A2",
+    "english": "I feel embarrassed.",
+    "register": "Ambos",
+    "usage": "Al explicar que te incomoda hacer algo delante de otras personas.",
+    "focus": "Dar vergüenza con infinitivo o situación como sujeto.",
+    "nuance": null,
+    "alternative": "Me da cosa."
+  },
+  {
+    "id": 358,
+    "level": "B1",
+    "english": "I feel awkward about it.",
+    "register": "Informal",
+    "usage": "Al explicar con confianza por qué te cuesta intervenir o pedir algo.",
+    "focus": "Dar corte como equivalente coloquial de dar vergüenza.",
+    "nuance": null,
+    "alternative": "Me da vergüenza."
+  },
+  {
+    "id": 359,
+    "level": "A2",
+    "english": "I don't mind.",
+    "register": "Ambos",
+    "usage": "Al decir que cualquiera de las opciones te parece bien.",
+    "focus": "Dar igual para la ausencia de preferencia.",
+    "nuance": "Con tono amable expresa falta de preferencia. Muy seco puede parecer desinterés por la otra persona.",
+    "alternative": "Como quieras."
+  },
+  {
+    "id": 360,
+    "level": "B1",
+    "english": "I can't be bothered.",
+    "register": "Ambos",
+    "usage": "Al admitir que te cuesta empezar una tarea por falta de ganas.",
+    "focus": "Dar pereza con actividad como sujeto.",
+    "nuance": "Es una valoración personal y coloquial; puede resultar poco adecuada para rechazar una tarea profesional.",
+    "alternative": "No me apetece nada ponerme."
+  },
+  {
+    "id": 361,
+    "level": "A2",
+    "english": "I'm in a good mood.",
+    "register": "Ambos",
+    "usage": "Al describir un estado de ánimo alegre.",
+    "focus": "Estar de más grupo nominal de estado de ánimo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 362,
+    "level": "A2",
+    "english": "I'm in a bad mood.",
+    "register": "Ambos",
+    "usage": "Al reconocer que estás irritable o molesto.",
+    "focus": "Buen y mal como valoración de humor.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 363,
+    "level": "B1",
+    "english": "I'm overwhelmed.",
+    "register": "Ambos",
+    "usage": "Al explicar que varias obligaciones o preocupaciones te superan.",
+    "focus": "Agobiado para la sensación de presión mental.",
+    "nuance": null,
+    "alternative": "Estoy desbordado."
+  },
+  {
+    "id": 364,
+    "level": "B1",
+    "english": "I'm fed up.",
+    "register": "Ambos",
+    "usage": "Al expresar cansancio emocional ante un problema repetido.",
+    "focus": "Estar harto de más nombre o infinitivo.",
+    "nuance": "Es bastante directa y expresa un límite: «Estoy harto de esperar».",
+    "alternative": "Estoy hasta las narices."
+  },
+  {
+    "id": 365,
+    "level": "A2",
+    "english": "I'm worried.",
+    "register": "Ambos",
+    "usage": "Al decir que una situación te inquieta.",
+    "focus": "Estar más participio adjetival de emoción.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 366,
+    "level": "B1",
+    "english": "That's put my mind at rest.",
+    "register": "Ambos",
+    "usage": "Al agradecer una noticia que reduce tu preocupación.",
+    "focus": "Quedarse más comparativo para un cambio emocional.",
+    "nuance": null,
+    "alternative": "Me dejas más tranquilo."
+  },
+  {
+    "id": 367,
+    "level": "B1",
+    "english": "Thank goodness.",
+    "register": "Ambos",
+    "usage": "Al reaccionar con alivio porque se ha evitado un problema.",
+    "focus": "Menos mal como marcador de alivio.",
+    "nuance": "Puede ir sola o seguida de que: «Menos mal que has venido».",
+    "alternative": null
+  },
+  {
+    "id": 368,
+    "level": "A2",
+    "english": "What a relief.",
+    "register": "Ambos",
+    "usage": "Al conocer una buena resolución de algo que te preocupaba.",
+    "focus": "Exclamativo qué y nombre de emoción.",
+    "nuance": null,
+    "alternative": "¡Menos mal!"
+  },
+  {
+    "id": 369,
+    "level": "A2",
+    "english": "Don't worry.",
+    "register": "Ambos",
+    "usage": "Al tranquilizar a alguien o quitar importancia a una molestia.",
+    "focus": "Imperativo negativo pronominal de preocuparse.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 370,
+    "level": "B2",
+    "english": "Don't keep dwelling on it.",
+    "register": "Ambos",
+    "usage": "Al animar a alguien cercano a dejar de pensar en lo mismo.",
+    "focus": "Darle vueltas a algo con sentido figurado.",
+    "nuance": "Puede tranquilizar, pero también parecer que restas importancia a lo que preocupa a la otra persona.",
+    "alternative": "No le des más vueltas al asunto."
+  },
+  {
+    "id": 371,
+    "level": "B2",
+    "english": "Don't take this the wrong way.",
+    "register": "Ambos",
+    "usage": "Al introducir una opinión o una negativa que podría molestar.",
+    "focus": "Tomárselo a mal y orden de los pronombres.",
+    "nuance": "Anticipa una posible molestia; no convierte automáticamente en amable lo que viene después.",
+    "alternative": null
+  },
+  {
+    "id": 372,
+    "level": "B1",
+    "english": "I'm seeing the funny side.",
+    "register": "Ambos",
+    "usage": "Al explicar que prefieres reírte de un contratiempo.",
+    "focus": "Tomárselo con más actitud.",
+    "nuance": null,
+    "alternative": "Intento verle el lado divertido."
+  },
+  {
+    "id": 373,
+    "level": "B1",
+    "english": "I need to switch off.",
+    "register": "Ambos",
+    "usage": "Al explicar que necesitas alejarte un rato de las obligaciones.",
+    "focus": "Desconectar de algo con sentido figurado.",
+    "nuance": null,
+    "alternative": "Necesito despejarme."
+  },
+  {
+    "id": 374,
+    "level": "B1",
+    "english": "It's done me good.",
+    "register": "Ambos",
+    "usage": "Al valorar cómo un descanso, paseo o conversación te ha ayudado.",
+    "focus": "Sentar bien para efectos físicos o emocionales.",
+    "nuance": null,
+    "alternative": "Me ha venido bien."
+  },
+  {
+    "id": 375,
+    "level": "B1",
+    "english": "Tomorrow is another day.",
+    "register": "Ambos",
+    "usage": "Al dar ánimo tras un día difícil.",
+    "focus": "Futuro simple como perspectiva esperanzadora.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 376,
+    "level": "A2",
+    "english": "Would you like to come?",
+    "register": "Ambos",
+    "usage": "Al invitar a alguien a acompañarte en un plan.",
+    "focus": "Apetecer más infinitivo en invitaciones.",
+    "nuance": null,
+    "alternative": "¿Te gustaría venir?"
+  },
+  {
+    "id": 377,
+    "level": "A2",
+    "english": "Are you coming with us?",
+    "register": "Informal",
+    "usage": "Al invitar de manera cercana a alguien a sumarse.",
+    "focus": "Venirse como invitación a acompañar.",
+    "nuance": "Es una invitación cercana; no pregunta solo por la dirección del movimiento.",
+    "alternative": "¿Vienes con nosotros?"
+  },
+  {
+    "id": 378,
+    "level": "B1",
+    "english": "Are you up for it?",
+    "register": "Ambos",
+    "usage": "Al animar a alguien a participar en una actividad.",
+    "focus": "Animarse a más infinitivo, sobrentendido aquí.",
+    "nuance": null,
+    "alternative": "¿Te apuntas?"
+  },
+  {
+    "id": 379,
+    "level": "A2",
+    "english": "I'm in.",
+    "register": "Informal",
+    "usage": "Al aceptar un plan propuesto por amigos.",
+    "focus": "Apuntarse como aceptación de participación.",
+    "nuance": null,
+    "alternative": "Cuenta conmigo."
+  },
+  {
+    "id": 380,
+    "level": "A1",
+    "english": "I can't today.",
+    "register": "Ambos",
+    "usage": "Al rechazar una invitación por falta de disponibilidad.",
+    "focus": "Poder sin infinitivo expreso por el contexto.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 381,
+    "level": "B1",
+    "english": "Maybe another time.",
+    "register": "Ambos",
+    "usage": "Al aceptar con amabilidad que hoy no pueda realizarse un plan.",
+    "focus": "Futuro en una fórmula de aplazamiento.",
+    "nuance": "Deja abierta otra ocasión sin fijar una fecha concreta.",
+    "alternative": "Será en otra ocasión."
+  },
+  {
+    "id": 382,
+    "level": "A1",
+    "english": "What time shall we meet?",
+    "register": "Ambos",
+    "usage": "Al fijar la hora de un encuentro.",
+    "focus": "Quedar para acordar una cita.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 383,
+    "level": "A1",
+    "english": "Where shall we meet?",
+    "register": "Ambos",
+    "usage": "Al elegir el lugar de encuentro.",
+    "focus": "Verse recíproco en una pregunta de planificación.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 384,
+    "level": "A1",
+    "english": "Let's meet at the entrance.",
+    "register": "Ambos",
+    "usage": "Al concretar dónde esperar a la otra persona.",
+    "focus": "Presente con valor de propuesta.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 385,
+    "level": "B1",
+    "english": "At around eight.",
+    "register": "Ambos",
+    "usage": "Al dar una hora aproximada para quedar.",
+    "focus": "A eso de más hora como aproximación.",
+    "nuance": "La hora es aproximada, no un compromiso exacto con las ocho en punto.",
+    "alternative": "Sobre las ocho."
+  },
+  {
+    "id": 386,
+    "level": "B2",
+    "english": "We'll work it out as we go.",
+    "register": "Ambos",
+    "usage": "Al decidir que no vais a planificar todos los detalles.",
+    "focus": "Sobre la marcha para decisiones durante una actividad.",
+    "nuance": "Puede equivaler a improvisar, pero no implica necesariamente falta de preparación.",
+    "alternative": "Ya iremos viendo."
+  },
+  {
+    "id": 387,
+    "level": "B1",
+    "english": "We'll see.",
+    "register": "Ambos",
+    "usage": "Al dejar una decisión pendiente hasta tener más información.",
+    "focus": "Futuro de ver como respuesta no comprometida.",
+    "nuance": "A veces aplaza la decisión y otras veces funciona como una negativa poco directa.",
+    "alternative": null
+  },
+  {
+    "id": 388,
+    "level": "B1",
+    "english": "I'll let you know later.",
+    "register": "Ambos",
+    "usage": "Al prometer una respuesta sin decidir todavía.",
+    "focus": "Decir algo con sentido de dar una respuesta.",
+    "nuance": "«Algo» significa aquí una respuesta o confirmación, no cualquier mensaje sin relación.",
+    "alternative": "Luego te cuento."
+  },
+  {
+    "id": 389,
+    "level": "A2",
+    "english": "I'll confirm tomorrow.",
+    "register": "Ambos",
+    "usage": "Al fijar cuándo podrás dar una respuesta segura.",
+    "focus": "Presente con complemento temporal de futuro.",
+    "nuance": null,
+    "alternative": "Mañana te digo seguro."
+  },
+  {
+    "id": 390,
+    "level": "B2",
+    "english": "Let's leave it open.",
+    "register": "Ambos",
+    "usage": "Al decidir que una fecha o una opción siga sin concretarse.",
+    "focus": "Dejar más objeto y adjetivo abierto figurado.",
+    "nuance": null,
+    "alternative": "Ya lo concretaremos."
+  },
+  {
+    "id": 391,
+    "level": "A2",
+    "english": "Change of plans.",
+    "register": "Ambos",
+    "usage": "Al anunciar que vais a modificar lo acordado.",
+    "focus": "Grupo nominal como anuncio independiente.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 392,
+    "level": "B1",
+    "english": "Something's come up.",
+    "register": "Ambos",
+    "usage": "Al cancelar o cambiar una cita por un imprevisto.",
+    "focus": "Surgir con pronombre de persona afectada.",
+    "nuance": "Permite explicar un cambio sin dar detalles del asunto personal.",
+    "alternative": "Me ha salido un imprevisto."
+  },
+  {
+    "id": 393,
+    "level": "A2",
+    "english": "Shall we leave it for another day?",
+    "register": "Ambos",
+    "usage": "Al proponer aplazar una actividad.",
+    "focus": "Dejar algo para más fecha.",
+    "nuance": null,
+    "alternative": "¿Lo aplazamos?"
+  },
+  {
+    "id": 394,
+    "level": "B1",
+    "english": "That's a really bad time for me.",
+    "register": "Ambos",
+    "usage": "Al explicar que un horario o plan no te resulta viable.",
+    "focus": "Venir fatal como valoración de conveniencia.",
+    "nuance": null,
+    "alternative": "No me viene nada bien."
+  },
+  {
+    "id": 395,
+    "level": "B1",
+    "english": "That works for me.",
+    "register": "Ambos",
+    "usage": "Al aceptar una propuesta que se ajusta a tu agenda.",
+    "focus": "Encajar figurado con pronombre de persona.",
+    "nuance": "Se usa mucho para horarios y propuestas; no se refiere a encajar una pieza físicamente.",
+    "alternative": "Me viene bien."
+  },
+  {
+    "id": 396,
+    "level": "A2",
+    "english": "I've got the day off.",
+    "register": "Ambos",
+    "usage": "Al explicar que no tienes obligaciones laborales ese día.",
+    "focus": "Tener más objeto y adjetivo libre.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 397,
+    "level": "B1",
+    "english": "I'm short of time.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué no puedes entretenerte.",
+    "focus": "Ir justo de más recurso disponible.",
+    "nuance": null,
+    "alternative": "Voy con el tiempo justo."
+  },
+  {
+    "id": 398,
+    "level": "B1",
+    "english": "Let's make the most of it and go for a walk.",
+    "register": "Ambos",
+    "usage": "Al añadir un paseo a una salida que ya teníais prevista.",
+    "focus": "Aprovechar y más verbo para usar una oportunidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 399,
+    "level": "A2",
+    "english": "How about going to the cinema?",
+    "register": "Ambos",
+    "usage": "Al sugerir un plan como una posibilidad abierta.",
+    "focus": "Y si más presente para hacer propuestas.",
+    "nuance": null,
+    "alternative": "¿Vamos al cine?"
+  },
+  {
+    "id": 400,
+    "level": "B1",
+    "english": "It's a deal.",
+    "register": "Ambos",
+    "usage": "Al cerrar un acuerdo sobre un plan o un reparto de tareas.",
+    "focus": "Participio hecho en una fórmula de aceptación.",
+    "nuance": "Cierra un acuerdo de manera expresiva; por sí sola no indica un contrato formal.",
+    "alternative": "¡Hecho!"
+  },
+  {
+    "id": 401,
+    "level": "A2",
+    "english": "I've got a few errands to run.",
+    "register": "Ambos",
+    "usage": "Al explicar que necesitas salir para resolver pequeñas tareas.",
+    "focus": "Hacer recados y unos como cantidad indefinida.",
+    "nuance": null,
+    "alternative": "Tengo unos recados que hacer."
+  },
+  {
+    "id": 402,
+    "level": "A2",
+    "english": "I'd like some information.",
+    "register": "Ambos",
+    "usage": "Al pedir orientación en una oficina, centro o recepción.",
+    "focus": "Imperfecto de cortesía para formular una petición.",
+    "nuance": "La petición es actual: el pasado de «quería» sirve para suavizarla.",
+    "alternative": "Quería informarme."
+  },
+  {
+    "id": 403,
+    "level": "A2",
+    "english": "Do I need an appointment?",
+    "register": "Ambos",
+    "usage": "Al comprobar si puedes acudir directamente a un servicio.",
+    "focus": "Hacer falta más nombre para una necesidad.",
+    "nuance": null,
+    "alternative": "¿Hay que pedir cita?"
+  },
+  {
+    "id": 404,
+    "level": "A1",
+    "english": "I've got an appointment at ten.",
+    "register": "Ambos",
+    "usage": "Al presentarte en recepción a la hora reservada.",
+    "focus": "Tener cita y a más hora.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 405,
+    "level": "A2",
+    "english": "Where do I need to sign?",
+    "register": "Ambos",
+    "usage": "Al completar un documento con ayuda de otra persona.",
+    "focus": "Dónde y tener que para pedir instrucciones.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 406,
+    "level": "A2",
+    "english": "What documents do I need?",
+    "register": "Ambos",
+    "usage": "Al preparar una solicitud o un trámite.",
+    "focus": "Qué más nombre plural para pedir una lista.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 407,
+    "level": "A2",
+    "english": "I'm missing one document.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué todavía no puedes entregar una solicitud.",
+    "focus": "Faltar con el documento como sujeto.",
+    "nuance": "«Papel» se usa aquí como equivalente cotidiano de documento.",
+    "alternative": "Me falta un documento."
+  },
+  {
+    "id": 408,
+    "level": "A2",
+    "english": "You need to fill in this form.",
+    "register": "Ambos",
+    "usage": "Al indicar el primer paso de una gestión.",
+    "focus": "Hay que y rellenar un formulario.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 409,
+    "level": "A2",
+    "english": "Could you help me with this?",
+    "register": "Formal",
+    "usage": "Al solicitar ayuda con un documento o un procedimiento.",
+    "focus": "Tratamiento de usted con puede.",
+    "nuance": "Con tú sería «¿Me puedes ayudar con esto?».",
+    "alternative": null
+  },
+  {
+    "id": 410,
+    "level": "A2",
+    "english": "I don't understand this section.",
+    "register": "Ambos",
+    "usage": "Al pedir aclaraciones sobre una parte de un formulario.",
+    "focus": "Este como referencia a una sección cercana.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 411,
+    "level": "B1",
+    "english": "What's the deadline?",
+    "register": "Ambos",
+    "usage": "Al consultar la última fecha para presentar algo.",
+    "focus": "Hasta cuándo y tener de plazo.",
+    "nuance": null,
+    "alternative": "¿Cuál es el último día?"
+  },
+  {
+    "id": 412,
+    "level": "B1",
+    "english": "I've missed the deadline.",
+    "register": "Ambos",
+    "usage": "Al reconocer que no has presentado algo a tiempo.",
+    "focus": "Pasársele el plazo a alguien.",
+    "nuance": null,
+    "alternative": "Se me ha pasado la fecha."
+  },
+  {
+    "id": 413,
+    "level": "B1",
+    "english": "It's being processed.",
+    "register": "Ambos",
+    "usage": "Al explicar que una solicitud todavía no está resuelta.",
+    "focus": "En trámite como estado administrativo.",
+    "nuance": null,
+    "alternative": "Lo están tramitando."
+  },
+  {
+    "id": 414,
+    "level": "A2",
+    "english": "How long does it usually take?",
+    "register": "Ambos",
+    "usage": "Al preguntar por la duración habitual de una gestión.",
+    "focus": "Soler más infinitivo y cuánto tiempo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 415,
+    "level": "A2",
+    "english": "They've asked me for a copy.",
+    "register": "Ambos",
+    "usage": "Al explicar qué documento adicional necesitas entregar.",
+    "focus": "Pedir algo a alguien en pretérito perfecto.",
+    "nuance": null,
+    "alternative": "Me han dicho que lleve una copia."
+  },
+  {
+    "id": 416,
+    "level": "A2",
+    "english": "Is a photocopy acceptable?",
+    "register": "Ambos",
+    "usage": "Al comprobar si necesitas presentar un original.",
+    "focus": "Servir para la validez de un documento.",
+    "nuance": null,
+    "alternative": "¿Vale una fotocopia?"
+  },
+  {
+    "id": 417,
+    "level": "A2",
+    "english": "I need written proof.",
+    "register": "Ambos",
+    "usage": "Al pedir un documento que acredite un pago, una visita o una ausencia.",
+    "focus": "Justificante como documento acreditativo.",
+    "nuance": "El tipo de justificante depende del contexto: asistencia, pago u otro hecho.",
+    "alternative": null
+  },
+  {
+    "id": 418,
+    "level": "B1",
+    "english": "I'd like to sign up.",
+    "register": "Ambos",
+    "usage": "Al inscribirte en un servicio o empezar una suscripción.",
+    "focus": "Darse de alta en un servicio.",
+    "nuance": "En un servicio significa inscribirse. No equivale aquí a recibir el alta médica.",
+    "alternative": "Quiero apuntarme."
+  },
+  {
+    "id": 419,
+    "level": "B1",
+    "english": "I'd like to cancel my membership.",
+    "register": "Ambos",
+    "usage": "Al solicitar que termine una inscripción o suscripción.",
+    "focus": "Darse de baja de un servicio.",
+    "nuance": "Aquí significa cancelar una inscripción; «estar de baja» en el trabajo puede tener otro sentido.",
+    "alternative": "Quiero cancelar la suscripción."
+  },
+  {
+    "id": 420,
+    "level": "B1",
+    "english": "Is there a fee to pay?",
+    "register": "Ambos",
+    "usage": "Al consultar si un trámite incluye un pago administrativo.",
+    "focus": "Tasa y pregunta de obligación con hay que.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 421,
+    "level": "A2",
+    "english": "It's already paid for.",
+    "register": "Ambos",
+    "usage": "Al aclarar que un importe ya se ha abonado.",
+    "focus": "Ya y estar más participio de resultado.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 422,
+    "level": "B1",
+    "english": "I've been overcharged.",
+    "register": "Ambos",
+    "usage": "Al reclamar una diferencia entre el precio acordado y el cobrado.",
+    "focus": "De más para una cantidad excesiva.",
+    "nuance": null,
+    "alternative": "Me han cobrado más de lo que era."
+  },
+  {
+    "id": 423,
+    "level": "B1",
+    "english": "I'd like to make a formal complaint.",
+    "register": "Formal",
+    "usage": "Al iniciar una reclamación por un problema con un servicio.",
+    "focus": "Quisiera como forma cortés de expresar una petición.",
+    "nuance": "«Quisiera» suaviza la petición; «reclamación» señala una queja que se quiere dejar registrada.",
+    "alternative": "Quería presentar una reclamación."
+  },
+  {
+    "id": 424,
+    "level": "A2",
+    "english": "Could you give me that in writing?",
+    "register": "Formal",
+    "usage": "Al pedir constancia de una información importante.",
+    "focus": "Por escrito y combinación de pronombres me lo.",
+    "nuance": "Pide un documento o mensaje que se pueda consultar, no solo una explicación oral.",
+    "alternative": "¿Me lo puede dejar por escrito?"
+  },
+  {
+    "id": 425,
+    "level": "A1",
+    "english": "Thank you very much for your help.",
+    "register": "Formal",
+    "usage": "Al agradecer la atención usando el tratamiento de usted.",
+    "focus": "Posesivo su para una persona tratada de usted.",
+    "nuance": "«Su» mantiene el tratamiento de usted; con tú se dice «tu ayuda».",
+    "alternative": null
+  },
+  {
+    "id": 426,
+    "level": "A1",
+    "english": "How do you say this?",
+    "register": "Ambos",
+    "usage": "Al señalar algo cuyo nombre desconoces.",
+    "focus": "Se impersonal en una pregunta lingüística.",
+    "nuance": null,
+    "alternative": "¿Cómo se llama esto?"
+  },
+  {
+    "id": 427,
+    "level": "A1",
+    "english": "What does this word mean?",
+    "register": "Ambos",
+    "usage": "Al pedir que te expliquen vocabulario nuevo.",
+    "focus": "Significar para preguntar por el sentido.",
+    "nuance": null,
+    "alternative": "¿Qué quiere decir esta palabra?"
+  },
+  {
+    "id": 428,
+    "level": "A2",
+    "english": "Could you explain it another way?",
+    "register": "Ambos",
+    "usage": "Al pedir una reformulación de algo que todavía no comprendes.",
+    "focus": "Dos pronombres antes de poder más infinitivo.",
+    "nuance": null,
+    "alternative": "¿Me lo explicas de otra forma?"
+  },
+  {
+    "id": 429,
+    "level": "A1",
+    "english": "Can you give an example?",
+    "register": "Ambos",
+    "usage": "Al pedir un caso concreto que aclare una explicación.",
+    "focus": "Poner un ejemplo como combinación habitual.",
+    "nuance": null,
+    "alternative": "¿Me das un ejemplo?"
+  },
+  {
+    "id": 430,
+    "level": "A2",
+    "english": "Did I say that correctly?",
+    "register": "Ambos",
+    "usage": "Al comprobar si has expresado bien una idea.",
+    "focus": "Pretérito perfecto y pronombre neutro lo.",
+    "nuance": "Puede preguntar tanto por la gramática como por la pronunciación; conviene concretar si necesitas una corrección específica.",
+    "alternative": "¿Está bien dicho?"
+  },
+  {
+    "id": 431,
+    "level": "A1",
+    "english": "How do you spell it?",
+    "register": "Ambos",
+    "usage": "Al preguntar por las letras de una palabra.",
+    "focus": "Cómo y se impersonal con escribir.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 432,
+    "level": "A2",
+    "english": "Does it have an accent mark?",
+    "register": "Ambos",
+    "usage": "Al comprobar la escritura correcta de una palabra.",
+    "focus": "Llevar para una característica ortográfica.",
+    "nuance": "La tilde es la marca escrita; el acento también puede referirse a la fuerza con que se pronuncia una sílaba.",
+    "alternative": "¿Se escribe con tilde?"
+  },
+  {
+    "id": 433,
+    "level": "A2",
+    "english": "I find it hard to pronounce.",
+    "register": "Ambos",
+    "usage": "Al explicar una dificultad con los sonidos de una palabra.",
+    "focus": "Costar más infinitivo con pronombre enclítico.",
+    "nuance": null,
+    "alternative": "Me resulta difícil pronunciarlo."
+  },
+  {
+    "id": 434,
+    "level": "B2",
+    "english": "It's on the tip of my tongue.",
+    "register": "Ambos",
+    "usage": "Al buscar un nombre que casi recuerdas.",
+    "focus": "Metáfora fija en la punta de la lengua.",
+    "nuance": "Expresa que reconoces la palabra pero no logras recuperarla en ese momento.",
+    "alternative": null
+  },
+  {
+    "id": 435,
+    "level": "B1",
+    "english": "I can't think of the word.",
+    "register": "Ambos",
+    "usage": "Al mantener la conversación mientras buscas una palabra.",
+    "focus": "Salir con pronombre para una producción espontánea.",
+    "nuance": "Es una manera natural de pedir un momento mientras buscas cómo expresarte.",
+    "alternative": "No me viene la palabra."
+  },
+  {
+    "id": 436,
+    "level": "A1",
+    "english": "Now I understand.",
+    "register": "Ambos",
+    "usage": "Al confirmar que una explicación te ha ayudado.",
+    "focus": "Lo para retomar una idea y ahora como cambio.",
+    "nuance": null,
+    "alternative": "Ahora sí, ya lo entiendo."
+  },
+  {
+    "id": 437,
+    "level": "B1",
+    "english": "I'm still not sure about it.",
+    "register": "Ambos",
+    "usage": "Al indicar que queda una pregunta por resolver.",
+    "focus": "Quedarse con la duda.",
+    "nuance": "«Quedarse con la duda» indica que una pregunta sigue sin resolverse.",
+    "alternative": "Me sigue quedando una duda."
+  },
+  {
+    "id": 438,
+    "level": "A2",
+    "english": "I'm going to take notes.",
+    "register": "Ambos",
+    "usage": "Al avisar de que vas a escribir ideas importantes.",
+    "focus": "Tomar apuntes como combinación del estudio.",
+    "nuance": null,
+    "alternative": "Voy a apuntarlo."
+  },
+  {
+    "id": 439,
+    "level": "A2",
+    "english": "I need to revise.",
+    "register": "Ambos",
+    "usage": "Al organizar el estudio de algo que ya has aprendido.",
+    "focus": "Repasar frente a aprender por primera vez.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 440,
+    "level": "B1",
+    "english": "I've learnt it by heart.",
+    "register": "Ambos",
+    "usage": "Al explicar cómo recuerdas un texto o una información exacta.",
+    "focus": "De memoria como modo de aprendizaje.",
+    "nuance": "Aprender de memoria permite reproducir algo; la frase no afirma que se comprenda.",
+    "alternative": null
+  },
+  {
+    "id": 441,
+    "level": "B1",
+    "english": "I've forgotten.",
+    "register": "Ambos",
+    "usage": "Al reconocer que no recuerdas un dato.",
+    "focus": "Olvidarse con se y pronombre de persona afectada.",
+    "nuance": null,
+    "alternative": "No me acuerdo."
+  },
+  {
+    "id": 442,
+    "level": "B1",
+    "english": "Practice makes a big difference.",
+    "register": "Ambos",
+    "usage": "Al valorar el efecto de repetir una actividad.",
+    "focus": "Hacer mucho con sentido de contribuir al resultado.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 443,
+    "level": "A2",
+    "english": "Making mistakes is normal.",
+    "register": "Ambos",
+    "usage": "Al animar a alguien que se frustra al aprender.",
+    "focus": "Infinitivo pronominal como sujeto.",
+    "nuance": null,
+    "alternative": "Es normal equivocarse."
+  },
+  {
+    "id": 444,
+    "level": "B1",
+    "english": "I'm learning as I go.",
+    "register": "Ambos",
+    "usage": "Al explicar que aprendes mientras realizas una tarea.",
+    "focus": "Sobre la marcha como modo de aprendizaje.",
+    "nuance": null,
+    "alternative": "Voy aprendiendo mientras lo hago."
+  },
+  {
+    "id": 445,
+    "level": "B2",
+    "english": "I'm starting to get the hang of it.",
+    "register": "Informal",
+    "usage": "Al contar que una actividad empieza a resultarte más fácil.",
+    "focus": "Ir más gerundio y cogerle el truco a algo.",
+    "nuance": "«Ya» y «voy cogiendo» destacan que el progreso empieza a notarse de forma gradual.",
+    "alternative": "Ya lo voy pillando."
+  },
+  {
+    "id": 446,
+    "level": "B1",
+    "english": "I'm not very fluent yet.",
+    "register": "Ambos",
+    "usage": "Al explicar que te falta facilidad al hablar o hacer algo.",
+    "focus": "Faltar soltura para una habilidad aún poco automatizada.",
+    "nuance": "En este diálogo se refiere al habla; también puede faltar soltura al bailar, conducir o usar una herramienta.",
+    "alternative": "Todavía me cuesta soltarme."
+  },
+  {
+    "id": 447,
+    "level": "B1",
+    "english": "I'm finding it easier and easier.",
+    "register": "Ambos",
+    "usage": "Al valorar tu progreso con la práctica.",
+    "focus": "Cada vez más para un cambio gradual.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 448,
+    "level": "B1",
+    "english": "There's more than one possible answer.",
+    "register": "Ambos",
+    "usage": "Al explicar que varias respuestas pueden ser válidas.",
+    "focus": "Negación de única para abrir posibilidades.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 449,
+    "level": "B1",
+    "english": "The important thing is to make yourself understood.",
+    "register": "Ambos",
+    "usage": "Al dar prioridad a transmitir el mensaje durante el aprendizaje.",
+    "focus": "Hacerse más infinitivo con valor causativo.",
+    "nuance": "Valora la comunicación eficaz, aunque todavía haya errores.",
+    "alternative": null
+  },
+  {
+    "id": 450,
+    "level": "A2",
+    "english": "That's enough for today.",
+    "register": "Ambos",
+    "usage": "Al cerrar una sesión de estudio o trabajo.",
+    "focus": "Por hoy para delimitar una decisión al día actual.",
+    "nuance": null,
+    "alternative": "Hoy lo dejamos aquí."
+  },
+  {
+    "id": 451,
+    "level": "A1",
+    "english": "Do you have Wi-Fi?",
+    "register": "Ambos",
+    "usage": "Al pedir acceso a internet en una casa o establecimiento.",
+    "focus": "Tener para disponibilidad de un servicio.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 452,
+    "level": "A1",
+    "english": "What's the password?",
+    "register": "Ambos",
+    "usage": "Al pedir la clave de una red a quien puede compartirla.",
+    "focus": "Cuál es para identificar un dato.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 453,
+    "level": "A2",
+    "english": "I've got no signal.",
+    "register": "Ambos",
+    "usage": "Al explicar que no puedes llamar o usar los datos del móvil.",
+    "focus": "Tener cobertura como combinación de telecomunicaciones.",
+    "nuance": null,
+    "alternative": "No tengo señal."
+  },
+  {
+    "id": 454,
+    "level": "B1",
+    "english": "The call's cut out.",
+    "register": "Ambos",
+    "usage": "Al describir una interrupción de una conversación telefónica.",
+    "focus": "Cortarse para una interrupción involuntaria.",
+    "nuance": "El contexto completa qué se ha interrumpido: una llamada, la conexión o el sonido.",
+    "alternative": "Se ha caído la llamada."
+  },
+  {
+    "id": 455,
+    "level": "B1",
+    "english": "You're breaking up.",
+    "register": "Ambos",
+    "usage": "Al avisar de que el audio de una llamada llega a fragmentos.",
+    "focus": "Oír más objeto y adjetivo entrecortado.",
+    "nuance": "Describe el audio que llega a fragmentos; no necesariamente la forma de hablar del interlocutor.",
+    "alternative": "Se corta lo que dices."
+  },
+  {
+    "id": 456,
+    "level": "B1",
+    "english": "We can't hear you.",
+    "register": "Ambos",
+    "usage": "Al avisar a quien habla en una videollamada sin sonido.",
+    "focus": "Se impersonal con pronombre te.",
+    "nuance": null,
+    "alternative": "No te escuchamos."
+  },
+  {
+    "id": 457,
+    "level": "A2",
+    "english": "Your mic is off.",
+    "register": "Informal",
+    "usage": "Al ayudar a alguien a activar el sonido en una reunión.",
+    "focus": "Tener más objeto y participio de estado.",
+    "nuance": "«Micro» es la abreviatura coloquial de «micrófono».",
+    "alternative": "Tienes el micrófono silenciado."
+  },
+  {
+    "id": 458,
+    "level": "A1",
+    "english": "I'll send you a message.",
+    "register": "Ambos",
+    "usage": "Al indicar cómo comunicarás información más tarde.",
+    "focus": "Presente con valor futuro y destinatario te.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 459,
+    "level": "A2",
+    "english": "I'll send you the link.",
+    "register": "Ambos",
+    "usage": "Al compartir una página o un recurso digital.",
+    "focus": "Pasar algo a alguien con sentido de enviar.",
+    "nuance": null,
+    "alternative": "Te envío el enlace."
+  },
+  {
+    "id": 460,
+    "level": "A2",
+    "english": "Send me your location.",
+    "register": "Ambos",
+    "usage": "Al pedir un punto del mapa para llegar a un lugar.",
+    "focus": "Imperativo con pronombre me y ubicación.",
+    "nuance": null,
+    "alternative": "Pásame la ubicación."
+  },
+  {
+    "id": 461,
+    "level": "A2",
+    "english": "I'll reply in a moment.",
+    "register": "Ambos",
+    "usage": "Al avisar de que contestarás en breve a un mensaje.",
+    "focus": "Ahora con presente para un futuro inmediato.",
+    "nuance": "En una conversación cotidiana «ahora» puede significar dentro de unos instantes.",
+    "alternative": "Enseguida te respondo."
+  },
+  {
+    "id": 462,
+    "level": "A2",
+    "english": "I've only just seen it.",
+    "register": "Ambos",
+    "usage": "Al explicar que acabas de leer un mensaje recibido antes.",
+    "focus": "Acabar de más infinitivo para pasado inmediato.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 463,
+    "level": "B1",
+    "english": "My phone's run out of battery.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué un dispositivo ha dejado de funcionar.",
+    "focus": "Quedarse sin con pronombre de persona afectada.",
+    "nuance": null,
+    "alternative": "Me he quedado sin batería."
+  },
+  {
+    "id": 464,
+    "level": "A2",
+    "english": "Can I borrow a charger?",
+    "register": "Ambos",
+    "usage": "Al pedir que te presten un cargador durante un rato.",
+    "focus": "Dejar con sentido de prestar.",
+    "nuance": "«Dejar» aquí significa prestar, con la expectativa de devolución.",
+    "alternative": "¿Me prestas un cargador?"
+  },
+  {
+    "id": 465,
+    "level": "B1",
+    "english": "It's frozen.",
+    "register": "Ambos",
+    "usage": "Al describir un ordenador o programa que no responde.",
+    "focus": "Quedarse más participio para un estado resultante.",
+    "nuance": "Se habla de un bloqueo del aparato o programa, no necesariamente de una cuenta suspendida.",
+    "alternative": "Se ha colgado."
+  },
+  {
+    "id": 466,
+    "level": "A1",
+    "english": "It's very slow.",
+    "register": "Ambos",
+    "usage": "Al quejarte del funcionamiento de un dispositivo o conexión.",
+    "focus": "Ir para describir el funcionamiento.",
+    "nuance": null,
+    "alternative": "Va lentísimo."
+  },
+  {
+    "id": 467,
+    "level": "A2",
+    "english": "Try restarting it.",
+    "register": "Ambos",
+    "usage": "Al proponer una solución sencilla a un fallo informático.",
+    "focus": "Probar a más infinitivo y pronombre lo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 468,
+    "level": "A2",
+    "english": "It won't let me log in.",
+    "register": "Ambos",
+    "usage": "Al explicar que no puedes acceder a una cuenta o sistema.",
+    "focus": "Dejar más infinitivo con sentido de permitir.",
+    "nuance": null,
+    "alternative": "No puedo acceder."
+  },
+  {
+    "id": 469,
+    "level": "A2",
+    "english": "I've forgotten the password.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué necesitas recuperar el acceso a una cuenta.",
+    "focus": "Olvidar transitivo en pretérito perfecto.",
+    "nuance": null,
+    "alternative": "No me acuerdo de la contraseña."
+  },
+  {
+    "id": 470,
+    "level": "A2",
+    "english": "Make a backup.",
+    "register": "Ambos",
+    "usage": "Al aconsejar que alguien proteja sus archivos.",
+    "focus": "Imperativo irregular haz y copia de seguridad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 471,
+    "level": "B1",
+    "english": "It's been deleted.",
+    "register": "Ambos",
+    "usage": "Al explicar que un archivo ha desaparecido de forma involuntaria.",
+    "focus": "Borrarse con pronombre de persona afectada.",
+    "nuance": "La construcción destaca que no querías perder el archivo o contenido.",
+    "alternative": null
+  },
+  {
+    "id": 472,
+    "level": "A2",
+    "english": "Save it before closing.",
+    "register": "Ambos",
+    "usage": "Al recordar que hay que guardar los cambios de un documento.",
+    "focus": "Antes de más infinitivo e imperativo con lo.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 473,
+    "level": "A2",
+    "english": "Could you email it to me?",
+    "register": "Ambos",
+    "usage": "Al pedir que te envíen un documento o un archivo.",
+    "focus": "Mandar con me lo y por como medio.",
+    "nuance": "En este contexto «correo» significa correo electrónico.",
+    "alternative": "¿Me lo envías por email?"
+  },
+  {
+    "id": 474,
+    "level": "A2",
+    "english": "I haven't received it.",
+    "register": "Ambos",
+    "usage": "Al comprobar un envío que la otra persona dice haber hecho.",
+    "focus": "Llegar con el envío como sujeto y destinatario me.",
+    "nuance": null,
+    "alternative": "No lo he recibido."
+  },
+  {
+    "id": 475,
+    "level": "A2",
+    "english": "I've got it on silent.",
+    "register": "Ambos",
+    "usage": "Al explicar por qué tu móvil no emite avisos sonoros.",
+    "focus": "Tener más objeto y estado en silencio.",
+    "nuance": null,
+    "alternative": "Lo tengo sin sonido."
+  },
+  {
+    "id": 476,
+    "level": "A1",
+    "english": "Where are you from?",
+    "register": "Ambos",
+    "usage": "Al conocer a alguien y preguntar por su lugar de origen.",
+    "focus": "Ser de y pregunta de dónde.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 477,
+    "level": "A2",
+    "english": "Is this your first time here?",
+    "register": "Ambos",
+    "usage": "Al conversar con alguien que visita una ciudad o un local.",
+    "focus": "La primera vez que más presente.",
+    "nuance": "Se pregunta por la experiencia de venir al lugar actual; «que vienes» se refiere al interlocutor.",
+    "alternative": null
+  },
+  {
+    "id": 478,
+    "level": "B1",
+    "english": "I'm just passing through.",
+    "register": "Ambos",
+    "usage": "Al aclarar que tu estancia en un lugar será breve.",
+    "focus": "Estar de paso como situación temporal.",
+    "nuance": "Comunica una estancia breve, a menudo dentro de un trayecto más largo.",
+    "alternative": "Solo estoy aquí de paso."
+  },
+  {
+    "id": 479,
+    "level": "A2",
+    "english": "We're here for the weekend.",
+    "register": "Ambos",
+    "usage": "Al explicar la duración y el motivo de una visita.",
+    "focus": "Venir a más infinitivo para la finalidad.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 480,
+    "level": "B1",
+    "english": "What's worth seeing?",
+    "register": "Ambos",
+    "usage": "Al pedir recomendaciones a una persona del lugar.",
+    "focus": "Merecer la pena más infinitivo.",
+    "nuance": "Pide una valoración sobre lo interesante del lugar, no solo una lista de sitios.",
+    "alternative": "¿Qué me recomiendas ver?"
+  },
+  {
+    "id": 481,
+    "level": "B1",
+    "english": "It's worth it.",
+    "register": "Ambos",
+    "usage": "Al recomendar una visita o un esfuerzo por su resultado.",
+    "focus": "Merecer la pena como valoración de utilidad.",
+    "nuance": null,
+    "alternative": "Vale la pena."
+  },
+  {
+    "id": 482,
+    "level": "B1",
+    "english": "It's amazing.",
+    "register": "Informal",
+    "usage": "Al elogiar un lugar o una experiencia con entusiasmo.",
+    "focus": "Pasada como nombre de valoración coloquial.",
+    "nuance": "Puede expresar admiración; en otros contextos una «pasada» puede ser algo excesivo, como un precio.",
+    "alternative": "Es una maravilla."
+  },
+  {
+    "id": 483,
+    "level": "A1",
+    "english": "What a view.",
+    "register": "Ambos",
+    "usage": "Al admirar el paisaje desde un lugar.",
+    "focus": "Qué exclamativo con nombre plural.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 484,
+    "level": "A2",
+    "english": "Let's go for a walk.",
+    "register": "Ambos",
+    "usage": "Al proponer recorrer un lugar sin una tarea concreta.",
+    "focus": "Dar una vuelta como combinación de ocio.",
+    "nuance": "Aquí se propone pasear. En otros contextos una vuelta puede hacerse en coche o bicicleta.",
+    "alternative": "Vamos a pasear un rato."
+  },
+  {
+    "id": 485,
+    "level": "B1",
+    "english": "We're just wandering.",
+    "register": "Ambos",
+    "usage": "Al explicar que paseáis sin un destino definido.",
+    "focus": "Sin rumbo como manera de desplazarse.",
+    "nuance": null,
+    "alternative": "Vamos a ver por dónde acabamos."
+  },
+  {
+    "id": 486,
+    "level": "A1",
+    "english": "It's packed with people.",
+    "register": "Ambos",
+    "usage": "Al describir un espacio muy concurrido.",
+    "focus": "Lleno de más nombre para describir ocupación.",
+    "nuance": null,
+    "alternative": "Está a tope de gente."
+  },
+  {
+    "id": 487,
+    "level": "A1",
+    "english": "There's a long queue.",
+    "register": "Ambos",
+    "usage": "Al explicar que hay bastante gente esperando.",
+    "focus": "Hay y mucha como cuantificador de cola.",
+    "nuance": null,
+    "alternative": "Hay una cola enorme."
+  },
+  {
+    "id": 488,
+    "level": "A2",
+    "english": "Do we need to book?",
+    "register": "Ambos",
+    "usage": "Al consultar si una visita o actividad exige reserva previa.",
+    "focus": "Hay que en una pregunta sobre requisitos.",
+    "nuance": null,
+    "alternative": "¿Hace falta reservar?"
+  },
+  {
+    "id": 489,
+    "level": "A1",
+    "english": "We have a reservation.",
+    "register": "Ambos",
+    "usage": "Al llegar a un hotel o restaurante con reserva previa.",
+    "focus": "Tener más nombre de una gestión realizada.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 490,
+    "level": "A2",
+    "english": "What name is it under?",
+    "register": "Ambos",
+    "usage": "Al buscar la reserva de un cliente.",
+    "focus": "A nombre de como locución de identificación.",
+    "nuance": "Se sobreentiende la reserva o gestión de la que se está hablando.",
+    "alternative": null
+  },
+  {
+    "id": 491,
+    "level": "A2",
+    "english": "What time do we have to leave?",
+    "register": "Ambos",
+    "usage": "Al consultar la hora de salida o de fin de una estancia.",
+    "focus": "A qué hora y obligación con hay que.",
+    "nuance": "En el diálogo se pregunta por la hora de dejar la habitación del hotel.",
+    "alternative": null
+  },
+  {
+    "id": 492,
+    "level": "A2",
+    "english": "Can we leave our bags here?",
+    "register": "Ambos",
+    "usage": "Al pedir al alojamiento que guarde el equipaje temporalmente.",
+    "focus": "Poder más infinitivo para solicitar permiso.",
+    "nuance": null,
+    "alternative": null
+  },
+  {
+    "id": 493,
+    "level": "B1",
+    "english": "The room faces the street.",
+    "register": "Ambos",
+    "usage": "Al describir la orientación de una habitación.",
+    "focus": "Dar a con sentido de tener vistas hacia.",
+    "nuance": "«Dar a» expresa la orientación de las ventanas, no la entrega de un objeto.",
+    "alternative": "La habitación tiene vistas a la calle."
+  },
+  {
+    "id": 494,
+    "level": "A2",
+    "english": "Is breakfast included?",
+    "register": "Ambos",
+    "usage": "Al comprobar qué servicios cubre el precio de una estancia.",
+    "focus": "Estar más participio y sujeto pospuesto.",
+    "nuance": null,
+    "alternative": "¿El desayuno entra en el precio?"
+  },
+  {
+    "id": 495,
+    "level": "A1",
+    "english": "Could you take a photo of us?",
+    "register": "Ambos",
+    "usage": "Al pedir a otra persona que os fotografíe.",
+    "focus": "Hacer una foto con pronombre de persona nos.",
+    "nuance": null,
+    "alternative": "¿Nos sacas una foto?"
+  },
+  {
+    "id": 496,
+    "level": "B1",
+    "english": "I've left something behind at the hotel.",
+    "register": "Ambos",
+    "usage": "Al darte cuenta durante un viaje de que has olvidado un objeto.",
+    "focus": "Dejarse algo en más lugar.",
+    "nuance": "Presenta el olvido como involuntario, igual que «Me he dejado las llaves».",
+    "alternative": "Se me ha olvidado algo en el hotel."
+  },
+  {
+    "id": 497,
+    "level": "B1",
+    "english": "We're going on a short getaway.",
+    "register": "Ambos",
+    "usage": "Al contar un plan de viaje breve para descansar.",
+    "focus": "Hacer una escapada como combinación de ocio.",
+    "nuance": "Suele ser un viaje breve por ocio, no una huida literal.",
+    "alternative": "Nos vamos unos días."
+  },
+  {
+    "id": 498,
+    "level": "B2",
+    "english": "I needed a change of scenery.",
+    "register": "Ambos",
+    "usage": "Al explicar que viajar te ayuda a salir de la rutina.",
+    "focus": "Cambiar de aires como expresión figurada.",
+    "nuance": "Se habla de cambiar de entorno o de rutina, no del aire que se respira.",
+    "alternative": "Me hacía falta salir de la rutina."
+  },
+  {
+    "id": 499,
+    "level": "B1",
+    "english": "It went by too quickly for me.",
+    "register": "Ambos",
+    "usage": "Al valorar una experiencia agradable que querías prolongar.",
+    "focus": "Hacérsele corto algo a alguien.",
+    "nuance": "Es una percepción subjetiva y suele indicar que has disfrutado la experiencia.",
+    "alternative": "Me habría quedado más tiempo."
+  },
+  {
+    "id": 500,
+    "level": "B1",
+    "english": "There's no place like home.",
+    "register": "Ambos",
+    "usage": "Al volver de un viaje y expresar bienestar por estar en casa.",
+    "focus": "Comparación elíptica en una expresión fija.",
+    "nuance": "La frase omite parte de la comparación: en ningún sitio se está tan bien como en casa.",
+    "alternative": "¡Qué bien se está en casa!"
+  }
+]

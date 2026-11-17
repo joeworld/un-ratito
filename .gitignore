@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+qa/
+
+.venv/
+models/
+respaldos/
+*.wav
+
+# Archivos personales o generados para esta instalación
+*.desktop
+.env
+.env.*
+*.log
+*.pid
+*.zip
+*.tar.gz
+*.jsonl.gz

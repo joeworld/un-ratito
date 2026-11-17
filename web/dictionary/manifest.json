@@ -1,0 +1,15 @@
+{
+  "source": "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz",
+  "sourceEdition": "Wikcionario en español",
+  "dumpDate": "2026-11-01",
+  "extractionDate": "2026-11-02",
+  "sourceSha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+  "license": "CC-BY-SA-4.0",
+  "shards": 64,
+  "wordsAndForms": 690440,
+  "headwords": 133140,
+  "originalSupplements": 16,
+  "senses": 200993,
+  "dataBytes": 35677018,
+  "changes": "Solo español; definiciones, etiquetas y remisiones. Sin traducciones, imágenes, audio ni citas. Acepciones generales y de España primero; se conservan las demás con sus etiquetas. Formas flexionadas enlazadas a sus lemas; complementos originales identificados por entrada. Normalización y compactación en 64 fragmentos de carga diferida."
+}

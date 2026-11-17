@@ -1,0 +1,521 @@
+# Colección propia. C = cotidiano; I = informal, con confianza.
+@conversar|Para conversar|☀
+¿Qué tal?|Preguntas cómo está alguien o cómo ha ido algo.|Hola, Ana. ¿Qué tal?|Muy bien, gracias. ¿Y tú?|C
+Buenas.|Es una manera breve e informal de saludar.|Buenas. ¿Está abierto?|Sí, pasa, por favor.|I
+¿Cómo va todo?|Preguntas por la vida de alguien en general.|¡Cuánto tiempo! ¿Cómo va todo?|Bien, he empezado un trabajo nuevo.|C
+Tirando.|No estás muy bien, pero sigues con tu vida.|¿Qué tal estás esta semana?|Tirando. Tengo bastante trabajo.|I
+Me alegro de verte.|Dices que estás contento de estar con esa persona.|¡Lucía! Me alegro de verte.|Y yo. Hacía mucho que no hablábamos.|C
+Cuánto tiempo sin verte.|Hace mucho que no ves a esa persona.|¡Pablo! Cuánto tiempo sin verte.|Sí, desde el verano pasado.|C
+Hasta luego.|Te despides; no siempre significa que os veréis ese mismo día.|Me voy a casa. Hasta luego.|Adiós, que descanses.|C
+Nos vemos.|Te despides de alguien con quien esperas encontrarte otra vez.|Tengo que irme. Nos vemos.|Sí, hasta el próximo día.|I
+Que vaya bien.|Deseas que algo salga bien o que alguien tenga buen día.|Me voy a la entrevista.|Que vaya bien. Luego me cuentas.|C
+Igualmente.|Deseas a otra persona lo mismo que te acaba de desear.|Que tengas un buen día.|Gracias, igualmente.|C
+Por favor.|Pides algo de manera educada.|¿Me pasas el agua, por favor?|Claro, aquí tienes.|C
+Muchas gracias.|Agradeces algo que alguien ha hecho por ti.|Te he traído el libro.|Muchas gracias. Tenía ganas de leerlo.|C
+De nada.|Respondes a alguien que te ha dado las gracias.|Gracias por ayudarme.|De nada, para eso estamos.|C
+Perdona.|Llamas la atención de alguien o pides disculpas por algo pequeño.|Perdona, ¿esta silla está libre?|Sí, puedes sentarte.|C
+Lo siento.|Pides disculpas o muestras que te importa algo triste.|¿Qué ha pasado con mi taza?|Lo siento. Se me ha caído al suelo.|C
+No pasa nada.|Dices que un pequeño problema no te molesta.|Perdona por llegar tarde.|No pasa nada, acabo de llegar.|C
+Vale.|Dices que estás de acuerdo o que has entendido.|Te llamo a las seis.|Vale, a esa hora estoy en casa.|I
+De acuerdo.|Aceptas una idea o una propuesta.|Primero revisamos los datos.|De acuerdo, y después enviamos el informe.|C
+Claro que sí.|Dices que sí con seguridad o con ganas.|¿Puedo ir con vosotros?|Claro que sí, ven.|C
+Ni idea.|No sabes la respuesta.|¿A qué hora cierra la tienda?|Ni idea. Vamos a mirar el horario.|I
+No lo tengo claro.|Todavía tienes dudas sobre algo.|¿Vas a aceptar el trabajo?|No lo tengo claro. Necesito pensarlo.|C
+Depende.|Tu respuesta cambia según la situación.|¿Vas andando al trabajo?|Depende. Si llueve, voy en autobús.|C
+¿Cómo dices?|Pides que alguien repita lo que ha dicho.|Nos vemos en la plaza.|¿Cómo dices? No te he oído.|C
+¿Puedes hablar más despacio?|Pides a alguien que hable con menos rapidez.|¿Puedes hablar más despacio?|Claro. Te lo cuento poco a poco.|C
+¿Qué quieres decir?|Pides una explicación para entender mejor una idea.|Este plan está un poco verde.|¿Qué quieres decir? ¿Le falta preparación?|C
+@casa|En casa|⌂
+Pasa, estás en tu casa.|Invitas a alguien a entrar y sentirse cómodo.|Hola, ¿puedo entrar?|Claro. Pasa, estás en tu casa.|C
+Ponte cómodo.|Invitas a alguien a sentarse y relajarse.|¿Me siento aquí?|Sí, ponte cómodo. Ahora traigo agua.|C
+¿Te importa cerrar la puerta?|Pides de manera educada que alguien cierre la puerta.|¿Te importa cerrar la puerta?|No, ahora la cierro.|C
+Hay que recoger.|Es necesario guardar las cosas que están fuera de su sitio.|Vienen invitados esta tarde.|Entonces hay que recoger el salón.|C
+Está todo por medio.|Hay cosas fuera de su sitio que molestan al pasar.|No encuentro dónde sentarme.|Está todo por medio. Voy a ordenar.|I
+Voy a poner la lavadora.|Vas a meter ropa en la máquina para lavarla.|Voy a poner la lavadora.|Espera, tengo una camiseta sucia.|C
+Te toca fregar.|Esta vez eres tú quien debe lavar los platos.|Yo he preparado la cena.|Vale, hoy me toca fregar.|C
+Saca la basura, por favor.|Pides que alguien lleve los residuos al contenedor.|Saca la basura, por favor.|Sí, la bajo cuando salga.|C
+Se ha fundido la bombilla.|La bombilla ha dejado de funcionar.|La lámpara no se enciende.|Se ha fundido la bombilla. Hay que cambiarla.|C
+No queda leche.|La leche se ha terminado.|¿Quieres café con leche?|No queda leche. Tomaré café solo.|C
+Hay algo en la nevera.|Tienes comida guardada para comer más tarde.|¿Tenemos que cocinar?|Hay algo en la nevera de ayer.|C
+Me he dejado las llaves.|Has olvidado las llaves en algún lugar.|No puedo entrar en casa.|¿Te has dejado las llaves en la oficina?|C
+¿Has cerrado con llave?|Preguntas si la puerta está cerrada usando la llave.|Ya estamos todos fuera.|¿Has cerrado con llave?|C
+El grifo gotea.|Del grifo caen pequeñas gotas aunque esté cerrado.|Oigo agua en la cocina.|El grifo gotea desde ayer.|C
+Se ha ido la luz.|La casa se ha quedado sin electricidad.|No funciona ninguna lámpara.|Se ha ido la luz en todo el edificio.|C
+Hay corriente.|Entra aire y se mueve entre puertas o ventanas abiertas.|Tengo frío aquí.|Hay corriente. Voy a cerrar la ventana.|C
+Pon la calefacción.|Pides que alguien encienda el sistema que calienta la casa.|Hace frío en el salón.|Pon la calefacción un rato.|C
+El alquiler está por las nubes.|El precio de alquilar una vivienda es muy alto.|¿Has encontrado piso?|No. El alquiler está por las nubes.|I
+Busco un piso compartido.|Quieres vivir con otras personas y repartir los gastos.|¿Qué tipo de vivienda buscas?|Busco un piso compartido cerca del centro.|C
+Los gastos van aparte.|El precio indicado no incluye ciertos pagos adicionales.|¿El alquiler incluye el agua?|No, los gastos van aparte.|C
+Tenemos que hacer la compra.|Necesitáis comprar alimentos y cosas para la casa.|Solo quedan dos huevos.|Tenemos que hacer la compra hoy.|C
+Voy a tender la ropa.|Vas a colgar la ropa mojada para que se seque.|La lavadora ha terminado.|Voy a tender la ropa en el patio.|C
+Haz la cama.|Pides que alguien coloque bien las sábanas y la manta.|¿Puedo salir ya?|Primero haz la cama, por favor.|C
+Me cambio de piso.|Vas a dejar tu vivienda y vivir en otra.|¿Por qué tienes tantas cajas?|Me cambio de piso el sábado.|C
+La casa se me queda pequeña.|Ahora necesitas más espacio del que tiene tu vivienda.|¿Por qué quieres mudarte?|La casa se me queda pequeña con los niños.|C
+@familia|La familia|♡
+¿Qué tal los tuyos?|Preguntas cómo está la familia de alguien.|Hace mucho que no hablamos. ¿Qué tal los tuyos?|Muy bien, mis padres están de vacaciones.|C
+Dale recuerdos de mi parte.|Pides a alguien que transmita un saludo a otra persona.|Mañana veo a tu hermana.|Dale recuerdos de mi parte.|C
+¿A quién se parece?|Preguntas con qué familiar comparte rasgos una persona.|Ha nacido el bebé de Laura.|¿A quién se parece?|C
+Es igualito a su padre.|Se parece mucho a su padre.|Mira la sonrisa del niño.|Sí, es igualito a su padre.|I
+Viene de familia.|Una característica se repite en varios miembros de la familia.|Tu hermana también canta muy bien.|Sí, viene de familia.|C
+Somos familia numerosa.|En nuestra familia hay varios hijos; también puede ser una categoría oficial.|¿Cuántos hermanos sois?|Cuatro. Somos familia numerosa.|C
+Nos llevamos bien.|Tenemos una buena relación.|¿Qué tal con tu hermano?|Nos llevamos bien y hablamos a menudo.|C
+Nos llevamos tres años.|Entre nuestras edades hay una diferencia de tres años.|¿Tu hermana es mayor que tú?|Sí, nos llevamos tres años.|C
+Estoy pendiente de mi madre.|Estoy atento a lo que necesita mi madre.|¿Por qué miras tanto el móvil?|Estoy pendiente de mi madre, que está enferma.|C
+Hay que echar una mano.|Es necesario ayudar con alguna tarea.|Papá tiene mucho que hacer.|Hay que echar una mano con la comida.|C
+Voy a recoger a los niños.|Vas a buscar a los niños y llevarlos contigo.|¿Sales ya del trabajo?|Sí, voy a recoger a los niños al colegio.|C
+Hoy me toca a mí.|Hoy soy yo quien debe hacer una tarea compartida.|¿Quién prepara la cena?|Hoy me toca a mí.|C
+Hacemos turnos.|Repartimos una tarea para hacerla en distintos momentos.|¿Cómo cuidáis del abuelo?|Hacemos turnos entre los hermanos.|C
+Se ha hecho mayor.|Ha crecido o ha llegado a una edad más avanzada.|Ya va solo al instituto.|Sí, se ha hecho mayor muy rápido.|C
+Está hecho un chaval.|Un adulto parece joven o tiene mucha energía.|Tu padre sale a correr cada día.|Sí, está hecho un chaval.|I
+No para quieto.|Se mueve mucho y siempre está haciendo algo.|¿Cómo es tu sobrino?|No para quieto, siempre está jugando.|C
+Tiene mucho carácter.|Expresa lo que quiere con fuerza y no cambia fácilmente de opinión.|Tu hermana no se deja convencer.|Sí, tiene mucho carácter.|C
+Es muy suyo.|Tiene costumbres u opiniones propias y le gusta mantenerlas.|Tu tío siempre come a la misma hora.|Sí, es muy suyo.|I
+Cada uno es como es.|Aceptas que las personas tienen maneras de ser diferentes.|Yo soy muy hablador y él es callado.|Bueno, cada uno es como es.|C
+Lo hablamos en casa.|Decidiremos algo después de hablarlo con la familia.|¿Os apuntáis al viaje?|Lo hablamos en casa y mañana te digo.|C
+Vamos a comer todos juntos.|Toda la familia va a compartir una comida.|¿Qué hacemos el domingo?|Vamos a comer todos juntos en casa de mamá.|C
+La familia es lo primero.|Consideras que cuidar de tu familia es muy importante.|He cambiado el viaje para estar con mi padre.|Te entiendo. La familia es lo primero.|C
+¿Cómo lo lleváis?|Preguntas cómo vive un grupo una situación nueva o difícil.|Con el bebé dormimos muy poco.|¿Cómo lo lleváis?|C
+Te echo de menos.|Sientes la falta de alguien y quieres estar con esa persona.|Te echo de menos desde que te mudaste.|Yo también. Iré a verte pronto.|C
+Cuídate mucho.|Deseas que alguien esté bien y cuide de sí mismo.|Me voy, mamá. Te llamo mañana.|Vale, cuídate mucho.|C
+@amigos|Entre amigos|☕
+¿Qué te cuentas?|Invitas a un amigo a contarte novedades de su vida.|¡Hola, Sara! ¿Qué te cuentas?|He empezado unas clases de baile.|I
+Tenemos que ponernos al día.|Queremos contarnos lo que ha pasado desde la última vez.|Hace meses que no hablamos.|Tenemos que ponernos al día.|C
+¿Tomamos algo?|Propones beber algo juntos en un bar o una cafetería.|Ya hemos terminado el paseo.|¿Tomamos algo antes de irnos?|C
+Te invito yo.|Esta vez pagaré lo que tomemos.|¿Cuánto te debo por el café?|Nada, te invito yo.|C
+La próxima, yo.|Dices que pagarás tú en la siguiente ocasión.|Hoy invito yo.|Vale, pero la próxima, yo.|I
+Vamos a medias.|Cada persona paga la mitad o comparte algo por igual.|¿Pedimos una pizza?|Sí, vamos a medias.|C
+Cuenta conmigo.|Dices que pueden confiar en tu ayuda o participación.|Necesito ayuda para la mudanza.|Cuenta conmigo el sábado.|C
+Para eso estamos.|Ayudar te parece natural porque hay amistad o confianza.|Gracias por venir a buscarme.|Para eso estamos.|C
+Me caes bien.|Te gusta la manera de ser de una persona.|Me caes bien, siempre me escuchas.|Gracias. Contigo también estoy a gusto.|C
+Tenemos mucho en común.|Compartimos gustos, ideas o experiencias.|A los dos nos gusta viajar y cocinar.|Sí, tenemos mucho en común.|C
+Es de confianza.|Puedes confiar en esa persona.|¿Le puedo dejar las llaves a Marta?|Sí, es de confianza.|C
+Somos uña y carne.|Somos muy amigos y pasamos mucho tiempo juntos.|Siempre estás con Elena.|Sí, somos uña y carne.|I
+Me lo paso muy bien contigo.|Disfruto cuando estamos juntos.|Me lo paso muy bien contigo.|Yo también. Tenemos que repetir.|C
+Menuda tarde hemos pasado.|La tarde ha sido especial; el tono indica si ha sido buena o mala.|No he parado de reír.|Menuda tarde hemos pasado.|I
+No te cortes.|Animas a alguien a participar o pedir algo sin vergüenza.|¿Puedo coger otra galleta?|Claro, no te cortes.|I
+Siéntete como en casa.|Quieres que tu invitado esté tranquilo y cómodo.|No sé dónde dejar el abrigo.|Donde quieras. Siéntete como en casa.|C
+Te acompaño.|Voy contigo a algún sitio.|Voy a la parada de autobús.|Te acompaño, me viene de camino.|C
+Te acerco en coche.|Te llevo en coche a un lugar cercano o a tu destino.|Ya no hay autobuses.|No te preocupes, te acerco en coche.|C
+Avísame cuando llegues.|Pides un mensaje para saber que la otra persona ha llegado.|Me voy a casa andando.|Vale, avísame cuando llegues.|C
+No hace falta que traigas nada.|No necesitas llevar comida, bebida o un regalo.|¿Qué llevo a la cena?|No hace falta que traigas nada.|C
+Te debo una.|Agradeces un favor y ofreces ayudar en otra ocasión.|Ya he recogido tu paquete.|Gracias, te debo una.|I
+¡Cuánto me alegro por ti!|Te pone contento que a otra persona le vaya bien.|¡Me han dado el trabajo!|¡Cuánto me alegro por ti!|C
+Aquí me tienes.|Dices que estás disponible para escuchar o ayudar.|Necesito hablar con alguien.|Aquí me tienes. Cuéntame.|C
+No perdamos el contacto.|Quieres seguir hablando con alguien aunque os veáis menos.|Me mudo a otra ciudad.|No perdamos el contacto.|C
+Hay que repetir.|Quieres volver a hacer algo que habéis disfrutado.|La cena ha estado genial.|Sí, hay que repetir.|C
+@trabajo|En el trabajo|▣
+¿Qué tal el curro?|Preguntas cómo va el trabajo; «curro» es una palabra informal.|¿Qué tal el curro?|Bien, aunque esta semana tengo mucho que hacer.|I
+Estoy hasta arriba.|Tienes demasiado trabajo o demasiadas tareas.|¿Puedes revisar esto ahora?|Estoy hasta arriba. Lo miro por la tarde.|I
+Voy a tope.|Estás muy ocupado o trabajando con mucha intensidad.|¿Tienes cinco minutos?|Ahora voy a tope. Luego te llamo.|I
+No doy abasto.|Tienes tantas cosas que hacer que no consigues terminarlas.|Hoy no paran de entrar pedidos.|Sí, no doy abasto.|C
+Me pongo con ello.|Vas a empezar a hacer una tarea.|Falta revisar este documento.|Vale, me pongo con ello.|C
+Lo tengo pendiente.|Todavía no has hecho algo que debes hacer.|¿Has enviado el presupuesto?|Lo tengo pendiente. Lo envío hoy.|C
+En cuanto pueda.|Harás algo cuando tengas tiempo o sea posible.|¿Puedes mirar mi correo?|Sí, en cuanto pueda.|C
+Lo dejamos para mañana.|Decidís hacer algo al día siguiente.|Nos falta revisar una página.|Lo dejamos para mañana, ya es tarde.|C
+Vamos por partes.|Propones tratar una cosa cada vez.|Hay tres problemas con el proyecto.|Vamos por partes. Empecemos por el primero.|C
+Al grano.|Pides hablar directamente de lo importante.|Tenemos solo diez minutos.|Pues al grano: ¿qué tenemos que decidir?|I
+¿En qué punto estamos?|Preguntas cuánto se ha avanzado en una tarea.|¿En qué punto estamos con la web?|El diseño está listo; falta revisar los textos.|C
+Hay que ponerse las pilas.|Es necesario esforzarse y actuar con más energía.|La entrega es el viernes.|Hay que ponerse las pilas.|I
+Lo sacamos adelante.|Conseguimos terminar algo aunque sea difícil.|El proyecto parece complicado.|Con tiempo y ayuda, lo sacamos adelante.|C
+Tiene buena pinta.|Parece que algo va a salir bien.|Mira la primera versión del diseño.|Tiene buena pinta. Me gustan los colores.|I
+Esto no cuadra.|Algo no parece correcto o no coincide con lo demás.|El total es distinto al de ayer.|Esto no cuadra. Revisemos las cifras.|C
+Hay que darle una vuelta.|Hay que pensar de nuevo en una idea para mejorarla.|La propuesta es un poco cara.|Sí, hay que darle una vuelta.|I
+Te mantengo al tanto.|Te iré contando las novedades.|¿Ya hay respuesta del cliente?|Todavía no. Te mantengo al tanto.|C
+Te pongo en copia.|Incluyo tu dirección para que recibas también el correo.|Envía el informe a Ana.|Vale, y te pongo en copia.|C
+Me viene bien esa hora.|Esa hora encaja con mis planes.|¿Hablamos a las diez?|Sí, me viene bien esa hora.|C
+Tengo una reunión.|Voy a hablar de trabajo con otras personas.|¿Comemos juntos?|Hoy no puedo, tengo una reunión.|C
+Estoy de baja.|No trabajo temporalmente por un motivo de salud reconocido.|¿Por qué no viene Luis?|Está de baja desde el lunes.|C
+Estoy de vacaciones.|Durante unos días no trabajo para descansar.|¿Te llamo mañana a la oficina?|Estoy de vacaciones hasta el lunes.|C
+Salgo a las seis.|Mi jornada de trabajo termina a las seis.|¿A qué hora acabas hoy?|Salgo a las seis.|C
+Hago horas extra.|Trabajo más horas de las habituales.|Últimamente llegas tarde a casa.|Sí, hago horas extra esta semana.|C
+Buen trabajo.|Felicitas a alguien por lo que ha hecho.|He terminado la presentación.|Buen trabajo. Se entiende todo muy bien.|C
+@barrio|Por el barrio|▤
+¿Eres nuevo por aquí?|Preguntas si alguien acaba de llegar al barrio o al lugar.|No te había visto antes. ¿Eres nuevo por aquí?|Sí, me mudé ayer.|C
+Vivo aquí al lado.|Tu casa está muy cerca.|¿Tienes que coger el autobús?|No, vivo aquí al lado.|C
+Está a la vuelta de la esquina.|Un lugar está muy cerca, después de girar en una esquina.|¿Dónde está la panadería?|Está a la vuelta de la esquina.|C
+¿Hay una farmacia cerca?|Quieres encontrar una farmacia próxima.|Perdona, ¿hay una farmacia cerca?|Sí, enfrente del mercado.|C
+Sigue todo recto.|Indicas que alguien debe continuar sin girar.|¿Cómo llego a la plaza?|Sigue todo recto hasta la fuente.|C
+Gira a la derecha.|Indicas que alguien debe tomar el camino de la derecha.|¿Y después del semáforo?|Gira a la derecha.|C
+No tiene pérdida.|Es fácil encontrar el lugar.|¿Llegaré bien a tu casa?|Sí, es la casa azul. No tiene pérdida.|C
+Me he perdido.|No sabes dónde estás o cómo llegar.|¿Por qué has tardado tanto?|Me he perdido entre estas calles.|C
+¿Quién es el último?|Preguntas quién está al final de una cola.|Buenos días. ¿Quién es el último?|Yo. Tú vas después de mí.|C
+Guárdame el sitio.|Pides que mantengan tu lugar mientras te apartas un momento.|Voy a coger una bolsa. Guárdame el sitio.|Vale, pero vuelve pronto.|C
+Hay mucho ambiente.|Hay gente y actividad agradable en un lugar.|La plaza está llena de terrazas.|Sí, hay mucho ambiente los viernes.|C
+Es un barrio tranquilo.|En esa zona suele haber poco ruido o movimiento.|¿Qué tal donde vives?|Es un barrio tranquilo y se duerme bien.|C
+Nos conocemos de vista.|Nos hemos visto varias veces, pero apenas hemos hablado.|¿Conoces al vecino del tercero?|Nos conocemos de vista.|C
+¿Te han dejado un paquete?|Preguntas si alguien ha recibido un envío para ti.|No estaba cuando vino el repartidor.|¿Te han dejado un paquete en casa de Ana?|C
+El ascensor está averiado.|El ascensor no funciona.|¿Por qué subes por la escalera?|El ascensor está averiado.|C
+Hay obras en la calle.|Están construyendo o arreglando algo en la calle.|No puedo pasar por ahí.|Hay obras en la calle esta semana.|C
+Menudo ruido.|Te sorprende o molesta un ruido fuerte.|Están taladrando otra vez.|Menudo ruido. No puedo concentrarme.|I
+¿Podéis bajar un poco la música?|Pides a varias personas que pongan la música menos alta.|¿Podéis bajar un poco la música?|Sí, perdona. No sabíamos que se oía tanto.|C
+Hay reunión de vecinos.|Las personas del edificio van a hablar de asuntos comunes.|¿Por qué hay un aviso en el portal?|Hay reunión de vecinos el jueves.|C
+Se ha estropeado el telefonillo.|No funciona el aparato para hablar con quien llama al portal.|Llevo rato llamando abajo.|Se ha estropeado el telefonillo. Te abro.|C
+Qué pequeño es el mundo.|Te sorprende encontrar una relación entre personas o lugares.|Tu vecina fue mi profesora.|¡Qué pequeño es el mundo!|C
+Nos vemos por el barrio.|Te despides de alguien que vive o pasa por la misma zona.|Me voy a hacer unos recados.|Vale, nos vemos por el barrio.|C
+La parada está enfrente.|El lugar donde se coge el transporte está al otro lado.|¿Dónde cojo el autobús?|La parada está enfrente.|C
+Está a cinco minutos andando.|Se llega al lugar caminando unos cinco minutos.|¿Está lejos el mercado?|No, está a cinco minutos andando.|C
+¿Sabes dónde se tira esto?|Preguntas en qué contenedor debes dejar un residuo.|Tengo una pila gastada. ¿Sabes dónde se tira esto?|Hay un punto de recogida en la tienda.|C
+@humor|Bromas y confianza|☺
+Es broma.|Dices que no hablas en serio.|Me he comido toda tu tarta. Es broma.|¡Menos mal! La quería para esta noche.|C
+Estoy de coña.|Dices de manera muy informal que estás bromeando.|¿De verdad te vas a vivir a la Luna?|No, estoy de coña.|I
+No me tomes el pelo.|Pides que no se rían de ti haciéndote creer algo falso.|Dicen que mañana no hay que trabajar.|No me tomes el pelo, que es martes.|I
+¿Me estás vacilando?|Preguntas, con confianza o enfado, si se están burlando de ti.|Tu coche está en el tejado.|¿Me estás vacilando?|I
+Qué gracia me hace.|Algo te resulta divertido.|Mira cómo se esconde el gato.|Qué gracia me hace.|C
+Me parto.|Algo te hace reír muchísimo.|¿Has visto el vídeo del perro?|Sí, me parto cada vez que lo veo.|I
+Me muero de risa.|Algo te hace reír mucho; no se dice de forma literal.|Tu imitación es buenísima.|Me muero de risa con ella.|I
+No tiene ninguna gracia.|Algo no te parece divertido y puede molestarte.|Te he escondido las llaves.|No tiene ninguna gracia. Llego tarde.|C
+Era por hacer la gracia.|Hiciste algo para provocar una risa.|¿Por qué has puesto esa voz?|Era por hacer la gracia.|I
+¿Lo dices en serio?|Te sorprende algo y quieres confirmar que no es una broma.|He ganado un viaje.|¿Lo dices en serio?|C
+Ni de broma.|Rechazas algo con mucha claridad.|¿Saltas al agua helada?|Ni de broma. Está demasiado fría.|I
+Anda ya.|Expresas sorpresa o dices que no crees algo.|He corrido veinte kilómetros sin parar.|¡Anda ya! ¿De verdad?|I
+Venga ya.|Muestras que algo te parece increíble o poco creíble.|Las entradas cuestan quinientos euros.|¡Venga ya! Eso es muchísimo.|I
+No me digas.|Expresas sorpresa por una noticia.|Marta vuelve a vivir aquí.|¡No me digas! Qué bien.|C
+Lo que faltaba.|Algo añade un problema a una situación que ya era difícil.|Llegamos tarde y ahora llueve.|Lo que faltaba.|I
+Tierra, trágame.|Sientes mucha vergüenza y quisieras desaparecer del lugar.|He saludado a alguien que no conocía.|Uf, de esos momentos de «tierra, trágame».|I
+Vaya tela.|Expresas sorpresa, molestia o asombro por algo.|Han vuelto a perder mi paquete.|Vaya tela. Es la segunda vez.|I
+Menudo lío.|Una situación te parece confusa o complicada.|Hay tres cambios de horario.|Menudo lío. Mejor lo escribimos.|I
+Eres la leche.|Expresas admiración o sorpresa; el tono puede cambiar el sentido.|He arreglado el ordenador en cinco minutos.|Eres la leche. ¡Gracias!|I
+Qué ocurrencia.|Una idea te parece sorprendente o divertida.|Vamos a hacer una fiesta de pijamas para adultos.|¡Qué ocurrencia! Puede ser divertido.|C
+No te pases.|Pides que alguien no vaya demasiado lejos con lo que dice o hace.|Voy a gastarles otra broma.|No te pases, ya se han enfadado.|I
+Sin pasarse.|Pides hacer algo con moderación.|¿Pongo música alta?|Sí, pero sin pasarse.|C
+Se te ha ido la mano.|Has hecho algo en exceso, sin querer o sin medirlo.|La sopa está muy salada.|Se te ha ido la mano con la sal.|I
+Es un decir.|Aclara que tus palabras no deben entenderse de forma literal.|He esperado mil años.|Bueno, es un decir. Han sido diez minutos.|C
+Con cariño, ¿eh?|Señalas que una broma no pretende hacer daño, aunque puede molestar.|Eres un poco despistado. Con cariño, ¿eh?|Ya lo sé, siempre pierdo las gafas.|I
+@gimnasio|En movimiento|↗
+¿Cuántas series te quedan?|Preguntas cuánto le falta a alguien para acabar con una máquina.|¿Cuántas series te quedan?|Dos, y después la tienes libre.|C
+¿Podemos turnarnos?|Propones usar una cosa por turnos.|Yo también necesito esa máquina. ¿Podemos turnarnos?|Sí, tú haces una serie mientras descanso.|C
+Estoy calentando.|Preparas el cuerpo con movimientos suaves antes de entrenar.|¿Ya has empezado?|Estoy calentando cinco minutos.|C
+Voy a estirar un poco.|Vas a alargar suavemente los músculos con algunos movimientos.|¿Te vas ya?|Voy a estirar un poco antes.|C
+Hoy toca pierna.|Hoy vas a entrenar los músculos de las piernas.|¿Qué vas a entrenar?|Hoy toca pierna.|I
+Estoy en baja forma.|Ahora tienes menos fuerza o resistencia física de la que deseas.|¿Por qué te cansas al subir escaleras?|Estoy en baja forma, tengo que moverme más.|C
+Quiero ponerme en forma.|Quieres mejorar tu fuerza o resistencia física.|¿Por qué te has apuntado al gimnasio?|Quiero ponerme en forma.|C
+Me falta el aire.|Te cuesta respirar con normalidad.|¿Paramos de correr?|Sí, me falta el aire.|C
+Estoy reventado.|Estás muy cansado después de un esfuerzo.|¿Seguimos entrenando?|Hoy no, estoy reventado.|I
+Tengo agujetas.|Te duelen los músculos después de un esfuerzo al que no estás acostumbrado.|¿Por qué bajas las escaleras tan despacio?|Tengo agujetas de ayer.|C
+No puedo más.|Has llegado a tu límite y necesitas parar.|¿Hacemos otra vuelta?|No puedo más, necesito descansar.|C
+Voy a mi ritmo.|Haces algo a la velocidad que te resulta adecuada.|Puedes correr más despacio.|Sí, voy a mi ritmo.|C
+Poco a poco.|Haces algo de manera gradual, sin querer terminarlo todo enseguida.|Todavía no consigo correr mucho.|Poco a poco. Cada día será más fácil.|C
+Una más y ya.|Propones una última repetición o intento.|¿Cuántas repeticiones faltan?|Una más y ya.|I
+Hoy me lo tomo con calma.|Hoy vas a hacer las cosas sin prisa ni mucho esfuerzo.|¿Vas a entrenar fuerte?|No, hoy me lo tomo con calma.|C
+Me he apuntado al gimnasio.|Te has inscrito para poder ir al gimnasio.|¿Qué haces por las tardes?|Me he apuntado al gimnasio.|C
+Llevo tiempo sin entrenar.|Hace bastante que no haces ejercicio de entrenamiento.|¿Por qué hoy te cuesta tanto entrenar?|Llevo tiempo sin entrenar.|C
+Hay que ser constante.|Es importante repetir una actividad de manera regular.|Quiero mejorar mi resistencia.|Hay que ser constante y tener paciencia.|C
+Me cuesta arrancar.|Lo más difícil para ti es empezar una actividad.|¿Te gusta salir a correr?|Sí, pero me cuesta arrancar por la mañana.|I
+Luego me siento mejor.|Después de una actividad te encuentras más a gusto.|¿Por qué sales a pasear?|Porque luego me siento mejor.|C
+¿Está libre esta máquina?|Preguntas si puedes usar una máquina.|Perdona, ¿está libre esta máquina?|Sí, ya he terminado.|C
+Voy a por agua.|Vas a buscar agua para beber.|Hacemos una pausa.|Perfecto, voy a por agua.|C
+Me he hecho daño.|Sientes dolor después de un golpe o un movimiento.|¿Por qué has parado?|Me he hecho daño en el tobillo.|C
+Hoy descanso.|Hoy no vas a entrenar.|¿Vienes al gimnasio?|No, hoy descanso. Nos vemos mañana.|C
+Lo importante es moverse.|Consideras valioso hacer actividad física, aunque sea sencilla.|Hoy solo he dado un paseo.|Está bien, lo importante es moverse.|C
+@actualidad|Opiniones y actualidad|◉
+¿Has visto las noticias?|Preguntas si alguien conoce las novedades del día.|¿Has visto las noticias?|Sí, han hablado del transporte público.|C
+¿Qué opinas de esto?|Pides la opinión de alguien sobre un tema.|Quieren cambiar el horario de la biblioteca.|¿Qué opinas de esto?|C
+Desde mi punto de vista.|Presentas tu manera personal de entender algo.|Desde mi punto de vista, faltan más autobuses.|Yo también creo que pasan pocos.|C
+Yo lo veo de otra manera.|Tu opinión es diferente.|Creo que deberían cerrar la calle al tráfico.|Yo lo veo de otra manera.|C
+Estoy de acuerdo contigo.|Compartes la opinión de otra persona.|El parque necesita más árboles.|Estoy de acuerdo contigo.|C
+No estoy de acuerdo.|Tu opinión es distinta de la que acabas de escuchar.|El barrio no necesita una biblioteca.|No estoy de acuerdo. Mucha gente la usaría.|C
+En parte tienes razón.|Aceptas una parte de lo que alguien dice.|El centro está demasiado lleno.|En parte tienes razón, pero hay zonas tranquilas.|C
+Eso es verdad.|Consideras cierta una afirmación.|El autobús llega mejor al hospital que antes.|Eso es verdad.|C
+No es tan sencillo.|Piensas que hay más dificultades de las que parece.|Basta con construir más viviendas.|No es tan sencillo. Hay que pensar dónde.|C
+Hay de todo.|Dentro de un grupo existen personas o casos diferentes.|¿Todos los vecinos apoyan el cambio?|Hay de todo. Algunos sí y otros no.|C
+No se puede generalizar.|No todos los miembros de un grupo son iguales.|Los jóvenes nunca leen.|No se puede generalizar. Mi hija lee mucho.|C
+Cada cual tiene su opinión.|Las personas pueden pensar de maneras distintas.|A mí me gusta la propuesta y a ti no.|Sí, cada cual tiene su opinión.|C
+Habría que ver los datos.|Quieres comprobar la información antes de sacar una conclusión.|Dicen que ahora hay menos tráfico.|Habría que ver los datos.|C
+¿De dónde has sacado eso?|Preguntas cuál es la fuente de una información.|Parece que van a cerrar el centro de salud.|¿De dónde has sacado eso?|C
+No te creas todo lo que lees.|Recuerdas que algunos textos pueden contener información falsa.|Lo he visto en una publicación.|No te creas todo lo que lees.|C
+Habrá que informarse.|Es necesario buscar más información.|No sé qué propone cada partido.|Habrá que informarse antes de votar.|C
+Está por ver.|Todavía no se sabe si algo ocurrirá o funcionará.|Dicen que el nuevo plan resolverá el problema.|Está por ver.|C
+Una cosa es decirlo y otra hacerlo.|Hablar de una acción es más fácil que realizarla.|Prometen arreglar todas las calles este año.|Una cosa es decirlo y otra hacerlo.|C
+Esto nos afecta a todos.|Una situación tiene consecuencias para toda la comunidad.|Van a reducir los autobuses.|Esto nos afecta a todos.|C
+Hay que llegar a un acuerdo.|Es necesario encontrar una decisión que varias partes acepten.|Los vecinos quieren horarios distintos.|Hay que llegar a un acuerdo.|C
+Vamos a respetar los turnos.|Pides que cada persona espere su momento para hablar.|No os oigo si habláis a la vez.|Vamos a respetar los turnos.|C
+Sin faltar al respeto.|Pides expresar desacuerdo sin insultar ni tratar mal.|Podemos discutir la propuesta.|Sí, pero sin faltar al respeto.|C
+Prefiero cambiar de tema.|Quieres dejar una conversación y hablar de otra cosa.|Llevamos una hora discutiendo de política.|Prefiero cambiar de tema.|C
+Voy a votar.|Vas a participar en una elección.|¿Qué vas a hacer el domingo por la mañana?|Voy a votar y después daré un paseo.|C
+El coste de la vida ha subido.|Ahora cuesta más pagar lo que necesitamos para vivir.|Con el mismo dinero compro menos.|Sí, el coste de la vida ha subido.|C
+@compras|De compras|♧
+¿Cuánto cuesta?|Preguntas el precio de algo.|¿Cuánto cuesta esta libreta?|Tres euros.|C
+¿Cuánto es?|Preguntas cuánto tienes que pagar en total.|Aquí tiene el pan y la leche.|Gracias. ¿Cuánto es?|C
+Solo estoy mirando.|Dices que todavía no necesitas ayuda ni has decidido comprar.|¿Te puedo ayudar?|Gracias, solo estoy mirando.|C
+¿Tenéis otra talla?|Preguntas si la misma prenda existe en otro tamaño.|Esta camiseta me queda pequeña.|¿Tenéis otra talla?|C
+Me queda grande.|Una prenda es demasiado grande para tu cuerpo.|¿Qué tal los pantalones?|Me quedan grandes. Necesito una talla menos.|C
+Me queda bien.|Una prenda tiene el tamaño adecuado o te favorece.|¿Qué tal esta chaqueta?|Te queda bien. Puedes moverte con comodidad.|C
+¿Me lo puedo probar?|Pides ponerte una prenda para comprobar cómo te queda.|Me gusta este abrigo. ¿Me lo puedo probar?|Sí, el probador está al fondo.|C
+¿Dónde están los probadores?|Buscas el espacio para probarte ropa.|¿Dónde están los probadores?|A la izquierda, junto a los espejos.|C
+Me lo llevo.|Decides comprar algo.|Este bolso me gusta. Me lo llevo.|Perfecto, te lo cobro aquí.|C
+Me lo voy a pensar.|Todavía no decides y quieres pensarlo más.|¿Te llevas la bicicleta?|Me lo voy a pensar. Es bastante cara.|C
+Se me va de presupuesto.|Algo cuesta más de lo que puedes o quieres gastar.|¿Te gusta este sofá?|Sí, pero se me va de presupuesto.|C
+Es una ganga.|Algo tiene un precio muy bueno para lo que ofrece.|Este abrigo cuesta diez euros.|Es una ganga.|I
+Está de oferta.|Se vende temporalmente a un precio más bajo.|¿Por qué está más barato?|Está de oferta esta semana.|C
+Está rebajado.|El precio actual es menor que el anterior.|¿Este jersey también está rebajado?|Sí, cuesta la mitad.|C
+¿Se puede pagar con tarjeta?|Preguntas si aceptan una tarjeta para pagar.|¿Se puede pagar con tarjeta?|Sí, acerca la tarjeta aquí.|C
+Pago en efectivo.|Vas a pagar con billetes o monedas.|¿Cómo quieres pagar?|Pago en efectivo.|C
+¿Tienes suelto?|Preguntas si alguien tiene monedas o billetes pequeños.|La máquina no acepta billetes. ¿Tienes suelto?|Sí, tengo dos monedas.|I
+Quédate con el cambio.|Dejas a la otra persona el dinero que sobra del pago.|Te tengo que devolver un euro.|Quédate con el cambio.|C
+¿Me das el tique?|Pides el papel que demuestra lo que has comprado.|¿Necesitas algo más?|Sí, ¿me das el tique?|C
+Quería devolver esto.|Quieres entregar una compra y solicitar que te devuelvan el dinero.|Quería devolver esto. No es la talla correcta.|¿Tienes el tique?|C
+¿Se puede cambiar?|Preguntas si puedes entregar un producto y recibir otro.|Es un regalo. ¿Se puede cambiar?|Sí, guarda el tique.|C
+Está agotado.|Ya no quedan unidades para vender.|¿Tenéis este libro?|Ahora está agotado. Llegará la semana que viene.|C
+Lo tenemos por encargo.|La tienda lo consigue si lo pides previamente.|¿Tenéis esa lámpara?|Lo tenemos por encargo; tarda unos días.|C
+¿Necesitas bolsa?|Preguntas si alguien quiere una bolsa para llevar la compra.|Ya está todo. ¿Necesitas bolsa?|No, gracias, llevo una.|C
+Nada más, gracias.|Dices que ya no quieres comprar o pedir otra cosa.|¿Te pongo algo más?|Nada más, gracias.|C
+@comida|A la mesa|◡
+¿Qué hay de comer?|Preguntas qué comida se va a tomar.|Huele muy bien. ¿Qué hay de comer?|Lentejas con verduras.|C
+Tengo un hambre que no veas.|Tienes muchísima hambre.|¿Cenamos ya?|Sí, tengo un hambre que no veas.|I
+Me apetece algo ligero.|Quieres comer algo que no resulte pesado.|¿Pedimos un plato grande?|Prefiero una ensalada. Me apetece algo ligero.|C
+¿Qué te pongo?|Preguntas qué quiere tomar o comer alguien.|Buenas, ¿qué te pongo?|Un café con leche, por favor.|C
+Un café con leche, por favor.|Pides café mezclado con leche.|¿Qué vas a tomar?|Un café con leche, por favor.|C
+Para mí, lo mismo.|Pides lo que acaba de pedir otra persona.|Yo quiero una tortilla.|Para mí, lo mismo.|C
+¿Tenéis menú del día?|Preguntas si hay una comida con varios platos a precio fijo.|¿Tenéis menú del día?|Sí, está escrito en la pizarra.|C
+¿Qué lleva este plato?|Preguntas por los ingredientes de una comida.|¿Qué lleva este plato?|Arroz, verduras y pescado.|C
+Sin cebolla, por favor.|Pides que no añadan cebolla a la comida.|¿Cómo quieres el bocadillo?|Sin cebolla, por favor.|C
+Soy alérgico a los frutos secos.|Comer frutos secos puede causarte una reacción de salud.|Soy alérgico a los frutos secos. ¿Este postre lleva?|Voy a comprobarlo en cocina.|C
+¿Podemos pedir ya?|Indicas que habéis decidido qué comer.|Perdona, ¿podemos pedir ya?|Sí, ahora os tomo nota.|C
+Para compartir.|Algo es para que coman o usen varias personas.|¿La ensalada es para ti?|No, es para compartir.|C
+¿Me pasas la sal?|Pides que alguien te acerque la sal.|¿Me pasas la sal?|Sí, aquí la tienes.|C
+Que aproveche.|Deseas que alguien disfrute de su comida.|Ya está la comida en la mesa.|Que aproveche.|C
+Está buenísimo.|La comida te gusta mucho.|¿Qué tal la sopa?|Está buenísima. ¿Cómo la has hecho?|C
+Está en su punto.|La comida tiene la cocción o la preparación adecuada.|¿El arroz está demasiado blando?|No, está en su punto.|C
+Le falta sal.|La comida necesita más sal para tu gusto.|¿Qué te parece la crema?|Está buena, pero le falta sal.|C
+Está soso.|La comida tiene poco sabor o poca sal.|¿Te gusta el guiso?|Está un poco soso.|C
+Me he quedado lleno.|Has comido suficiente y no necesitas más.|¿Quieres repetir?|No, me he quedado lleno.|C
+No puedo con todo.|No consigues terminar toda la comida que tienes.|La ración es enorme.|Sí, no puedo con todo.|C
+¿Me lo ponéis para llevar?|Pides llevarte la comida en un recipiente.|Me ha sobrado la mitad. ¿Me lo ponéis para llevar?|Sí, ahora lo preparo.|C
+La cuenta, por favor.|Pides saber y pagar lo que habéis consumido.|¿Vais a tomar postre?|No, la cuenta, por favor.|C
+¿Nos cobras por separado?|Pides que cada persona pague su parte.|¿Pagáis todo junto?|¿Nos cobras por separado?|C
+Reservamos para dos.|Pedimos una mesa para dos personas.|Buenas tardes. Reservamos para dos a las nueve.|Sí, vuestra mesa está preparada.|C
+Nos han dado mesa.|El restaurante ha encontrado un sitio para que comamos.|¿Había sitio al final?|Sí, nos han dado mesa junto a la ventana.|C
+@transporte|De un sitio a otro|→
+¿Este autobús va al centro?|Preguntas si el autobús pasa por el centro.|Perdona, ¿este autobús va al centro?|Sí, tienes que bajar en la plaza.|C
+¿En qué parada me bajo?|Preguntas dónde debes salir del autobús o del metro.|Voy al hospital. ¿En qué parada me bajo?|En la siguiente.|C
+Me he pasado de parada.|Has seguido viajando después del lugar donde debías bajar.|¿Por qué vuelves hacia atrás?|Me he pasado de parada.|C
+Tengo que hacer transbordo.|Necesitas cambiar de vehículo o de línea para llegar.|¿Vas directamente al trabajo?|No, tengo que hacer transbordo.|C
+¿Cuánto tarda en llegar?|Preguntas cuánto falta para que llegue algo o alguien.|¿Cuánto tarda en llegar el tren?|Unos diez minutos.|C
+Lleva retraso.|Algo va más tarde de lo previsto.|El tren tenía que estar aquí.|Sí, lleva retraso.|C
+Lo he perdido por los pelos.|No has conseguido llegar a tiempo por muy poco.|¿Has cogido el autobús?|No, lo he perdido por los pelos.|I
+He llegado justo a tiempo.|Has llegado cuando casi era demasiado tarde.|¿Has podido subir al tren?|Sí, he llegado justo a tiempo.|C
+Voy con tiempo.|Sales pronto para no tener que correr.|¿Por qué sales tan temprano?|Voy con tiempo por si hay tráfico.|C
+Voy tarde.|Estás llegando después de la hora prevista.|¿Puedes hablar ahora?|No, voy tarde al trabajo.|C
+Estoy de camino.|Ya has salido y te diriges al lugar.|¿Cuándo llegas?|Estoy de camino. En diez minutos estoy ahí.|C
+Ya estoy llegando.|Te falta poco para llegar.|¿Dónde estás?|Ya estoy llegando a tu calle.|C
+Hay atasco.|Hay tantos vehículos que el tráfico avanza muy despacio.|¿Por qué tardas tanto?|Hay atasco en la entrada de la ciudad.|C
+No hay quien aparque.|Es muy difícil encontrar sitio para dejar el coche.|Llevo veinte minutos dando vueltas.|Hoy no hay quien aparque.|I
+¿Me puedes llevar?|Pides a alguien que te transporte en su vehículo.|¿Vas hacia la estación? ¿Me puedes llevar?|Sí, sube.|C
+Te dejo aquí.|Paras en ese lugar para que la otra persona baje del coche.|La entrada está justo enfrente.|Perfecto, te dejo aquí.|C
+Abróchate el cinturón.|Pides que alguien se ponga el cinturón de seguridad.|¿Nos vamos ya?|Sí, abróchate el cinturón.|C
+Voy andando.|Vas a ir a pie.|¿Coges el coche para ir a la tienda?|No, voy andando.|C
+Me pilla de paso.|Un lugar está cerca del camino que ya vas a hacer.|¿Puedes dejar esto en Correos?|Sí, me pilla de paso.|I
+Me pilla lejos.|Un sitio está lejos de donde estás o de donde vives.|¿Vienes a ese gimnasio?|Me pilla lejos. Busco uno más cerca.|I
+¿Por dónde se va?|Preguntas qué camino debes seguir.|Perdona, ¿por dónde se va a la estación?|Por esta calle hasta el final.|C
+Han cortado la calle.|No se puede pasar por esa calle temporalmente.|¿Por qué damos la vuelta?|Han cortado la calle por las obras.|C
+Hay que dar un rodeo.|Necesitas usar un camino más largo para llegar.|El puente está cerrado.|Entonces hay que dar un rodeo.|C
+Un billete de ida y vuelta.|Pides un billete que incluye ir a un lugar y regresar.|¿Qué billete quieres?|Un billete de ida y vuelta a Toledo.|C
+¿Está ocupado este asiento?|Preguntas si puedes sentarte en un lugar.|Perdona, ¿está ocupado este asiento?|No, puedes sentarte.|C
+@salud|Cómo te encuentras|✚
+¿Qué te pasa?|Preguntas qué problema tiene alguien o por qué se encuentra mal.|Hoy estás muy callado. ¿Qué te pasa?|Me duele la cabeza.|C
+No me encuentro bien.|Sientes algún malestar físico o emocional.|¿Vienes a cenar?|Hoy no. No me encuentro bien.|C
+Me duele la garganta.|Sientes dolor en la parte del cuello por donde tragas.|¿Por qué hablas tan bajito?|Me duele la garganta.|C
+Estoy resfriado.|Tienes síntomas de un catarro, como mocos o estornudos.|¿Qué te pasa en la nariz?|Estoy resfriado desde ayer.|C
+Tengo fiebre.|La temperatura de tu cuerpo es más alta de lo normal.|¿Por qué hoy te quedas en casa?|Tengo fiebre.|C
+Tengo tos.|Expulsas aire por la boca repetidamente porque algo irrita la garganta o el pecho.|¿Por qué no has dormido bien?|Tengo tos y me despierto mucho.|C
+Me he mareado.|Has sentido que perdías el equilibrio o que todo daba vueltas.|¿Por qué te has sentado?|Me he mareado un momento.|C
+Estoy hecho polvo.|Te sientes muy cansado, enfermo o triste.|¿Cómo estás después de la semana?|Estoy hecho polvo. Necesito descansar.|I
+He dormido fatal.|Has dormido muy mal.|Hoy no consigo concentrarme.|He dormido fatal esta noche.|C
+Necesito descansar.|Tu cuerpo o tu mente necesitan una pausa.|¿Seguimos trabajando?|Necesito descansar un rato.|C
+Voy a pedir cita.|Vas a solicitar una hora para que te atiendan.|Llevo varios días con molestias.|Voy a pedir cita en el centro de salud.|C
+Tengo cita con el médico.|Tienes una hora reservada para una consulta médica.|¿Por qué sales antes hoy?|Tengo cita con el médico.|C
+¿Me puede atender alguien?|Pides ayuda o atención en un servicio.|Buenos días, ¿me puede atender alguien?|Sí, ahora viene mi compañera.|C
+¿Desde cuándo te pasa?|Preguntas cuándo empezó un problema.|Me molesta la espalda.|¿Desde cuándo te pasa?|C
+Me pasa de vez en cuando.|Algo te ocurre algunas veces, pero no siempre.|¿Te duele la cabeza todos los días?|No, me pasa de vez en cuando.|C
+Ya estoy mejor.|Te encuentras mejor que antes.|¿Sigues con dolor?|No tanto, ya estoy mejor.|C
+Voy mejorando.|Tu estado cambia poco a poco para estar mejor.|¿Qué tal la pierna?|Voy mejorando, aunque todavía me molesta.|C
+Me he recuperado.|Has vuelto a estar bien después de una enfermedad o un problema.|¿Sigues enfermo?|No, ya me he recuperado.|C
+Que te mejores.|Deseas que una persona enferma vuelva a encontrarse bien.|Hoy me quedo en cama.|Que te mejores. Hablamos mañana.|C
+Cuídate un poco.|Animas a alguien a prestar atención a su bienestar.|Últimamente trabajo sin parar.|Cuídate un poco, también necesitas descansar.|C
+No tengo fuerzas.|Te falta energía para hacer algo.|¿Salimos a dar una vuelta?|Hoy no tengo fuerzas.|C
+Me sienta mal.|Algo te produce malestar; aquí se habla de comida.|¿Quieres un vaso de leche?|No, gracias, me sienta mal.|C
+Estoy en ayunas.|No has comido ni bebido lo que se considera alimento durante un tiempo.|¿Has desayunado?|No, estoy en ayunas para la prueba.|C
+Me han dado el alta.|El médico ha indicado que termina tu estancia o tu baja médica.|¿Sigues en el hospital?|No, me han dado el alta.|C
+La salud es lo primero.|Consideras más importante estar bien que otras obligaciones.|Voy a posponer el viaje para recuperarme.|Claro, la salud es lo primero.|C
+@tiempo|El día a día|◷
+¿Qué hora es?|Preguntas la hora actual.|Perdona, ¿qué hora es?|Son las cuatro y media.|C
+Se me ha hecho tarde.|Has dejado pasar el tiempo y ahora vas con retraso.|¿Todavía estás en casa?|Sí, se me ha hecho tarde.|C
+Se me ha pasado el tiempo volando.|Te parece que el tiempo ha transcurrido muy rápido.|Ya llevamos dos horas hablando.|Se me ha pasado el tiempo volando.|C
+Ahora mismo.|Algo ocurre o se va a hacer inmediatamente.|¿Cuándo vienes?|Ahora mismo salgo de casa.|C
+Dentro de un rato.|Algo sucederá después de un tiempo corto, sin hora exacta.|¿Nos vamos ya?|Dentro de un rato, cuando termine esto.|C
+De aquí a un rato.|Algo ocurrirá tras un pequeño intervalo de tiempo.|¿Cuándo estará la comida?|De aquí a un rato. Está casi lista.|C
+En un momento.|Indicas que tardarás muy poco.|¿Puedes venir?|Sí, en un momento estoy contigo.|C
+No tengo prisa.|No necesitas hacer algo rápidamente.|Puedes sentarte mientras termino.|Claro, no tengo prisa.|C
+Date prisa.|Pides a alguien que haga algo más rápido.|El tren sale en diez minutos.|Date prisa, que lo perdemos.|C
+Sin prisa, pero sin pausa.|Propones avanzar de forma continua, sin correr.|Tenemos mucho que ordenar.|Sin prisa, pero sin pausa, lo acabaremos.|C
+Más vale tarde que nunca.|Es mejor hacer algo tarde que no hacerlo.|Por fin he llamado a mi primo.|Más vale tarde que nunca.|C
+Suelo levantarme temprano.|Normalmente sales de la cama a una hora temprana.|¿A qué hora empiezas el día?|Suelo levantarme temprano, sobre las siete.|C
+Se me han pegado las sábanas.|Te has quedado en la cama más tiempo del previsto.|¿Por qué llegas tarde?|Se me han pegado las sábanas.|I
+Voy a echarme una siesta.|Vas a dormir un rato durante el día, normalmente después de comer.|¿Qué vas a hacer ahora?|Voy a echarme una siesta.|C
+Me voy a la cama.|Vas a acostarte para dormir.|Ya no puedo más de sueño.|Me voy a la cama.|C
+Qué buen día hace.|El tiempo te parece agradable.|Hay sol y no hace mucho calor.|Qué buen día hace para pasear.|C
+Hace un frío que pela.|Hace mucho frío.|Ponte el abrigo.|Sí, hace un frío que pela.|I
+Hace un calor de narices.|Hace muchísimo calor; es una expresión informal.|No corre nada de aire.|Hace un calor de narices.|I
+Está lloviendo a cántaros.|Está lloviendo con mucha fuerza.|¿Salimos ahora?|Mejor esperamos. Está lloviendo a cántaros.|C
+Tiene pinta de llover.|Por cómo está el cielo, crees que va a llover.|Voy a llevar el paraguas.|Buena idea, tiene pinta de llover.|I
+Ha salido el sol.|El sol vuelve a verse después de estar oculto.|Ya no hay tantas nubes.|Sí, ha salido el sol.|C
+Se ha nublado.|El cielo se ha llenado de nubes.|Antes había sol.|Ahora se ha nublado.|C
+Está refrescando.|La temperatura está bajando y empieza a hacer fresco.|Voy a coger una chaqueta.|Sí, está refrescando.|C
+Hace un aire tremendo.|Sopla mucho viento.|Sujeta bien el sombrero.|Sí, hace un aire tremendo.|I
+A ver si mejora el tiempo.|Deseas que el tiempo sea más agradable.|Lleva tres días lloviendo.|A ver si mejora el tiempo para el paseo.|C
+@emociones|Lo que sentimos|✿
+Estoy a gusto.|Te sientes cómodo y bien en una situación.|¿Quieres irte a otro sitio?|No, estoy a gusto aquí.|C
+Me hace ilusión.|Una idea o un plan te produce alegría y ganas.|¿Te apetece visitar a tu hermana?|Sí, me hace ilusión.|C
+Tengo muchas ganas.|Deseas mucho hacer algo.|Mañana empieza el viaje.|Tengo muchas ganas de salir.|C
+Qué alegría.|Expresas que algo te pone contento.|¡Han aceptado mi solicitud!|¡Qué alegría!|C
+Me da pena.|Algo te produce tristeza.|Van a cerrar nuestra cafetería.|Me da pena. Íbamos mucho.|C
+Qué rabia.|Expresas enfado o molestia por algo que sale mal.|Se han agotado las entradas.|Qué rabia. Quería ir.|C
+Me da vergüenza.|Una situación te hace sentir incómodo ante otras personas.|¿Quieres cantar delante de todos?|Me da vergüenza.|C
+Me da corte.|Te cuesta hacer algo porque sientes vergüenza.|Pídele ayuda a la profesora.|Me da corte interrumpirla.|I
+Me da igual.|No tienes preferencia entre varias opciones.|¿Té o café?|Me da igual, lo que tengas.|C
+Me da pereza.|No tienes ganas de hacer algo porque requiere esfuerzo.|Tengo que ordenar el armario.|Me da pereza empezar.|C
+Estoy de buen humor.|Te sientes alegre y reaccionas de manera agradable.|Hoy sonríes mucho.|Sí, estoy de buen humor.|C
+Estoy de mal humor.|Te sientes molesto y es fácil que algo te enfade.|¿Te pasa algo?|Estoy de mal humor porque he dormido poco.|C
+Estoy agobiado.|Tienes tantas preocupaciones o tareas que te cuesta sentirte tranquilo.|¿Cómo llevas los exámenes?|Estoy agobiado, son muchos.|C
+Estoy harto.|Ya no soportas una situación que se repite.|Otra vez se ha estropeado el coche.|Estoy harto de tantas averías.|C
+Estoy preocupado.|Piensas en un posible problema y no estás tranquilo.|No sé cómo saldrá la entrevista.|Estoy preocupado.|C
+Me quedo más tranquilo.|Una explicación o noticia reduce tu preocupación.|Tu padre ya ha llegado bien.|Gracias, me quedo más tranquilo.|C
+Menos mal.|Sientes alivio porque se evita un problema.|He encontrado las llaves.|Menos mal, pensaba que las había perdido.|C
+Qué alivio.|Algo hace que dejes de sentir preocupación o tensión.|La prueba ha salido bien.|Qué alivio.|C
+No te preocupes.|Quieres que alguien deje de sentir preocupación.|Creo que he llegado demasiado pronto.|No te preocupes, ya está todo preparado.|C
+No le des más vueltas.|Animas a alguien a dejar de pensar repetidamente en lo mismo.|Sigo pensando en lo que dije ayer.|No le des más vueltas. Ya lo hablasteis.|C
+No te lo tomes a mal.|Pides que alguien no interprete tus palabras como un ataque.|No te lo tomes a mal, pero no puedo ir.|Tranquilo, lo entiendo.|C
+Me lo tomo con humor.|Decides reírte de una dificultad en vez de enfadarte.|He vuelto a olvidar el paraguas.|Bueno, me lo tomo con humor.|C
+Necesito desconectar.|Quieres dejar de pensar en obligaciones o preocupaciones un rato.|¿Por qué has apagado el móvil?|Necesito desconectar del trabajo.|C
+Me ha sentado bien.|Algo ha mejorado cómo te sientes.|¿Qué tal el paseo?|Me ha sentado bien. Estoy más tranquilo.|C
+Mañana será otro día.|Esperas una nueva oportunidad después de un día difícil.|Hoy me ha salido todo mal.|Descansa. Mañana será otro día.|C
+@planes|Quedamos|☆
+¿Te apetece venir?|Preguntas si alguien tiene ganas de acompañarte.|Vamos al cine. ¿Te apetece venir?|Sí, me apetece mucho.|C
+¿Te vienes?|Invitas a alguien a ir contigo.|Voy a dar un paseo. ¿Te vienes?|Sí, espera que cojo la chaqueta.|I
+¿Te animas?|Invitas a alguien a participar en una actividad.|El sábado vamos a bailar. ¿Te animas?|Sí, hace mucho que no bailo.|C
+Me apunto.|Aceptas participar en un plan.|¿Quién quiere ir a la montaña?|Yo me apunto.|I
+Hoy no puedo.|No tienes posibilidad de participar hoy.|¿Cenamos juntos?|Hoy no puedo, tengo otro compromiso.|C
+Otra vez será.|Aceptas que un plan no puede hacerse y dejas abierta otra ocasión.|No puedo ir a tu fiesta.|No pasa nada. Otra vez será.|C
+¿A qué hora quedamos?|Preguntas la hora del encuentro.|El sábado vamos al museo.|¿A qué hora quedamos?|C
+¿Dónde nos vemos?|Preguntas el lugar del encuentro.|Ya tenemos hora para el café.|¿Dónde nos vemos?|C
+Quedamos en la puerta.|Acordáis encontraros en la entrada de un sitio.|¿Te busco dentro del cine?|Mejor quedamos en la puerta.|C
+A eso de las ocho.|Indicas una hora aproximada, cerca de las ocho.|¿Cuándo llegas?|A eso de las ocho.|C
+Sobre la marcha.|Decidís o resolvéis algo mientras ocurre, sin planearlo todo.|¿Dónde comeremos después?|Lo vemos sobre la marcha.|C
+Ya veremos.|Todavía no decides; esperarás para saber qué hacer.|¿Vendrás el domingo?|Ya veremos. Aún no sé si trabajo.|C
+Te digo algo luego.|Te comunicaré una respuesta más tarde.|¿Puedes venir a cenar?|Lo miro y te digo algo luego.|C
+Te confirmo mañana.|Mañana te daré una respuesta segura.|¿Cuento contigo para el sábado?|Te confirmo mañana.|C
+Lo dejamos abierto.|No fijamos todavía una decisión o una fecha.|¿Qué día hacemos la cena?|Lo dejamos abierto hasta saber los horarios.|C
+Cambio de planes.|El plan anterior ya no se va a seguir.|Cambio de planes: el museo está cerrado.|Entonces vamos al parque.|C
+Me ha surgido algo.|Ha aparecido un asunto inesperado que debes atender.|Perdona, no puedo ir.|Me ha surgido algo en casa.|C
+¿Lo dejamos para otro día?|Propones aplazar un encuentro o una actividad.|Hoy está lloviendo mucho.|¿Lo dejamos para otro día?|C
+Me viene fatal.|Un plan o una hora te resulta muy difícil o inconveniente.|¿Puedes quedar a las tres?|Me viene fatal, todavía estoy trabajando.|C
+Me encaja.|Una propuesta se adapta bien a tus horarios o necesidades.|¿Nos vemos el jueves por la tarde?|Sí, me encaja.|C
+Tengo el día libre.|Ese día no tienes que trabajar o cumplir otras obligaciones.|¿Puedes venir a pasar el día?|Sí, tengo el día libre.|C
+Voy justo de tiempo.|Tienes poco tiempo disponible.|¿Te quedas a tomar un café?|Hoy voy justo de tiempo.|C
+Aprovechamos y damos una vuelta.|Usamos la ocasión para salir a pasear.|La cita termina pronto.|Aprovechamos y damos una vuelta.|C
+¿Y si vamos al cine?|Propones ir al cine como una posibilidad.|No tenemos plan para esta tarde.|¿Y si vamos al cine?|C
+Trato hecho.|Aceptas una propuesta y consideras cerrado el acuerdo.|Yo cocino y tú traes el postre.|Trato hecho.|C
+@gestiones|Recados y gestiones|▧
+Tengo que hacer unos recados.|Necesitas salir para resolver varias tareas pequeñas.|¿Sales a pasear?|No, tengo que hacer unos recados.|C
+Quería pedir información.|Pides que te expliquen un servicio o un asunto.|Buenos días, quería pedir información sobre las clases.|Claro, ¿qué te gustaría saber?|C
+¿Hace falta cita previa?|Preguntas si debes reservar una hora antes de acudir.|¿Puedo venir mañana?|¿Hace falta cita previa?|C
+Tengo cita a las diez.|Tienes una hora reservada para que te atiendan.|Buenos días, tengo cita a las diez.|Dime tu nombre, por favor.|C
+¿Dónde tengo que firmar?|Preguntas en qué parte de un documento debes poner tu firma.|Ya he leído el contrato.|¿Dónde tengo que firmar?|C
+¿Qué documentos necesito?|Preguntas qué papeles debes presentar.|Quiero hacer la solicitud. ¿Qué documentos necesito?|Aquí tienes la lista.|C
+Me falta un papel.|Todavía no tienes uno de los documentos necesarios.|¿Ya has entregado la solicitud?|No, me falta un papel.|C
+Hay que rellenar este formulario.|Es necesario escribir los datos que pide ese documento.|¿Qué tengo que hacer primero?|Hay que rellenar este formulario.|C
+¿Me puede ayudar con esto?|Pides ayuda de manera educada.|¿Me puede ayudar con esto? No entiendo esta pregunta.|Sí, le explico qué significa.|C
+No entiendo este apartado.|Una parte concreta de un documento no te resulta clara.|No entiendo este apartado.|Aquí te preguntan tu dirección actual.|C
+¿Hasta cuándo tengo de plazo?|Preguntas cuál es el último día para hacer algo.|Quiero presentar la solicitud.|¿Hasta cuándo tengo de plazo?|C
+Se me ha pasado el plazo.|No has hecho algo antes de la fecha límite.|¿Te has inscrito en el curso?|No, se me ha pasado el plazo.|C
+Está en trámite.|Una solicitud se está gestionando y aún no ha terminado.|¿Ya tienes respuesta?|Todavía no, está en trámite.|C
+¿Cuánto tiempo suele tardar?|Preguntas cuánto dura normalmente un proceso.|Ya he entregado todo.|¿Cuánto tiempo suele tardar?|C
+Me han pedido una copia.|Te han solicitado otro ejemplar de un documento.|¿Por qué vas a la copistería?|Me han pedido una copia del contrato.|C
+¿Sirve una fotocopia?|Preguntas si aceptan una copia en papel del documento.|¿Tengo que traer el original?|¿Sirve una fotocopia?|C
+Necesito un justificante.|Necesitas un documento que demuestre una visita, un pago o un hecho.|Necesito un justificante para el trabajo.|Ahora te lo preparo.|C
+Quiero darme de alta.|Quieres inscribirte o empezar a usar un servicio.|Quiero darme de alta en la biblioteca.|Necesitamos tus datos.|C
+Quiero darme de baja.|Quieres dejar de estar inscrito en un servicio.|Quiero darme de baja de esta suscripción.|De acuerdo, comprobamos tus datos.|C
+¿Hay que pagar alguna tasa?|Preguntas si un trámite tiene un pago administrativo.|Voy a presentar la solicitud.|¿Hay que pagar alguna tasa?|C
+Ya está pagado.|El pago se ha realizado.|Falta abonar la matrícula.|Ya está pagado. Tengo el recibo.|C
+Me han cobrado de más.|Te han hecho pagar una cantidad superior a la correcta.|El recibo dice treinta euros, pero eran veinte.|Me han cobrado de más.|C
+Quisiera poner una reclamación.|Quieres dejar constancia formal de una queja.|El servicio no se ha prestado.|Quisiera poner una reclamación.|C
+¿Me lo puede dar por escrito?|Pides recibir una información en un documento o mensaje.|Le hemos cambiado la fecha.|¿Me lo puede dar por escrito?|C
+Muchas gracias por su ayuda.|Agradeces la ayuda usando un trato formal.|Ya está resuelto el problema.|Muchas gracias por su ayuda.|C
+@estudios|Aprender cada día|✎
+¿Cómo se dice esto?|Preguntas qué palabra o expresión se usa para algo.|¿Cómo se dice esto, lo que usamos para abrir la puerta?|Se llama llave.|C
+¿Qué significa esta palabra?|Pides una explicación del sentido de una palabra.|¿Qué significa «agotado»?|Que ya no queda, o que alguien está muy cansado.|C
+¿Me lo puedes explicar de otra manera?|Pides una explicación diferente para entender mejor.|No lo entiendo todavía. ¿Me lo puedes explicar de otra manera?|Sí, vamos a verlo con una situación.|C
+¿Puedes poner un ejemplo?|Pides un caso concreto que ayude a entender.|«A medias» significa repartir algo.|¿Puedes poner un ejemplo?|C
+¿Lo he dicho bien?|Quieres saber si tu forma de hablar es correcta.|He dicho «me gusta esta casa». ¿Lo he dicho bien?|Sí, está muy bien dicho.|C
+¿Cómo se escribe?|Preguntas qué letras forman una palabra.|¿Cómo se escribe «vecino»?|Con uve y con ce.|C
+¿Lleva tilde?|Preguntas si una palabra necesita un acento escrito.|Estoy escribiendo «café». ¿Lleva tilde?|Sí, en la e.|C
+Me cuesta pronunciarlo.|Te resulta difícil decir bien los sonidos de una palabra.|¿Qué tal con la palabra «ferrocarril»?|Me cuesta pronunciarlo.|C
+Lo tengo en la punta de la lengua.|Casi recuerdas una palabra, pero no consigues decirla.|¿Cómo se llama esa calle?|Lo tengo en la punta de la lengua.|C
+No me sale la palabra.|No consigues recordar o decir la palabra que buscas.|Es esa cosa para cortar papel... No me sale la palabra.|¿Las tijeras?|C
+Ahora lo entiendo.|Después de una explicación, ya comprendes algo.|Mira este ejemplo.|Ahora lo entiendo. Gracias.|C
+Me he quedado con la duda.|Todavía hay algo que no has entendido.|¿Está todo claro?|Me he quedado con la duda de cuándo se usa.|C
+Voy a tomar apuntes.|Vas a escribir las ideas importantes para recordarlas.|Voy a explicar los pasos.|Espera, voy a tomar apuntes.|C
+Tengo que repasar.|Necesitas volver a estudiar algo que ya has visto.|¿Tienes tiempo para salir esta tarde?|No, tengo que repasar para el examen.|C
+Lo he aprendido de memoria.|Puedes repetir algo porque lo recuerdas exactamente.|¿Cómo recuerdas todo el poema?|Lo he aprendido de memoria.|C
+Se me ha olvidado.|Ya no recuerdas algo que sabías.|¿Cómo se llama el profesor?|Se me ha olvidado.|C
+La práctica hace mucho.|Repetir una actividad ayuda bastante a mejorar.|Ahora hablas con más soltura.|Sí, la práctica hace mucho.|C
+Equivocarse es normal.|Cometer errores forma parte del aprendizaje.|Hoy he dicho varias palabras mal.|Equivocarse es normal. Sigue practicando.|C
+Aprendo sobre la marcha.|Aprendes mientras haces una actividad.|¿Ya sabes usar el programa?|No del todo. Aprendo sobre la marcha.|C
+Ya le voy cogiendo el truco.|Empiezas a entender cómo hacer algo con más facilidad.|¿Qué tal las clases de baile?|Ya le voy cogiendo el truco.|I
+Me falta soltura.|Sabes hacer algo, pero todavía no lo haces con facilidad.|¿Cómo llevas el español?|Entiendo bastante, pero me falta soltura al hablar.|C
+Cada vez me resulta más fácil.|Con el tiempo tienes menos dificultad.|¿Sigues leyendo en español?|Sí, cada vez me resulta más fácil.|C
+No hay una única respuesta.|Puede haber varias respuestas adecuadas.|¿Qué frase tengo que usar aquí?|No hay una única respuesta.|C
+Lo importante es hacerse entender.|Lo principal es que la otra persona comprenda tu mensaje.|He hablado con algunos errores.|Lo importante es hacerse entender.|C
+Por hoy es suficiente.|Consideras que ya has hecho bastante durante este día.|¿Seguimos estudiando?|Por hoy es suficiente. Mañana continuamos.|C
+@tecnologia|Móvil y mensajes|▯
+¿Tienes wifi?|Preguntas si hay una conexión inalámbrica a internet disponible.|Necesito enviar un archivo. ¿Tienes wifi?|Sí, ahora te digo la contraseña.|C
+¿Cuál es la contraseña?|Preguntas qué clave permite entrar en una red o servicio.|Veo la red del café.|¿Cuál es la contraseña?|C
+No tengo cobertura.|Tu móvil no recibe suficiente señal de la red.|No puedo llamar desde aquí.|No tengo cobertura.|C
+Se ha cortado.|Una comunicación se ha interrumpido.|¿Hola? Ya no te oigo.|Se ha cortado la llamada.|C
+Te oigo entrecortado.|Solo oyes algunas partes de lo que dice la otra persona.|¿Me escuchas bien?|No, te oigo entrecortado.|C
+No se te oye.|No puedes escuchar la voz de la otra persona.|Estoy hablando, ¿me escucháis?|No se te oye. Revisa el micrófono.|C
+Tienes el micro apagado.|Tu micrófono no está transmitiendo sonido.|No entendemos lo que dices.|Tienes el micro apagado.|I
+Te mando un mensaje.|Voy a escribirte por el móvil u otro medio.|¿Cómo sabré dónde estás?|Te mando un mensaje cuando llegue.|C
+Te paso el enlace.|Voy a enviarte la dirección para abrir una página.|¿Dónde puedo ver el horario?|Te paso el enlace.|C
+Mándame la ubicación.|Pides que alguien comparta dónde está en un mapa.|No encuentro el restaurante.|Mándame la ubicación, por favor.|C
+Ahora te contesto.|Responderás al mensaje dentro de muy poco.|¿Has leído lo que te he escrito?|Sí, ahora te contesto.|C
+Lo acabo de ver.|Has visto algo hace muy poco.|Te escribí esta mañana.|Perdona, lo acabo de ver.|C
+Se me ha quedado sin batería.|Un aparato ya no tiene energía para funcionar.|¿Por qué no respondías al teléfono?|Se me ha quedado sin batería.|C
+¿Me dejas un cargador?|Pides usar el cargador de alguien un rato.|El móvil tiene poca batería. ¿Me dejas un cargador?|Sí, está junto al sofá.|C
+Se ha quedado bloqueado.|Un aparato o programa no responde.|No puedo cerrar esta ventana.|El ordenador se ha quedado bloqueado.|C
+Va muy lento.|Un aparato o programa tarda demasiado en responder.|La página no termina de cargar.|Hoy internet va muy lento.|C
+Prueba a reiniciarlo.|Sugieres apagar y volver a iniciar un aparato o programa.|El programa no responde.|Prueba a reiniciarlo.|C
+No me deja entrar.|Un sistema no te permite acceder.|¿Has podido abrir tu cuenta?|No, no me deja entrar.|C
+He olvidado la contraseña.|No recuerdas la clave necesaria para entrar.|¿Por qué no accedes a tu cuenta?|He olvidado la contraseña.|C
+Haz una copia de seguridad.|Guarda otra copia de tus archivos para poder recuperarlos.|Tengo todas las fotos en este ordenador.|Haz una copia de seguridad.|C
+Se me ha borrado.|Algo que tenías guardado ha desaparecido.|No encuentro el documento.|Creo que se me ha borrado.|C
+Guárdalo antes de cerrar.|Pides que se conserven los cambios antes de salir.|Ya he terminado el texto.|Guárdalo antes de cerrar.|C
+¿Me lo mandas por correo?|Pides que te envíen algo mediante correo electrónico.|Tengo el documento preparado.|¿Me lo mandas por correo?|C
+No me ha llegado.|No has recibido un mensaje, archivo o envío.|Te envié la foto hace un rato.|No me ha llegado.|C
+Lo tengo en silencio.|Un aparato está configurado para no emitir sonidos.|Tu móvil no suena nunca.|Lo tengo en silencio mientras trabajo.|C
+@viajes|Fuera de casa|◇
+¿De dónde eres?|Preguntas por el lugar de origen de alguien.|¿De dónde eres?|Soy de Sevilla, pero vivo en Madrid.|C
+¿Es la primera vez que vienes?|Preguntas si alguien había visitado ese lugar antes.|¿Es la primera vez que vienes a Valencia?|Sí, y me está gustando mucho.|C
+Estoy de paso.|Vas a estar poco tiempo en un lugar antes de continuar.|¿Te quedas toda la semana?|No, estoy de paso. Mañana sigo el viaje.|C
+Venimos a pasar el fin de semana.|Vais a estar en un lugar durante el sábado y el domingo.|¿Cuántos días os quedáis?|Venimos a pasar el fin de semana.|C
+¿Qué merece la pena ver?|Pides recomendaciones de lugares interesantes.|Tenemos una tarde libre.|¿Qué merece la pena ver por aquí?|C
+Merece la pena.|Algo tiene suficiente interés o valor para dedicarle tiempo o esfuerzo.|¿Subimos al mirador?|Sí, merece la pena. Las vistas son preciosas.|C
+Es una pasada.|Algo te parece extraordinario o impresionante.|¿Qué tal el paisaje?|Es una pasada.|I
+Qué vistas.|Te sorprende lo que se ve desde un lugar.|Mira las montañas desde aquí.|¡Qué vistas!|C
+Vamos a dar una vuelta.|Propones caminar un rato por un lugar.|Ya hemos dejado las maletas.|Vamos a dar una vuelta por el centro.|C
+Vamos sin rumbo.|Camináis o viajáis sin un destino concreto.|¿Qué calle cogemos?|La que quieras. Vamos sin rumbo.|C
+Está lleno de gente.|Hay muchas personas en un lugar.|¿Entramos en la plaza?|Está lleno de gente. Vamos despacio.|C
+Hay mucha cola.|Hay muchas personas esperando su turno.|¿Entramos al museo ahora?|Hay mucha cola. Tendremos que esperar.|C
+¿Hay que reservar?|Preguntas si debes guardar una plaza o entrada con antelación.|Queremos hacer la visita.|¿Hay que reservar?|C
+Tenemos una reserva.|Habéis reservado previamente un servicio o alojamiento.|Buenas tardes, tenemos una reserva.|¿A nombre de quién?|C
+¿A nombre de quién?|Preguntas el nombre asociado a una reserva o gestión.|Tengo una habitación reservada.|¿A nombre de quién?|C
+¿A qué hora hay que salir?|Preguntas la hora límite para dejar un lugar o comenzar el viaje.|¿A qué hora hay que salir de la habitación?|Antes de las doce.|C
+¿Podemos dejar las maletas?|Pides guardar el equipaje temporalmente.|El tren sale esta tarde. ¿Podemos dejar las maletas?|Sí, en esta sala.|C
+La habitación da a la calle.|Las ventanas de la habitación miran hacia la calle.|¿La habitación es interior?|No, la habitación da a la calle.|C
+¿Está incluido el desayuno?|Preguntas si el precio ya cubre la comida de la mañana.|¿Está incluido el desayuno?|Sí, se sirve de ocho a diez.|C
+¿Nos haces una foto?|Pides a alguien que os fotografíe.|Perdona, ¿nos haces una foto?|Claro, poneos junto a la fuente.|C
+Me he dejado algo en el hotel.|Has olvidado un objeto en el alojamiento.|No encuentro la chaqueta.|Creo que me he dejado algo en el hotel.|C
+Vamos a hacer una escapada.|Vais a hacer un viaje corto para cambiar de ambiente.|¿Qué planes tenéis para el puente?|Vamos a hacer una escapada al campo.|C
+Necesitaba cambiar de aires.|Te venía bien pasar un tiempo en otro entorno.|¿Por qué has venido unos días?|Necesitaba cambiar de aires.|C
+Se me ha hecho corto.|Algo ha terminado antes de lo que te habría gustado.|¿Qué tal el viaje?|Muy bien, pero se me ha hecho corto.|C
+Como en casa, en ningún sitio.|Expresas que volver a casa te resulta especialmente cómodo.|¿Te ha gustado el viaje?|Mucho, pero como en casa, en ningún sitio.|C

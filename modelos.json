@@ -1,0 +1,25 @@
+{
+  "voice": {
+    "name": "es_ES-davefx-medium",
+    "file": "models/davefx/voice.onnx",
+    "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+    "card": "models/davefx/MODEL_CARD",
+    "dataset_license": "CC0",
+    "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+    "bytes": 63221984
+  },
+  "recognition": {
+    "name": "vosk-model-small-es-0.42",
+    "directory": "models/vosk-model-small-es-0.42",
+    "source": "https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip",
+    "license": "Apache-2.0",
+    "download_sha256": "09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f",
+    "download_bytes": 39817833
+  },
+  "libraries": {
+    "piper-tts": "1.8.0",
+    "vosk": "0.3.45",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5"
+  }
+}

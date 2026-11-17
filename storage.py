@@ -1,0 +1,74 @@
+"""Estado local pequeño, validado y guardado mediante sustitución atómica."""
+import datetime
+import json
+import os
+import tempfile
+import time
+from pathlib import Path
+
+
+def clean_state(value):
+    source = value if isinstance(value, dict) else {}
+    date = source.get('startDate')
+    try:
+        if not isinstance(date, str) or len(date) != 10:
+            raise ValueError('fecha')
+        datetime.date.fromisoformat(date)
+    except (ValueError, TypeError):
+        date = datetime.date.today().isoformat()
+
+    def ids(key):
+        values = source.get(key, [])
+        if not isinstance(values, list):
+            return []
+        return sorted({x for x in values if type(x) is int and 1 <= x <= 1100})
+
+    result = {'version': 2, 'startDate': date, 'saved': ids('saved'), 'learned': ids('learned'),
+              'pinned': source.get('pinned', True) is not False,
+              'level': source.get('level', '') if source.get('level', '') in ('', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2') else '',
+              'showEnglish': source.get('showEnglish', False) is True}
+    geometry = source.get('window')
+    if isinstance(geometry, dict):
+        limits = {'width': (360, 1200), 'height': (520, 1600), 'x': (-20000, 20000), 'y': (-20000, 20000)}
+        result['window'] = {k: max(low, min(high, geometry[k])) for k, (low, high) in limits.items()
+                            if type(geometry.get(k)) is int}
+    return result
+
+
+class StateStore:
+    def __init__(self, path=None):
+        self.path = Path(path) if path else Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share')) / 'un-ratito/estado.json'
+        self.warning = None
+
+    def read(self):
+        try:
+            value = json.loads(self.path.read_text(encoding='utf-8'))
+            if not isinstance(value, dict):
+                raise ValueError('El estado no es un objeto')
+            return clean_state(value)
+        except FileNotFoundError:
+            return clean_state({})
+        except (ValueError, UnicodeError):
+            backup = self.path.with_name(self.path.name + f'.corrupto-{time.time_ns()}')
+            try:
+                self.path.rename(backup)
+                self.warning = 'No se pudo leer el progreso anterior. Hemos conservado una copia y abierto una nota nueva.'
+            except OSError:
+                self.warning = 'No se pudo leer ni copiar el progreso anterior. Comprueba los permisos de la carpeta de datos.'
+            return clean_state({})
+        except OSError:
+            self.warning = 'No se pudo leer el progreso. Comprueba los permisos de la carpeta de datos.'
+            return clean_state({})
+
+    def write(self, value):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        descriptor, temporary = tempfile.mkstemp(dir=self.path.parent, prefix='.estado-', suffix='.tmp')
+        try:
+            with os.fdopen(descriptor, 'w', encoding='utf-8') as stream:
+                json.dump(clean_state(value), stream, ensure_ascii=False, indent=2)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, self.path)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)

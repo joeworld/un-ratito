@@ -1,0 +1,153 @@
+# Un ratito
+
+Una nota de escritorio para aprender el español cotidiano de España. Funciona **sin internet, sin cuentas y sin enviar grabaciones fuera del ordenador**.
+
+## Instalación desde GitHub
+
+Aplicación de escritorio para **Linux con GTK 3 y WebKitGTK 4.1**; probada en Ubuntu con Python 3.12. Windows y macOS no tienen contenedor nativo preparado. El repositorio incluye las frases, la fonética, los audios ya generados y el diccionario; no incluye el entorno Python, los modelos, el progreso personal ni grabaciones.
+
+En Ubuntu/Debian con esos paquetes disponibles:
+
+```sh
+git clone https://github.com/joeworld/un-ratito.git
+cd un-ratito
+sudo apt install python3 python3-venv python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-pulseaudio
+./abrir.sh
+```
+
+Así puedes leer, consultar el diccionario, escuchar los audios y practicar por escrito. Para crear los accesos del menú y del escritorio:
+
+```sh
+python3 instalar.py
+```
+
+Para activar también el micrófono y su análisis local, instala Vosk y descarga su modelo una vez (unos 40 MB). Los comandos siguientes requieren `curl` y `unzip`:
+
+```sh
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install vosk==0.3.45
+mkdir -p models
+curl --fail --location https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip --output models/vosk-es.zip
+printf '%s  %s\n' 09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f models/vosk-es.zip | sha256sum --check
+# Continúa solo si la comprobación anterior indica OK.
+unzip models/vosk-es.zip -d models
+./abrir.sh
+```
+
+Después puedes borrar el ZIP descargado. Las descargas iniciales requieren internet; el aprendizaje, los audios, el diccionario y el análisis de voz funcionan localmente. El modelo de Piper no es necesario para escuchar los audios incluidos: solo para regenerarlos.
+
+Para probar la interfaz en un navegador, abre `web/index.html` o sirve la carpeta `web` con un servidor local. El progreso de esa vista es independiente y el micrófono corresponde al contenedor de escritorio.
+
+## Abrir
+
+Haz doble clic en **Un ratito.desktop** o ejecuta `./abrir.sh` desde esta carpeta. El lanzador utiliza el entorno Python local con reconocimiento de voz. El instalador `python3 instalar.py` añade accesos al menú de aplicaciones y al escritorio; no activa el inicio automático.
+
+La chincheta de la barra superior mantiene la nota sobre las demás ventanas. Arrastra la barra para moverla. La posición, el tamaño, el nivel, tus frases guardadas y las que ya entiendes se conservan al cerrar.
+
+## Aprender
+
+- **Hoy:** cinco expresiones diarias del nivel elegido. «Todos» mezcla la colección. Pulsa una para explorarla.
+- **Biblioteca:** 1100 frases, búsqueda en español e inglés, filtro por nivel y tema y páginas de 20.
+- **Practicar:** inventa una respuesta a una situación y compárala con un modelo; o escucha una frase sin verla, escríbela y compruébala.
+- **Guardadas:** tus favoritas para volver a ellas. «Ya la entiendo» es una marca personal reversible.
+
+Cada frase tiene tres apartados: **Entender**, con explicación sencilla, significado en inglés y conversación; **Pronunciar**, con fonética y práctica oral; y **Usarla**, con estructura, matiz y, cuando procede, una alternativa. El inglés está **oculto por defecto**: pulsa «Ver significado en inglés» únicamente cuando lo necesites. Puedes ocultarlo de nuevo; al abrir otra frase vuelve a estar oculto, aunque antes hubieras activado la antigua preferencia global.
+
+Las cinco frases se mantienen durante todo el día según la fecha local y cambian al día siguiente, aunque la ventana siga abierta. Cada nivel recorre su colección antes de volver al principio. Al completar un nivel cuyo número de frases no es múltiplo de cinco, la siguiente selección continúa desde el inicio. Con «Todos», el ciclo dura 220 días; C1 y C2 tienen ciclos de 60 días cada uno. Cambiar de nivel no elimina el progreso.
+
+## Diccionario en español
+
+Selecciona una palabra con doble clic o arrastrando sobre el texto de una frase, explicación o conversación. Aparece una tarjeta junto a ella con sus definiciones **en español**, categoría gramatical y etiquetas de uso. Pulsa **Aa** para buscar una palabra o una expresión sin seleccionarla. Escape, la cruz o un clic fuera de la tarjeta cierran solo el diccionario y te devuelven a la frase.
+
+Reconoce plurales, femeninos y conjugaciones; por ejemplo, «viviendas» lleva a «vivienda» y «fuimos» permite elegir «ir» o «ser». Una palabra puede tener varios sentidos: la tarjeta muestra tres inicialmente, permite desplegar los demás y no pretende adivinar el sentido exacto de la frase. Conserva las tildes y la ñ; si no encuentra una forma exacta, puede ofrecer una coincidencia aproximada por tildes, indicada como tal. Para verbos con pronombres unidos, como «decírmelo», propone raíces verbales comprobadas en el diccionario y marca la propuesta como posible. Si no encuentra una palabra, lo indica sin inventar una definición.
+
+Datos de los autores de [Wikcionario en español](https://es.wiktionary.org/), extraídos por [Kaikki](https://kaikki.org/eswiktionary/rawdata.html), edición del 1 de noviembre de 2026. Hay unas **133.000 entradas con definiciones, 690.000 palabras y formas consultables y 201.000 acepciones**. La copia local ocupa **36 MB**; no necesita otro modelo de inteligencia artificial. Se carga por fragmentos al consultar, sin conexiones ni descargas durante el uso. Incluye 16 definiciones complementarias originales de Un ratito para cubrir lagunas en palabras de las frases de la aplicación.
+
+Las acepciones generales y de España se anteponen a las regionales o antiguas cuando la fuente las identifica. No todas las definiciones son sencillas ni exclusivas de España; se muestran sus etiquetas, y pueden contener errores o lagunas de la fuente. No es el diccionario de la RAE.
+
+Los datos adaptados y los complementos se ofrecen bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). La tarjeta muestra atribución por entrada; `web/dictionary/LICENSE.txt` conserva la licencia completa y la procedencia. `web/dictionary/manifest.json` registra fechas, cantidades y SHA-256 del archivo de origen. No se incluyen traducciones, imágenes, audios ni citas literarias de Wikcionario.
+
+## Colección y niveles
+
+Se conservan **exactamente las 500 frases, explicaciones y conversaciones originales**. Se añaden 300 de C1 y 300 de C2. Los 20 temas incluyen casa, familia, trabajo, barrio, gimnasio, política, salud, ocio y relaciones.
+
+| Nivel | Frases |
+| --- | ---: |
+| A1 | 111 |
+| A2 | 194 |
+| B1 | 158 |
+| B2 | 37 |
+| C1 | 300 |
+| C2 | 300 |
+
+Los niveles son orientaciones didácticas sobre estructuras, vocabulario y uso pragmático; no equivalen a una certificación. C2 es el nivel superior del MCER. En C1 y C2 se trabaja también la ironía, la intención implícita, la negociación, el desacuerdo cortés y las diferencias de registro. Una frase puede contener palabras fáciles y requerir comprensión avanzada de sus matices.
+
+Es una selección didáctica propia de expresiones habituales, **no un ranking estadístico de frecuencia**. Las explicaciones y ejemplos son originales; las expresiones no son exclusivas de España. Referencias generales: [Plan curricular del Instituto Cervantes](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm) y [descripción del CORPES XXI de la RAE](https://www.rae.es/banco-de-datos/corpes-xxi). No se ha contrastado individualmente toda la colección contra ese corpus. Para C1–C2 se consultaron también las [tácticas pragmáticas](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/06_tacticas_pragmaticas_inventario_c1-c2.htm) y el [inventario de funciones](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_c1-c2.htm) del Instituto Cervantes.
+
+## Pronunciación y micrófono
+
+Cada frase tiene dos audios generados con la voz neuronal **es_ES-davefx-medium de Piper**: ritmo normal y versión lenta. Ambos se almacenan en el ordenador y se pueden repetir. La versión lenta se sintetiza con mayor duración, conservando el tono. Es una voz sintética peninsular, no una grabación de un actor; puede tener alguna entonación imperfecta.
+
+La transcripción fonética se genera con eSpeak NG para español y muestra el acento con ˈ y, cuando procede, ˌ. Es orientativa: no representa todas las variantes regionales ni cada ajuste de la conversación espontánea. El panel incluye una guía de los signos.
+
+En la aplicación de escritorio, **Grabar mi voz** activa el micrófono. **Terminar** inicia el análisis; el límite automático es de 30 segundos. Cambiar de frase o cerrar el panel cancela la captura. Vosk transcribe localmente y compara palabras con el modelo; puedes escuchar tu propia toma. Los posibles errores de reconocimiento no deben interpretarse automáticamente como errores de pronunciación. No se puntúa el acento ni se evalúan con precisión todos los fonemas. La práctica contextual tampoco pretende corregir automáticamente toda la gramática de una respuesta libre.
+
+Las tomas son temporales: se borran del disco al terminar el análisis o al cancelar/cerrar. La reproducción posterior utiliza una copia en memoria que desaparece al cambiar de panel o cerrar. No hay reconocimiento ni síntesis en la nube. En una vista de navegador, se conservan el audio y los ejercicios escritos; el micrófono local pertenece a la ventana de escritorio.
+
+Si no se oye el audio, revisa la salida de sonido del sistema. Si no se abre el micrófono, revisa la entrada predeterminada y los permisos del sistema. El motor de reconocimiento se carga con la primera toma, por lo que ese primer análisis puede tardar un poco más.
+
+## Datos, tamaño y privacidad
+
+La ventana usa Python 3, GTK 3, WebKitGTK 4.1 y GStreamer. No necesita mantener un servidor ni abrir puertos. La interfaz bloquea conexiones externas y solo carga archivos locales.
+
+El modelo de voz ocupa aproximadamente **63 MB**, y la descarga del modelo de reconocimiento, **39 MB** (unos 60 MB descomprimido). Las bibliotecas Python y los 2200 audios ocupan espacio adicional. La instalación completa preparada en este ordenador ocupa aproximadamente 425 MB (sin contar las copias de seguridad ni las dependencias del sistema), incluidos los 36 MB del diccionario, los modelos, las bibliotecas y 57 MB de audios. Los modelos ya están descargados; no se descargan al abrir la aplicación.
+
+El progreso está en `~/.local/share/un-ratito/estado.json`, o en `$XDG_DATA_HOME/un-ratito/estado.json` si esa variable está configurada. Se migra conservando los identificadores anteriores. Si el JSON no se puede leer, se conserva una copia `.corrupto-*`. Los errores de guardado se muestran en la interfaz.
+
+En el ordenador original, la carpeta local `respaldos/` conserva copias anteriores del código y del progreso. No se sube a GitHub y la aplicación no la sobrescribe.
+
+La interfaz está separada del contenedor: puedes abrir `web/index.html` en un navegador, con progreso separado en ese navegador. Esta separación permite adaptar la aplicación a una web en el futuro. El código se distribuye en este repositorio; la aplicación se ejecuta localmente. No se ha publicado ningún servicio web.
+
+## Voz, modelos y licencias
+
+El código propio conserva la [licencia MIT del repositorio](LICENSE), de Joseph O. Ojo. Los datos de Wikcionario y los complementos se distribuyen por separado bajo CC BY-SA 4.0, como indica `web/dictionary/LICENSE.txt`. Las licencias de los componentes externos siguen siendo las suyas.
+
+
+- [Piper](https://github.com/OHF-Voice/piper1-gpl), versión 1.8.0, GPL-3.0; [API Python](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md).
+- [Voz davefx y ficha del modelo](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD), corpus CC0, disponible también en `models/davefx/MODEL_CARD`.
+- [Vosk](https://alphacephei.com/vosk/), versión 0.3.45; [modelo pequeño español 0.42](https://alphacephei.com/vosk/models), Apache 2.0.
+- eSpeak NG, incluido por Piper para la fonética; las licencias de las bibliotecas se conservan en sus paquetes instalados.
+
+## Desarrollo y regeneración
+
+- `contenido.txt`: las 500 originales; `tests/originales_v1.json` verifica su conservación.
+- `metadatos_originales.json`: nivel, inglés, contexto y matices de las originales.
+- `contenido_c1.json`, `contenido_c2.json`: las 600 nuevas.
+- `generar_contenido.py`: valida el conjunto y produce `catalogo.json` y `web/data.js`, con fonética y rutas de audio.
+- `generar_audio.py`: genera las dos velocidades; el manifiesto evita regenerar audios cuyo texto, modelo y velocidad no han cambiado.
+- `app.py`, `storage.py`: ventana y persistencia; `recording.py`, `pronunciation.py`: captura y análisis local.
+- `web/`: interfaz sin dependencias de red.
+- `generar_diccionario.py`: convierte la extracción comprimida de Kaikki en 64 fragmentos locales. `diccionario_complementos.json` contiene las definiciones originales añadidas. `web/dictionary.js` resuelve palabras y formas; `web/dictionary-ui.js` presenta la tarjeta.
+- `modelos.json`: procedencia, tamaño, huellas SHA-256 y versiones de los modelos y motores.
+- `requirements-voz.txt`: versiones de las bibliotecas principales, instaladas en `.venv` con acceso a los paquetes GTK del sistema.
+
+Para regenerar los audios o la fonética, instala `requirements-voz.txt` en el entorno local y `ffmpeg` en el sistema. Descarga la voz indicada en `modelos.json` como `models/davefx/voice.onnx` y verifica su SHA-256. Copia `third_party/davefx/voice.onnx.json` y `third_party/davefx/MODEL_CARD` a esa misma carpeta. La configuración y la ficha originales están conservadas con el proyecto; el modelo binario se descarga desde su fuente.
+
+Con los modelos y el entorno local ya presentes:
+
+```sh
+.venv/bin/python generar_contenido.py
+.venv/bin/python generar_audio.py
+node --test tests/*.test.cjs
+.venv/bin/python -m unittest discover -s tests
+```
+
+Las pruebas de grabación usan un tono artificial o un audio local conocido y no abren el micrófono. Una prueba de integración recorre la captura con GStreamer y el modelo real de Vosk usando la región española, incluida la coma decimal. La prueba de reconocimiento se puede hacer con una muestra generada; eso verifica el funcionamiento, no la calidad de pronunciación de una persona.
+
+Para regenerar el diccionario de esta edición, descarga el archivo de origen indicado en su manifiesto, comprueba la huella y ejecuta:
+
+```sh
+python3 generar_diccionario.py /ruta/raw-wiktextract-data.jsonl.gz
+```
+
+La descarga temporal de origen ronda los 104 MB; no forma parte de la instalación. El generador conserva la atribución de `LICENSE.txt`. Para actualizar con otra edición, revisa sus fechas, procedencia, licencia y pruebas antes de sustituir los datos.
