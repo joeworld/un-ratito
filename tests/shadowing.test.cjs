@@ -23,3 +23,12 @@ test('La vista previa nunca modifica el punto de lectura ni prepara audio del do
   Section.prototype.persistPosition.call(section,{status:'playing'});
   Section.prototype.update.call(section,{status:'playing'});
 });
+
+test('Un documento largo se edita en tramos acotados sin saltarse ninguna frase',()=>{
+  const segments=Array.from({length:20000},(_,i)=>({text:`Frase ${i}.`,paragraph:Math.floor(i/13)}));
+  const section={doc:{id:'pdf-long',title:'Lectura larga',segments,count:segments.length},isCurrent:()=>false,state:{positions:{'pdf-long':{index:9000}}},render:()=>{}};
+  Section.prototype.beginEdit.call(section);
+  let end=0;for(const chunk of section.editor.chunks){assert.equal(chunk.start,end);assert(chunk.end-chunk.start<=40);end=chunk.end;}
+  assert.equal(end,segments.length);
+  const current=section.editor.chunks[section.editor.page];assert(current.start<=9000&&current.end>9000);
+});

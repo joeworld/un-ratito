@@ -346,7 +346,7 @@
       if(action==='edit')return this.beginEdit();
       if(action.startsWith('editor-')){
         if(this.editSaving)return;this.captureEdit();
-        if(action==='editor-insert'){const field=document.querySelector('#editor-text');field.setRangeText(` [pausa ${this.editor.pause}s] `,field.selectionStart,field.selectionEnd,'end');field.focus();this.captureEdit();this.stopPreview();return;}
+        if(action==='editor-insert'){const field=document.querySelector('#editor-text');field.setRangeText(` [pausa ${this.editor.pause}s] `,field.selectionEnd,field.selectionEnd,'end');field.focus();this.captureEdit();this.stopPreview();return;}
         if(action==='editor-preview')return this.previewEdit();
         if(action==='editor-save')return this.saveEdit();
         if(action==='editor-stop')return this.stopPreview();
