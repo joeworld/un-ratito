@@ -164,6 +164,17 @@ class RecordingTest(unittest.TestCase):
         self.assertIn('corta', messages[-1]['message'])
         self.assertIsNone(recorder.timer)
 
+    def test_disconnected_device_can_be_cancelled_and_closed(self):
+        recorder, _, _, _ = self.make()
+        recorder.start({'id': 1, 'phrase': 'Hola'}, 'take1')
+        def disconnected():
+            raise RuntimeError('dispositivo desconectado')
+        recorder.stream.abort = recorder.stream.close = disconnected
+        with self.assertLogs('recording_windows', level='WARNING'):
+            recorder.cancel()
+        self.assertIsNone(recorder.stream)
+        self.assertIsNone(recorder.timer)
+
     def test_capture_is_bounded_and_old_timer_cannot_stop_new_take(self):
         recorder, _, messages, _ = self.make()
         recorder.start({'id': 1, 'phrase': 'Hola'}, 'take1')

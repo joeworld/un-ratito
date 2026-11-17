@@ -30,7 +30,7 @@ for dist in importlib.metadata.distributions():
     name = dist.metadata['Name']
     target = licenses / name
     target.mkdir(exist_ok=True)
-    (target / 'METADATA.txt').write_text(str(dist.metadata), encoding='utf-8')
+    (target / 'METADATA.txt').write_text(dist.read_text('METADATA') or dist.read_text('PKG-INFO') or name, encoding='utf-8')
     for entry in dist.files or []:
         if any(part.lower().startswith(('license', 'copying', 'notice')) for part in entry.parts):
             source = Path(dist.locate_file(entry))

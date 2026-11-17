@@ -40,8 +40,13 @@ class Recorder:
         if stream:
             try:
                 stream.abort()
+            except Exception:
+                logging.getLogger(__name__).warning('El dispositivo de sonido ya no responde al detenerlo.')
             finally:
-                stream.close()
+                try:
+                    stream.close()
+                except Exception:
+                    logging.getLogger(__name__).warning('El dispositivo de sonido ya estaba desconectado.')
 
     def start(self, entry, request):
         self.cancel()

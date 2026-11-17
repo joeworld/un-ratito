@@ -146,12 +146,41 @@ def self_test(report):
                                        'dictionary_shards': 64, 'vosk': 'loaded', 'portaudio': sounddevice.get_portaudio_version()[1]}), encoding='utf-8')
 
 
+def single_instance():
+    """Evita dos notas escribiendo a la vez sobre el mismo progreso."""
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateMutexW.argtypes = [ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR]
+    kernel.CreateMutexW.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    mutex = kernel.CreateMutexW(None, False, r'Local\joeworld.UnRatito')
+    if not mutex:
+        raise ctypes.WinError(ctypes.get_last_error())
+    if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
+        user = ctypes.WinDLL('user32', use_last_error=True)
+        user.FindWindowW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
+        user.FindWindowW.restype = wintypes.HWND
+        user.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+        user.SetForegroundWindow.argtypes = [wintypes.HWND]
+        window = user.FindWindowW(None, 'Un ratito · Español cotidiano')
+        if window:
+            user.ShowWindow(window, 9)
+            user.SetForegroundWindow(window)
+        kernel.CloseHandle(mutex)
+        return None
+    return lambda: kernel.CloseHandle(mutex)
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
         self_test(sys.argv[2])
         return
     import webview
     smoke = len(sys.argv) == 3 and sys.argv[1] == '--smoke-test'
+    release_instance = (lambda: None) if smoke else single_instance()
+    if release_instance is None:
+        return
     temporary = tempfile.TemporaryDirectory(prefix='ratito-smoke-') if smoke else None
     app = Desktop(StateStore(Path(temporary.name) / 'estado.json') if smoke else None)
     app.store.path.parent.mkdir(parents=True, exist_ok=True)
@@ -179,6 +208,7 @@ def main():
                       localization={'global.quitConfirmation': '¿Cerrar Un ratito?'})
     finally:
         app.close()
+        release_instance()
         if timer:
             timer.cancel()
         if temporary:
