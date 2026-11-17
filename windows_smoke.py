@@ -51,7 +51,7 @@ SCRIPT = r"""
     check(document.querySelector('#loop-next').disabled,'audio-detenido');
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
-    window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report}});
+    window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report,page:{url:location.href,ready:document.readyState,text:document.body?.innerText.slice(0,1200),scripts:[...document.scripts].map(s=>s.src)}}});
   }
 })();
 """
@@ -60,9 +60,16 @@ SCRIPT = r"""
 def attach(app, report_path):
     handle = app.handle
     path = Path(report_path)
+    navigation = app.on_navigation
+    navigations = []
+    def on_navigation(sender, args):
+        navigation(sender, args)
+        navigations.append({'url': str(args.Uri), 'cancelled': args.Cancel})
+    app.on_navigation = on_navigation
     def receive(message):
         if isinstance(message, dict) and message.get('bridge') == 'un-ratito' and message.get('type') == 'smoke-result':
             report = message['report']
+            report['navigations'] = navigations
             if report.get('ok'):
                 report['saved_state'] = app.store.path.is_file()
                 saved = app.store.read()

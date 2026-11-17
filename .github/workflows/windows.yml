@@ -39,6 +39,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $signature = Get-AuthenticodeSignature build/resources/MicrosoftEdgeWebview2Setup.exe
           if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*') { throw 'Invalid Microsoft bootstrapper signature' }
+      - name: Verify Windows source window
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'source-window-check.json'
+          python app_windows.py --smoke-test $report
+          $result = Get-Content $report -Raw | ConvertFrom-Json
+          Get-Content $report
+          if (-not $result.ok) { throw 'Source window check failed' }
       - name: Package application
         run: python -m PyInstaller --clean --noconfirm packaging/un-ratito.spec
       - name: Verify packaged runtime, model and all content
