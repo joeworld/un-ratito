@@ -2,10 +2,26 @@
 """Contenedor nativo sin servidor ni acceso a recursos de red."""
 import json
 import importlib.util
+import os
 import signal
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+
+ROOT = Path(__file__).resolve().parent
+
+
+def use_local_environment():
+    """También al abrir app.py directamente, usa las dependencias instaladas."""
+    environment = ROOT / '.venv'
+    python = environment / 'bin/python'
+    if Path(sys.prefix).resolve() != environment.resolve() and python.is_file() and os.access(python, os.X_OK):
+        os.execv(str(python), [str(python), str(ROOT / 'app.py'), *sys.argv[1:]])
+
+
+if __name__ == '__main__':
+    use_local_environment()
+
 
 import gi
 gi.require_version('Gtk', '3.0')
@@ -14,8 +30,6 @@ gi.require_version('WebKit2', '4.1')
 from gi.repository import Gdk, Gio, GLib, Gtk, WebKit2
 from storage import StateStore, clean_state
 from recording import Recorder
-
-ROOT = Path(__file__).resolve().parent
 
 
 class NoteApp(Gtk.Application):

@@ -3,11 +3,38 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app import NoteApp
+from app import NoteApp, use_local_environment
 from storage import StateStore
+
+
+class StartupTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='ratito con espacios ')
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.python = self.root / '.venv/bin/python'
+        self.python.parent.mkdir(parents=True)
+        self.python.touch()
+        self.python.chmod(0o755)
+
+    def test_direct_launch_uses_installed_environment_and_preserves_arguments(self):
+        with patch('app.ROOT', self.root), patch('app.sys.prefix', '/usr'), patch('app.sys.argv', ['app.py', '--name', 'Español de aquí']), patch('app.os.execv') as execute:
+            use_local_environment()
+        execute.assert_called_once_with(str(self.python), [str(self.python), str(self.root / 'app.py'), '--name', 'Español de aquí'])
+
+    def test_local_environment_does_not_restart_itself(self):
+        with patch('app.ROOT', self.root), patch('app.sys.prefix', str(self.root / '.venv')), patch('app.os.execv') as execute:
+            use_local_environment()
+        execute.assert_not_called()
+
+    def test_installation_without_environment_can_still_open(self):
+        self.python.unlink()
+        with patch('app.ROOT', self.root), patch('app.sys.prefix', '/usr'), patch('app.os.execv') as execute:
+            use_local_environment()
+        execute.assert_not_called()
 
 
 class NativeBridgeTest(unittest.TestCase):
