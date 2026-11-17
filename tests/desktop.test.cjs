@@ -12,12 +12,12 @@ function context(search,transport=true){
   return {...sandbox,messages};
 }
 test('El navegador y Linux no esperan a WebView2',async()=>{
-  const c=context('');await c.window.RatitoDesktop.ready;
+  const c=context('',false);await c.window.RatitoDesktop.ready;
   assert.equal(c.window.RatitoDesktop.windows,false);
   assert.equal(c.messages.length,0);
 });
 test('Windows espera al progreso nativo y envía solo por WebView2',async()=>{
-  const c=context('?desktop=windows');
+  const c=context('');
   assert.equal(c.messages[0].type,'initialize');
   const state={saved:[1,500],level:'C2',pinned:false};
   c.window.RatitoDesktop.receive({type:'ready',state,warning:null,capabilities:{recording:true}});

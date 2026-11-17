@@ -80,7 +80,9 @@ def attach(app, report_path):
         else:
             handle(message)
     app.handle = receive
-    app.window.events.loaded += lambda: app.window.run_js(SCRIPT)
+    def loaded():
+        app.window.run_js(SCRIPT)
+    app.window.events.loaded += loaded
     def timeout():
         if not path.exists():
             path.write_text(json.dumps({'ok': False, 'error': 'La interfaz no terminó de arrancar.'}), encoding='utf-8')

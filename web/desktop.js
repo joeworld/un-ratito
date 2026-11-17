@@ -1,7 +1,7 @@
 /* Puente mínimo de WebView2; no usa eval, servidor ni conexiones de red. */
 (() => {
   'use strict';
-  const windows=new URLSearchParams(location.search).get('desktop')==='windows';
+  const windows=Boolean(window.chrome?.webview)||new URLSearchParams(location.search).get('desktop')==='windows';
   if(!windows){window.RatitoDesktop={windows:false,ready:Promise.resolve()};return;}
   let resolveReady,rejectReady;
   const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});

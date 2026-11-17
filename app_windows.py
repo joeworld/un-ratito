@@ -11,7 +11,8 @@ from pathlib import Path
 from storage import StateStore, clean_state
 
 ROOT = Path(__file__).resolve().parent
-PAGE = (ROOT / 'web/index.html').as_uri() + '?desktop=windows'
+# System.Uri en Windows trata la consulta de file:// como parte del nombre.
+PAGE = (ROOT / 'web/index.html').as_uri()
 
 
 class Desktop:
