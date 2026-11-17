@@ -151,6 +151,10 @@ El código propio conserva la [licencia MIT del repositorio](LICENSE), de Joseph
 - [Vosk](https://alphacephei.com/vosk/), versión 0.3.45; [modelo pequeño español 0.42](https://alphacephei.com/vosk/models), Apache 2.0.
 - eSpeak NG, incluido por Piper para la fonética; las licencias de las bibliotecas se conservan en sus paquetes instalados.
 
+## Planes para Android e iOS
+
+Los [planes de las versiones móviles](docs/plans/README.md) describen cómo reutilizar la interfaz y el contenido, adaptar el audio y el micrófono y distribuir cada aplicación. Son planes de implementación; todavía no hay versiones móviles disponibles.
+
 ## Desarrollo y regeneración
 
 - `contenido.txt`: las 500 originales; `tests/originales_v1.json` verifica su conservación.
