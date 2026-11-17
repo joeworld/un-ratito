@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.3.2 añade edición de lecturas con pausas, un diccionario con palabras favoritas y una sección de ayuda para aprender con Claude. Conserva Shadowing, PDF y Word, y la narración local.
+La versión 0.3.3 corrige un fallo intermitente de la comprobación de Windows al cerrar su caché temporal. Incluye edición de lecturas con pausas, un diccionario con palabras favoritas y una sección de ayuda para aprender con Claude. Conserva Shadowing, PDF y Word, y la narración local.
 
-Descarga **Un-ratito-0.3.2-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.3.3-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
