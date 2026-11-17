@@ -1,0 +1,6 @@
+# Python 3.12 x64. Piper no hace falta: los audios ya están generados.
+pywebview==6.2.1
+sounddevice==0.5.6
+vosk==0.3.45
+pyinstaller==6.22.3
+Pillow==13.0.0

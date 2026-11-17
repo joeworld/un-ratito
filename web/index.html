@@ -11,11 +11,13 @@
   <script src="data.js" defer></script>
   <script src="core.js" defer></script>
   <script src="dictionary.js" defer></script>
+  <script src="desktop.js" defer></script>
   <script src="app.js" defer></script>
   <script src="dictionary-ui.js" defer></script>
 </head>
 <body>
   <div class="note">
+    <div id="desktop-tools" hidden><button id="pin-note" aria-pressed="true">Fijar encima</button></div>
     <div id="save-error" class="error-bar" role="alert" hidden>No se han guardado los últimos cambios. <button id="retry-save">Reintentar</button></div>
     <div id="initial-warning" class="error-bar" role="alert" hidden></div>
     <main id="main" tabindex="-1"></main>

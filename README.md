@@ -2,9 +2,25 @@
 
 Una nota de escritorio para aprender el español cotidiano de España. Funciona **sin internet, sin cuentas y sin enviar grabaciones fuera del ordenador**.
 
-## Instalación desde GitHub
+## Instalar en Windows
 
-Aplicación de escritorio para **Linux con GTK 3 y WebKitGTK 4.1**; probada en Ubuntu con Python 3.12. Windows y macOS no tienen contenedor nativo preparado. El repositorio incluye las frases, la fonética, los audios ya generados y el diccionario; no incluye el entorno Python, los modelos, el progreso personal ni grabaciones.
+Descarga **Un-ratito-0.2.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+
+- **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
+- Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios y el modelo Vosk. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
+- Utiliza **Microsoft WebView2**. Si falta, el instalador lo añade desde Microsoft y necesita internet para ese paso. Después, el aprendizaje y el reconocimiento de voz funcionan sin conexión. WebView2 puede actualizarse por su cuenta como componente de Windows.
+- Instala solo para tu usuario en `%LOCALAPPDATA%\Programs\UnRatito`. Puedes desinstalarlo desde Configuración → Aplicaciones; tu progreso se conserva.
+- El instalador todavía no está firmado con un certificado de editor. Windows puede mostrar un aviso de editor desconocido. Descárgalo únicamente desde las versiones de este repositorio; `SHA256SUMS.txt` contiene su huella de integridad.
+
+Pulsa **Fijar encima** para mantener la nota sobre otras ventanas. El tamaño se conserva; en Windows la nota se abre centrada para que siga visible si cambias de monitor. Para practicar con micrófono, permite el acceso de las aplicaciones de escritorio en **Configuración → Privacidad (y seguridad) → Micrófono** y elige la entrada predeterminada en Sonido.
+
+### Llevar tu progreso al otro ordenador
+
+Cierra Un ratito en ambos equipos. Copia `estado.json` desde `~/.local/share/un-ratito/estado.json` en Linux a `%LOCALAPPDATA%\un-ratito\estado.json` en Windows; puedes pegar la ruta de la carpeta en la barra del Explorador. Si ya existe un archivo en destino, guarda antes una copia. Al abrir la aplicación conservarás el nivel, las favoritas y las frases aprendidas. Los ordenadores guardan progresos independientes; no hay sincronización automática.
+
+## Instalación en Linux desde GitHub
+
+Aplicación de escritorio con **GTK 3 y WebKitGTK 4.1**, probada en Ubuntu con Python 3.12. El repositorio incluye las frases, la fonética, los audios ya generados y el diccionario; no incluye el entorno Python, los modelos, el progreso personal ni grabaciones. macOS aún no tiene contenedor nativo preparado.
 
 En Ubuntu/Debian con esos paquetes disponibles:
 
@@ -98,11 +114,11 @@ Si no se oye el audio, revisa la salida de sonido del sistema. Si no se abre el 
 
 ## Datos, tamaño y privacidad
 
-La ventana usa Python 3, GTK 3, WebKitGTK 4.1 y GStreamer. No necesita mantener un servidor ni abrir puertos. La interfaz bloquea conexiones externas y solo carga archivos locales.
+En Linux, la ventana usa Python 3, GTK 3, WebKitGTK 4.1 y GStreamer. En Windows, usa Python 3.12, pywebview, Microsoft WebView2 y PortAudio (sounddevice). Ambos reutilizan la misma interfaz y contenido, sin mantener un servidor ni abrir puertos. La interfaz bloquea conexiones externas y solo carga archivos locales.
 
 El modelo de voz ocupa aproximadamente **63 MB**, y la descarga del modelo de reconocimiento, **39 MB** (unos 60 MB descomprimido). Las bibliotecas Python y los 2200 audios ocupan espacio adicional. La instalación completa preparada en este ordenador ocupa aproximadamente 425 MB (sin contar las copias de seguridad ni las dependencias del sistema), incluidos los 36 MB del diccionario, los modelos, las bibliotecas y 57 MB de audios. Los modelos ya están descargados; no se descargan al abrir la aplicación.
 
-El progreso está en `~/.local/share/un-ratito/estado.json`, o en `$XDG_DATA_HOME/un-ratito/estado.json` si esa variable está configurada. Se migra conservando los identificadores anteriores. Si el JSON no se puede leer, se conserva una copia `.corrupto-*`. Los errores de guardado se muestran en la interfaz.
+En Windows, el progreso está en `%LOCALAPPDATA%\un-ratito\estado.json`. En Linux, está en `~/.local/share/un-ratito/estado.json`, o en `$XDG_DATA_HOME/un-ratito/estado.json` si esa variable está configurada. Se migra conservando los identificadores anteriores. Si el JSON no se puede leer, se conserva una copia `.corrupto-*`. Los errores de guardado se muestran en la interfaz.
 
 En el ordenador original, la carpeta local `respaldos/` conserva copias anteriores del código y del progreso. No se sube a GitHub y la aplicación no la sobrescribe.
 
@@ -126,7 +142,9 @@ El código propio conserva la [licencia MIT del repositorio](LICENSE), de Joseph
 - `generar_contenido.py`: valida el conjunto y produce `catalogo.json` y `web/data.js`, con fonética y rutas de audio.
 - `generar_audio.py`: genera las dos velocidades; el manifiesto evita regenerar audios cuyo texto, modelo y velocidad no han cambiado.
 - `app.py`, `storage.py`: ventana y persistencia; `recording.py`, `pronunciation.py`: captura y análisis local.
-- `web/`: interfaz sin dependencias de red.
+- `web/`: interfaz compartida sin dependencias de red; `desktop.js` conecta con Windows conservando la política CSP sin `eval`.
+- `app_windows.py`, `recording_windows.py`: ventana WebView2, persistencia y captura con PortAudio.
+- `packaging/`, `requirements-windows.txt`, `.github/workflows/windows.yml`: ejecutable, instalador y compilación automática para Windows.
 - `generar_diccionario.py`: convierte la extracción comprimida de Kaikki en 64 fragmentos locales. `diccionario_complementos.json` contiene las definiciones originales añadidas. `web/dictionary.js` resuelve palabras y formas; `web/dictionary-ui.js` presenta la tarjeta.
 - `modelos.json`: procedencia, tamaño, huellas SHA-256 y versiones de los modelos y motores.
 - `requirements-voz.txt`: versiones de las bibliotecas principales, instaladas en `.venv` con acceso a los paquetes GTK del sistema.
@@ -151,3 +169,20 @@ python3 generar_diccionario.py /ruta/raw-wiktextract-data.jsonl.gz
 ```
 
 La descarga temporal de origen ronda los 104 MB; no forma parte de la instalación. El generador conserva la atribución de `LICENSE.txt`. Para actualizar con otra edición, revisa sus fechas, procedencia, licencia y pruebas antes de sustituir los datos.
+
+
+### Compilar el instalador de Windows
+
+La tarea [Windows installer](https://github.com/joeworld/un-ratito/actions/workflows/windows.yml) usa un equipo Windows de GitHub Actions y ejecuta pruebas de la interfaz, persistencia y captura. Verifica el SHA-256 del modelo Vosk y la firma de Microsoft del instalador de WebView2; compila con PyInstaller, crea un instalador con Inno Setup y comprueba el paquete instalado. Una etiqueta `v*` publica los archivos en Releases si terminan bien las comprobaciones. Los artefactos de otras compilaciones se conservan 30 días; las versiones publicadas permanecen disponibles.
+
+Para compilar en un equipo Windows con Python **3.12 de 64 bits** e [Inno Setup 6](https://jrsoftware.org/isinfo.php):
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-windows.txt
+.venv\Scripts\python tools/prepare_windows.py
+.venv\Scripts\python -m PyInstaller --clean --noconfirm packaging/un-ratito.spec
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows.iss
+```
+
+El instalador queda en `release/`. El modelo de síntesis Piper no se incluye en Windows porque todos los audios ya están preparados. Las licencias de Python y sus dependencias se conservan en `_internal/third_party/python-packages` dentro de la instalación; se incluyen también la licencia del diccionario y la ficha de la voz. Referencias técnicas: [pywebview](https://pywebview.flowrl.com/), [sounddevice](https://python-sounddevice.readthedocs.io/) y [distribución oficial de WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution).

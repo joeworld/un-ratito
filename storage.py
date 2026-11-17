@@ -2,6 +2,7 @@
 import datetime
 import json
 import os
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -37,7 +38,11 @@ def clean_state(value):
 
 class StateStore:
     def __init__(self, path=None):
-        self.path = Path(path) if path else Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share')) / 'un-ratito/estado.json'
+        if sys.platform == 'win32':
+            base = Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData/Local'))
+        else:
+            base = Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share'))
+        self.path = Path(path) if path else base / 'un-ratito/estado.json'
         self.warning = None
 
     def read(self):

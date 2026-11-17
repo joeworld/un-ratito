@@ -1,0 +1,111 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'codex/windows-support']
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-windows.txt
+      - name: Check shared interface and Windows adapters
+        run: |
+          node --test tests/*.test.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_storage.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_pronunciation.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_windows.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prepare verified model and dependency licenses
+        run: |
+          python tools/prepare_windows.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $signature = Get-AuthenticodeSignature build/resources/MicrosoftEdgeWebview2Setup.exe
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*') { throw 'Invalid Microsoft bootstrapper signature' }
+      - name: Package application
+        run: python -m PyInstaller --clean --noconfirm packaging/un-ratito.spec
+      - name: Verify packaged runtime, model and all content
+        run: |
+          $report = Join-Path $PWD 'build/package-check.json'
+          $app = Start-Process -FilePath dist/UnRatito/UnRatito.exe -ArgumentList @('--self-test', $report) -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw 'Package check timed out' }
+          if ($app.ExitCode -ne 0 -or -not (Test-Path $report)) { throw 'Package check failed' }
+          Get-Content $report
+      - name: Build installer
+        run: |
+          $version = '0.2.0'
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash release/*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content release/SHA256SUMS.txt
+      - name: Verify actual installed files
+        run: |
+          $installer = (Get-ChildItem release/*-Setup.exe)[0].FullName
+          $target = Join-Path $env:RUNNER_TEMP 'UnRatito-installed'
+          $install = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$target", '/TASKS=') -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw 'Installer failed' }
+          $report = Join-Path $env:RUNNER_TEMP 'installed-check.json'
+          $app = Start-Process -FilePath "$target/UnRatito.exe" -ArgumentList @('--self-test', $report) -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw 'Installed check timed out' }
+          if ($app.ExitCode -ne 0 -or -not (Test-Path $report)) { throw 'Installed check failed' }
+          Get-Content $report
+      - name: Verify Windows window, bridge, dictionary and audio
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'window-check.json'
+          $target = Join-Path $env:RUNNER_TEMP 'UnRatito-installed'
+          $app = Start-Process -FilePath "$target/UnRatito.exe" -ArgumentList @('--smoke-test', $report) -PassThru
+          if (-not $app.WaitForExit(90000)) { $app.Kill(); throw 'Window check timed out' }
+          if (-not (Test-Path $report)) { throw 'No window report' }
+          $result = Get-Content $report -Raw | ConvertFrom-Json
+          Get-Content $report
+          if (-not $result.ok) { throw 'Window check failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Un-ratito-Windows-x64
+          path: release/*
+          if-no-files-found: error
+          retention-days: 30
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Un-ratito-Windows-x64
+          path: release
+      - name: Publish installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          cat > /tmp/release-notes.md <<'EOF'
+          Instalador de Un ratito para Windows 10/11 de 64 bits (Intel/AMD).
+
+          Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
+
+          El inglés solo aparece cuando pulsas «Ver significado en inglés». El progreso se guarda por usuario en `%LOCALAPPDATA%\un-ratito\estado.json`; la desinstalación lo conserva.
+
+          El instalador aún no tiene certificado de firma de código; Windows puede mostrar un aviso de editor desconocido. `SHA256SUMS.txt` permite comprobar la integridad de la descarga. La compilación automática verifica el contenido, el reconocimiento local y la instalación. El micrófono físico depende de los permisos y del dispositivo de cada ordenador.
+          EOF
+          gh release create "$RELEASE_TAG" release/* --title "Un ratito $RELEASE_TAG · Windows" --notes-file /tmp/release-notes.md --verify-tag

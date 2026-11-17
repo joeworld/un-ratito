@@ -1,12 +1,18 @@
 /* Un ratito: interfaz local, audio neuronal y práctica contextual. */
-(() => {
+(async () => {
   'use strict';
+  try { await window.RatitoDesktop?.ready; }
+  catch (_) {
+    document.querySelector('#initial-warning').textContent='No se pudo abrir la conexión con la aplicación. Cierra la ventana y vuelve a abrir Un ratito. Tu progreso sigue guardado.';
+    document.querySelector('#initial-warning').hidden=false;
+    return;
+  }
   const data=window.PHRASE_DATA, core=window.Ratito;
   const $=selector=>document.querySelector(selector);
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const categories=new Map(data.categories.map(c=>[c.id,c]));
   const entries=new Map(data.entries.map(e=>[e.id,e]));
-  const isNative=Boolean(window.webkit?.messageHandlers?.desktop && window.NATIVE_STATE);
+  const isNative=Boolean((window.RatitoDesktop?.windows || window.webkit?.messageHandlers?.desktop) && window.NATIVE_STATE);
   const canRecord=Boolean(isNative && window.NATIVE_CAPABILITIES?.recording);
   let initialWarning='';
   function readState(){
@@ -27,7 +33,11 @@
   audio.preload='none';
   function native(message){
     if(!isNative) return false;
-    try{window.webkit.messageHandlers.desktop.postMessage(JSON.stringify(message));return true;}
+    try{
+      if(window.RatitoDesktop?.windows) window.RatitoDesktop.send(message);
+      else window.webkit.messageHandlers.desktop.postMessage(JSON.stringify(message));
+      return true;
+    }
     catch(_){return false;}
   }
   function announce(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true;},3800);}
@@ -94,7 +104,7 @@
   function detailPanel(entry){
     if(detailTab==='understand')return `<p class="meaning">${escape(entry.meaning)}</p><button class="english-reveal" id="reveal-english" aria-expanded="${englishRevealed}" aria-controls="phrase-english">${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span></button><div id="phrase-english" class="english-translation" ${englishRevealed?'':'hidden'}><span class="section-label">SIGNIFICADO EN INGLÉS</span><p lang="en">${escape(entry.english)}</p></div><section class="usage-section"><h3>Cuándo y cómo usarla</h3><p>${escape(entry.usage)}</p></section><section class="conversation" aria-label="Ejemplo de conversación"><h3>En una conversación</h3>${entry.dialogue.map(line=>`<p>${escape(line)}</p>`).join('')}</section>`;
     if(detailTab==='use')return `<section class="usage-section"><span class="section-label">EN QUÉ FIJARTE</span><h3 class="focus-title">${escape(entry.focus)}</h3><p>${escape(entry.nuance||entry.usage)}</p></section>${entry.alternative?`<section class="alternative"><h3>Otra forma de decirlo</h3><p class="alternative-phrase">${escape(entry.alternative)}</p><p class="tiny-note">Elige la versión que encaje con la confianza y la situación.</p></section>`:''}<section class="transfer-exercise"><h3>Llévala a tu vida</h3><p>Piensa en una situación parecida de tu casa, tu trabajo o tus amigos. Di la frase adaptándola a esa situación.</p><button class="secondary full-width" data-detail-tab="pronounce">Ensayarla en voz alta →</button></section>`;
-    return `<section class="phonetics"><span class="section-label">TRANSCRIPCIÓN FONÉTICA ORIENTATIVA</span><p class="ipa" lang="es">[${escape(entry.ipa)}]</p><p class="tiny-note">ˈ señala el acento principal: la siguiente vocal es tónica. ˌ indica un apoyo secundario. Guía automática de pronunciación peninsular, con variaciones según la persona y el contexto.</p><details><summary>Cómo leer los signos</summary><p class="tiny-note">θ: z de «zapato» · x: j de «jamón» · ɲ: ñ de «niño» · ʝ: y de «yo» · ɾ: r de «cara» · r: rr de «perro». β, ð y ɣ representan las formas suaves de b, d y g. Por ejemplo, [kˈasa] lleva el acento en «ca».</p></details><details><summary>Claves para pronunciarla</summary><ul>${entry.pronunciationTips.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></details></section><section class="oral-practice"><h3>Escucha. Repite. Compárate.</h3><p>Graba hasta 30 segundos. Escúchate y comprueba qué palabras reconoce el ordenador.</p><div class="record-buttons"><button class="primary" id="start-recording" ${canRecord?'':'disabled'}>● Grabar mi voz</button><button class="secondary" id="stop-recording" disabled>Terminar</button></div><p id="record-status" class="audio-status" role="status">${canRecord?'La grabación y el análisis se quedan en este ordenador.':(isNative?'La práctica oral no está disponible. Abre Un ratito con «abrir.sh» y comprueba el modelo local.':'El micrófono está disponible en la ventana de escritorio de Un ratito.')}</p><div id="record-result"></div><p class="tiny-note">La comparación es orientativa: reconoce palabras; no puntúa el acento ni todos los sonidos. Las tomas temporales se eliminan al terminar el análisis o al cerrar.</p></section>`;
+    return `<section class="phonetics"><span class="section-label">TRANSCRIPCIÓN FONÉTICA ORIENTATIVA</span><p class="ipa" lang="es">[${escape(entry.ipa)}]</p><p class="tiny-note">ˈ señala el acento principal: la siguiente vocal es tónica. ˌ indica un apoyo secundario. Guía automática de pronunciación peninsular, con variaciones según la persona y el contexto.</p><details><summary>Cómo leer los signos</summary><p class="tiny-note">θ: z de «zapato» · x: j de «jamón» · ɲ: ñ de «niño» · ʝ: y de «yo» · ɾ: r de «cara» · r: rr de «perro». β, ð y ɣ representan las formas suaves de b, d y g. Por ejemplo, [kˈasa] lleva el acento en «ca».</p></details><details><summary>Claves para pronunciarla</summary><ul>${entry.pronunciationTips.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></details></section><section class="oral-practice"><h3>Escucha. Repite. Compárate.</h3><p>Graba hasta 30 segundos. Escúchate y comprueba qué palabras reconoce el ordenador.</p><div class="record-buttons"><button class="primary" id="start-recording" ${canRecord?'':'disabled'}>● Grabar mi voz</button><button class="secondary" id="stop-recording" disabled>Terminar</button></div><p id="record-status" class="audio-status" role="status">${canRecord?'La grabación y el análisis se quedan en este ordenador.':(isNative?'La práctica oral no está disponible. Comprueba que el modelo de reconocimiento esté incluido en la instalación.':'El micrófono está disponible en la ventana de escritorio de Un ratito.')}</p><div id="record-result"></div><p class="tiny-note">La comparación es orientativa: reconoce palabras; no puntúa el acento ni todos los sonidos. Las tomas temporales se eliminan al terminar el análisis o al cerrar.</p></section>`;
   }
   function renderDetail(){
     const entry=activeEntry();if(!entry)return;
@@ -162,6 +172,11 @@
   };
   document.addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button||button.disabled)return;
+    if(button.id==='pin-note'){
+      const pinned=button.getAttribute('aria-pressed')!=='true';
+      if(native({type:'pin',pinned})){button.setAttribute('aria-pressed',String(pinned));button.textContent=pinned?'Fijada encima':'Fijar encima';}
+      return;
+    }
     if(button.dataset.view)return changeView(button.dataset.view);
     if(button.dataset.close)return $(`#${button.dataset.close}`).close();
     if(button.dataset.phrase){
@@ -233,6 +248,11 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
   window.addEventListener('beforeunload',stopMedia);
   if(!isNative)$('#storage-description').textContent='Esta vista guarda tu progreso en este navegador, por separado de la aplicación de escritorio. El audio funciona sin internet; la grabación y su análisis están en la ventana de escritorio.';
+  if(window.NATIVE_CAPABILITIES?.pin){
+    $('#desktop-tools').hidden=false;
+    $('#pin-note').setAttribute('aria-pressed',String(window.NATIVE_STATE.pinned));
+    $('#pin-note').textContent=window.NATIVE_STATE.pinned?'Fijada encima':'Fijar encima';
+  }
   render();save();
   if(window.NATIVE_WARNING||initialWarning){$('#initial-warning').textContent=window.NATIVE_WARNING||initialWarning;$('#initial-warning').hidden=false;}
 })();

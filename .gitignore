@@ -16,3 +16,8 @@ respaldos/
 *.zip
 *.tar.gz
 *.jsonl.gz
+
+# Paquetes generados para Windows
+build/
+dist/
+release/
