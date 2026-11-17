@@ -21,11 +21,14 @@
     return {speed:['slow','natural','fast'].includes(source.speed)?source.speed:'natural',pause,
       transition:Math.max(pause+1,seconds(source.transition,2,30,5))};
   }
+  function cleanWords(value){
+    return Array.isArray(value)?[...new Set(value.filter(w=>typeof w==='string').map(w=>w.normalize('NFC').toLocaleLowerCase('es').trim().replace(/\s+/g,' ')).filter(w=>w.length<=100&&/^[\p{L}\p{M}]+(?:[ '’\-][\p{L}\p{M}]+)*$/u.test(w)))].slice(0,2000):[];
+  }
   function cleanState(value, today = dateKey()) {
     const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const ids = list => Array.isArray(list) ? [...new Set(list.filter(id => Number.isInteger(id) && id >= 1 && id <= 1100))] : [];
     return {version: 2, startDate: Number.isFinite(ordinal(source.startDate)) ? source.startDate : today,
-      saved: ids(source.saved), learned: ids(source.learned),
+      saved: ids(source.saved), learned: ids(source.learned), words: cleanWords(source.words),
       level: ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(source.level) ? source.level : '',
       showEnglish: source.showEnglish === true,
       viewMode: source.viewMode === 'expanded' ? 'expanded' : 'compact',
@@ -80,7 +83,7 @@
     const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
   }
-  const api = {normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
+  const api = {cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Ratito = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

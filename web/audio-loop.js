@@ -75,7 +75,7 @@
     setProgram(program={}){
       const seconds=(value)=>typeof value==='number'&&Number.isFinite(value)?Math.max(0,Math.min(30,value)):null;
       this.program={repetitions:Number.isInteger(program.repetitions)?Math.max(1,Math.min(5,program.repetitions)):3,
-        loop:program.loop!==false,gap:seconds(program.gap),transition:seconds(program.transition),title:program.title||''};
+        loop:program.loop!==false,gap:seconds(program.gap),transition:seconds(program.transition),title:program.title||'',pausePolicy:program.pausePolicy};
       this.repetition=Math.min(this.repetition,this.program.repetitions);
       if('source' in program)this.source=program.source;else this.source=null;
     }
@@ -101,7 +101,10 @@
       }catch(error){this.fail(error?.message||'No se pudo abrir el audio.');}
     }
     gapSeconds(){
-      return this.repetition===this.program.repetitions?(this.program.transition??this.settings.transition):(this.program.gap??this.settings.pause);
+      const final=this.repetition===this.program.repetitions,base=final?(this.program.transition??this.settings.transition):(this.program.gap??this.settings.pause);
+      const pause=this.items[this.index]?.pauseAfter;
+      if(final&&['exact','minimum'].includes(this.program.pausePolicy)&&Number.isFinite(pause)&&pause>=.2&&pause<=30)return this.program.pausePolicy==='minimum'?Math.max(base,pause):pause;
+      return base;
     }
     gapSource(){
       const seconds=this.gapSeconds();

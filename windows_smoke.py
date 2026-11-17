@@ -70,6 +70,16 @@ SCRIPT = r"""
     document.querySelector('[data-study-context]').click();
     check(document.querySelector('#study-help').open,'abrir-ayuda');
     document.querySelector('#study-close').click();
+    document.querySelector('[data-view="dictionary"]').click();
+    document.querySelector('#lexicon-search').value='sobremesa';
+    document.querySelector('#lexicon-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    for(let attempt=0;attempt<100&&!document.querySelector('#lexicon-word');attempt++)await new Promise(resolve=>setTimeout(resolve,100));
+    check(document.querySelector('#lexicon-word')?.textContent==='sobremesa','seccion-diccionario');
+    document.querySelector('#lexicon-result [data-word-save]').click();
+    check(!!document.querySelector('#lexicon-favorites [data-word-open="sobremesa"]'),'palabra-favorita');
+    document.querySelector('[data-view="learn"]').click();
+    for(let attempt=0;attempt<100&&!document.querySelector('#learn-key');attempt++)await new Promise(resolve=>setTimeout(resolve,100));
+    check(!!document.querySelector('#learn-key'),'ayuda-sin-clave');
     document.querySelector('[data-view="audio"]').click();
     check(document.querySelector('#audio-position').textContent==='Frase 1 de 5','volver-a-diarias');
     document.querySelector('#loop-stop').click();
@@ -98,7 +108,8 @@ def attach(app, report_path):
                 report['saved_state'] = app.store.path.is_file()
                 saved = app.store.read()
                 report['saved_preferences'] = saved['viewMode'] == 'expanded' and saved['audioSettings']['pause'] == 4 and saved['audioSettings']['transition'] == 8
-                report['ok'] = report['saved_state'] and report['saved_preferences']
+                report['saved_words'] = saved['words'] == ['sobremesa']
+                report['ok'] = report['saved_state'] and report['saved_preferences'] and report['saved_words']
             path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
             app.window.destroy()
         else:

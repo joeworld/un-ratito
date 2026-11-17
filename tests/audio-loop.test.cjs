@@ -103,3 +103,12 @@ test('Reanuda desde el principio tras completar una lectura y aplica el marcador
   p.start(items,{}, {index:1,offset:2.4});audio.currentTime=0;audio.duration=3;audio.events.loadedmetadata();
   assert.equal(audio.currentTime,2.4);p.next();audio.events.loadedmetadata();assert.equal(audio.currentTime,0);
 });
+
+test('Las pausas del texto se respetan en escucha y se amplían para practicar',()=>{
+  const {audio,p}=setup(),text=[{...items[0],pauseAfter:.5},items[1]];
+  p.start(text,{}, {repetitions:1,loop:false,transition:0,pausePolicy:'exact'});
+  audio.end();assert.equal(audio.src,'pause:0.5');p.pause();p.resume();audio.end();assert.equal(p.index,1);
+  p.start(text,{}, {repetitions:2,loop:false,gap:4,transition:5,pausePolicy:'minimum'});
+  audio.end();assert.equal(audio.src,'pause:4');audio.end();audio.end();assert.equal(audio.src,'pause:5');
+  p.start(text,{}, {repetitions:1,loop:false,transition:2});audio.end();assert.equal(audio.src,'pause:2');
+});

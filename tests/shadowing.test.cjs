@@ -14,3 +14,12 @@ test('Prepara el siguiente párrafo después de cargar el actual, incluso desde 
   section.state.preferences.speed='slow';Section.prototype.update.call(section,snapshot);assert.deepEqual(calls[1],['pdf-test',3,'slow',6]);
   snapshot.status='paused';section.state.preferences.speed='natural';Section.prototype.update.call(section,snapshot);assert.equal(calls.length,2);
 });
+
+test('El editor conserva marcas y párrafos al volver a abrir un documento',()=>{
+  assert.equal(context.window.RatitoShadowing.editorText([{text:'Echar humo',paragraph:0,pauseAfter:.5},{text:'tener actividad.',paragraph:0},{text:'Otro día.',paragraph:1}]),'Echar humo [pausa 0.5s] tener actividad.\n\nOtro día.');
+});
+test('La vista previa nunca modifica el punto de lectura ni prepara audio del documento',()=>{
+  const section={previewing:true,isVisible:()=>false,persistPosition:()=>assert.fail('No guardar una prueba')};
+  Section.prototype.persistPosition.call(section,{status:'playing'});
+  Section.prototype.update.call(section,{status:'playing'});
+});

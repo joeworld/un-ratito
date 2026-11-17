@@ -34,9 +34,13 @@
       content.innerHTML=`<div class="dictionary-empty"><h3>${result.invalid?'Escribe una palabra.':'Todavía no está aquí.'}</h3><p>${result.invalid?'Puedes buscar una palabra o una expresión breve.':`No hemos encontrado «${escape(result.query)}» en este diccionario. Prueba con el infinitivo, el singular o revisa la tilde.`}</p></div>`;
       position();return;
     }
-    const entry=items[active],senses=expanded?entry.senses:entry.senses.slice(0,3);
-    content.innerHTML=`${result.approximate?'<p class="dictionary-note">Coincidencia aproximada: comprueba la tilde.</p>':''}<div class="dictionary-heading"><span class="dictionary-kicker">${entry.word===result.query?'LA PALABRA':result.derived?'POSIBLE FORMA CON PRONOMBRE DE':'FORMA O VARIANTE DE'}</span><h2 id="dictionary-word">${escape(entry.word)}</h2>${entry.word!==result.query?`<p class="dictionary-form">Has buscado «${escape(result.query)}».</p>`:''}</div>${items.length>1?`<div class="dictionary-variants" role="group" aria-label="Posibles palabras de origen">${items.map((item,i)=>`<button data-dictionary-entry="${i}" aria-pressed="${active===i}">${escape(item.word)}</button>`).join('')}</div><p class="dictionary-note">Elige el sentido que encaje con tu frase.</p>`:''}<ol class="dictionary-senses">${senses.map(s=>`<li><span class="dictionary-pos">${escape(s[0])}</span><p>${escape(s[1])}</p>${s[2]?`<span class="dictionary-labels">${escape(s[2])}</span>`:''}</li>`).join('')}</ol>${entry.senses.length>3?`<button class="dictionary-more" id="dictionary-more" aria-expanded="${expanded}">${expanded?'Ver menos':`Ver ${entry.senses.length-3} significados más`} <span aria-hidden="true">${expanded?'↑':'↓'}</span></button>`:''}<details class="dictionary-credit"><summary>Fuente: ${escape(entry.source)} · CC BY-SA 4.0</summary><p>${entry.source==='Un ratito'?'Definición complementaria original de Un ratito.':'Autores de Wikcionario en español. Edición del 1 de noviembre de 2026, extraída por Kaikki. Definiciones y formas compactadas para esta aplicación.'}</p>${entry.source==='Wikcionario'?`<p class="dictionary-source">es.wiktionary.org/wiki/${escape(entry.word)}</p>`:''}<p>Licencia: creativecommons.org/licenses/by-sa/4.0/<br>Texto completo y procedencia en web/dictionary/LICENSE.txt.</p></details>`;
+    content.innerHTML=formatResult(result,active,expanded);
     position();
+  }
+  function formatResult(result,active=0,expanded=false,prefix='dictionary'){
+    const items=result.entries;
+    const entry=items[active],senses=expanded?entry.senses:entry.senses.slice(0,3);
+    return `${result.approximate?'<p class="dictionary-note">Coincidencia aproximada: comprueba la tilde.</p>':''}<div class="dictionary-heading"><span class="dictionary-kicker">${entry.word===result.query?'LA PALABRA':result.derived?'POSIBLE FORMA CON PRONOMBRE DE':'FORMA O VARIANTE DE'}</span><h2 id="${prefix}-word">${escape(entry.word)}</h2>${entry.word!==result.query?`<p class="dictionary-form">Has buscado «${escape(result.query)}».</p>`:''}</div><button class="word-save text-button" data-word-save="${escape(entry.word)}" aria-pressed="${window.RatitoVocabulary?.has(entry.word)||false}">${window.RatitoVocabulary?.has(entry.word)?'♥ En favoritos':'♡ Guardar palabra'}</button>${items.length>1?`<div class="dictionary-variants" role="group" aria-label="Posibles palabras de origen">${items.map((item,i)=>`<button data-dictionary-entry="${i}" aria-pressed="${active===i}">${escape(item.word)}</button>`).join('')}</div><p class="dictionary-note">Elige el sentido que encaje con tu frase.</p>`:''}<ol class="dictionary-senses">${senses.map(s=>`<li><span class="dictionary-pos">${escape(s[0])}</span><p>${escape(s[1])}</p>${s[2]?`<span class="dictionary-labels">${escape(s[2])}</span>`:''}</li>`).join('')}</ol>${entry.senses.length>3?`<button class="dictionary-more" id="${prefix}-more" aria-expanded="${expanded}">${expanded?'Ver menos':`Ver ${entry.senses.length-3} significados más`} <span aria-hidden="true">${expanded?'↑':'↓'}</span></button>`:''}<details class="dictionary-credit"><summary>Fuente: ${escape(entry.source)} · CC BY-SA 4.0</summary><p>${entry.source==='Un ratito'?'Definición complementaria original de Un ratito.':'Autores de Wikcionario en español. Edición del 1 de noviembre de 2026, extraída por Kaikki. Definiciones y formas compactadas para esta aplicación.'}</p>${entry.source==='Wikcionario'?`<p class="dictionary-source">es.wiktionary.org/wiki/${escape(entry.word)}</p>`:''}<p>Licencia: creativecommons.org/licenses/by-sa/4.0/<br>Texto completo y procedencia en web/dictionary/LICENSE.txt.</p></details>`;
   }
   async function lookup(word) {
     const ticket=++generation;
@@ -59,7 +63,7 @@
     show(rect,!word);
     if(word)lookup(word);
   }
-  window.RatitoWordCard={open,close:()=>dialog.close()};
+  window.RatitoWordCard={open,formatResult,close:()=>dialog.close()};
   document.querySelector('#dictionary-form').addEventListener('submit',event=>{event.preventDefault();lookup(input.value);});
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
@@ -75,6 +79,7 @@
     window.getSelection()?.removeAllRanges();
     if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
   });
+  document.addEventListener('words-changed',()=>{if(dialog.open&&result?.entries.length)render();});
   document.addEventListener('click',event=>{
     if(event.target.closest('[data-dictionary-open]'))open();
   });

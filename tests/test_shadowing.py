@@ -9,7 +9,7 @@ import wave
 
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
-from shadowing import Library, ShadowError, extract_pdf, segments_from_pages, clean_preferences
+from shadowing import Library, ShadowError, extract_pdf, segments_from_pages, clean_preferences, edited_segments
 
 
 def pdf_bytes(text='Buenos días. Hoy voy al mercado.', password=None, blank=False):
@@ -101,6 +101,58 @@ class ShadowingTest(unittest.TestCase):
         id=next(iter(self.library.stories));self.library.save({'id':id,'position':{'index':9999,'offset':float('nan')}})
         self.assertEqual(self.library.state()['positions'][id]['offset'],0)
         self.assertLess(self.library.state()['positions'][id]['index'],self.library.stories[id]['count'])
+
+
+class EditingTest(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.library=Library(Path(self.temp.name)/'shadowing')
+        self.doc=self.library.import_pdf(base64.b64encode(pdf_bytes()).decode(),'Texto.pdf')
+    def edit(self,text,**kwargs):
+        return self.library.dispatch({'action':'edit','id':self.doc['id'],'title':'Mi lectura','revision':0,
+            'changes':[{'start':0,'end':2,'text':text}],**kwargs})
+    def test_markers_newlines_and_narration_keep_explicit_boundaries(self):
+        text='Echar humo [pausa 0,5s] tener muchísima actividad.\nServirse un café [pausa 2s] poner café en la taza.'
+        doc=self.edit(text)['document']
+        self.assertEqual([s.get('pauseAfter') for s in doc['segments']],[.5,.6,2,None])
+        self.assertEqual(len(doc['narration']),4)
+        self.assertNotIn('[pausa',' '.join(s['text'] for s in doc['segments']))
+        self.assertEqual(self.library.get(doc['id']),doc)
+        self.assertEqual(doc['importedText']['segments'],self.doc['segments'])
+        with self.assertRaises(ShadowError):self.library.audio(doc['id'],0,'natural',2)
+    def test_invalid_changes_and_conflicts_never_replace_document(self):
+        for text in ['', '[pausa 1s] Hola', 'Hola [pausa 0s]', 'Hola [pausa 31s]', 'Hola [pausa un segundo]', 'Hola [pausa 2s']:
+            with self.subTest(text=text),self.assertRaises(ShadowError):self.edit(text)
+            self.assertEqual(self.library.get(self.doc['id']),self.doc)
+        self.edit('Hola. Otra frase.')
+        with self.assertRaises(ShadowError) as error:self.edit('Cambios antiguos.')
+        self.assertEqual(error.exception.code,'conflict')
+        self.assertEqual(self.library.get(self.doc['id'])['segments'][0]['text'],'Hola.')
+    def test_preview_is_unsaved_and_bookmark_moves_with_replaced_sections(self):
+        self.library.save({'id':self.doc['id'],'position':{'index':1,'offset':8}})
+        result=self.library.dispatch({'action':'preview','text':'Una [pausa 1s] prueba.'})
+        self.assertEqual(result[0]['pauseAfter'],1)
+        self.assertEqual(self.library.get(self.doc['id']),self.doc)
+        edited=self.edit('Uno [pausa 1s] dos [pausa 1s] tres.',changes=[{'start':0,'end':1,'text':'Uno [pausa 1s] dos [pausa 1s] tres.'}])
+        self.assertEqual(edited['position']['index'],3)
+        self.assertEqual(edited['position']['offset'],8)
+        self.assertEqual(edited['document']['segments'][-1]['text'],self.doc['segments'][-1]['text'])
+        with self.assertRaises(ShadowError):self.library.preview_audio('a'*1001,'natural')
+    def test_edits_preserve_original_and_reset_offset_inside_changed_text(self):
+        self.library.save({'id':self.doc['id'],'position':{'index':1,'offset':8,'complete':True}})
+        result=self.edit('Texto corregido [pausa 1s] con un descanso.')
+        self.assertEqual(result['position'],{'index':0,'offset':0,'complete':False})
+        again=self.edit('Otro texto.',revision=1,changes=[{'start':0,'end':2,'text':'Otro texto.'}])
+        self.assertEqual(again['document']['importedText']['segments'],self.doc['segments'])
+    def test_can_remove_a_section_without_losing_the_rest(self):
+        result=self.edit('',changes=[{'start':0,'end':1,'text':''}])
+        self.assertEqual(result['document']['segments'][0]['text'],self.doc['segments'][1]['text'])
+        self.assertEqual(result['document']['count'],1)
+
+    def test_title_edit_preserves_text_and_builtin_stories_cannot_be_modified(self):
+        result=self.edit('',changes=[])
+        self.assertEqual(result['document']['segments'],self.doc['segments'])
+        with self.assertRaises(ShadowError):self.edit('Hola.',id=next(iter(self.library.stories)))
 
 
 if __name__=='__main__':unittest.main()

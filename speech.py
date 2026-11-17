@@ -5,12 +5,14 @@ MAX_NARRATION = 1000
 def narration_groups(segments):
     groups = []
     for index, segment in enumerate(segments):
-        if (not groups or groups[-1]['paragraph'] != segment['paragraph']
+        if (not groups or 'pauseAfter' in segments[index - 1] or groups[-1]['paragraph'] != segment['paragraph']
                 or len(groups[-1]['phrase']) + len(segment['text']) + 1 > MAX_NARRATION):
             groups.append({'id': index, 'end': index + 1, 'paragraph': segment['paragraph'], 'phrase': segment['text']})
         else:
             groups[-1]['end'] = index + 1
             groups[-1]['phrase'] += ' ' + segment['text']
+        if 'pauseAfter' in segment:
+            groups[-1]['pauseAfter'] = segment['pauseAfter']
     return groups
 
 

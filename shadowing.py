@@ -37,6 +37,33 @@ class ShadowError(ValueError):
         self.code = code
 
 
+def edited_segments(text, allow_empty=False):
+    """Editor notation is local data, never spoken or passed to a model."""
+    if not isinstance(text, str) or len(text) > 50_000:
+        raise ShadowError('Este tramo es demasiado largo. Usa hasta 50.000 caracteres.')
+    parts = re.split(r'(\[pausa[^\]\n]*\]|\n+)', text.replace('\r\n', '\n'), flags=re.I)
+    result, paragraph = [], 0
+    for part in parts:
+        if part.lower().startswith('[pausa'):
+            match = re.fullmatch(r'\[pausa\s+(\d+(?:[.,]\d+)?)\s*s\]', part, re.I)
+            if not match or not .2 <= float(match[1].replace(',', '.')) <= 30:
+                raise ShadowError('Escribe las pausas así: [pausa 1s]. Pueden durar de 0,2 a 30 segundos.')
+            if not result:
+                raise ShadowError('Añade la pausa después de una palabra o frase.')
+            result[-1]['pauseAfter'] = round(float(match[1].replace(',', '.')), 2)
+        elif part.startswith('\n'):
+            if result: result[-1].setdefault('pauseAfter', 1 if len(part) > 1 else .6)
+            paragraph += 1
+        else:
+            if re.search(r'\[pausa\b', part, re.I):
+                raise ShadowError('Hay una pausa sin cerrar. Usa, por ejemplo, [pausa 1s].')
+            for segment in segments_from_pages([part]):
+                result.append({**segment, 'paragraph': paragraph})
+    if not result and not allow_empty:
+        raise ShadowError('Escribe algo de texto antes de guardar o escuchar.')
+    return result
+
+
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(prefix='.ratito-', dir=path.parent)
@@ -445,35 +472,102 @@ class Library:
                 text = ' '.join(s['text'] for s in doc['segments'][index:end])
                 if len(text) > MAX_NARRATION:
                     raise ShadowError('Este párrafo necesita dividirse en fragmentos más pequeños.')
-            if not self.available()['voice'] and self.voice_factory is None:
-                raise ShadowError('Falta la voz para leer documentos. Instala la voz de Shadowing siguiendo el README; las historias incluidas sí tienen audio.', 'unavailable')
-            digest = hashlib.sha256(('davefx-medium-1.8|' + ('narration-v1|' if narrative else '') + speed + '|' + text).encode()).hexdigest()
-            destination = self.directory / 'audio' / identifier / (digest + '.wav')
-            if not destination.is_file():
-                if self.voice is None:
-                    if self.voice_factory:
-                        self.voice = self.voice_factory()
-                    else:
-                        from piper import PiperVoice
-                        self.voice = PiperVoice.load(ROOT / 'models/davefx/voice.onnx')
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                descriptor, temporary = tempfile.mkstemp(suffix='.wav', dir=destination.parent)
-                os.close(descriptor)
-                try:
-                    with wave.open(temporary, 'wb') as output:
-                        synthesize(self.voice, text, output, speed, narrative)
-                    os.replace(temporary, destination)
-                finally:
-                    Path(temporary).unlink(missing_ok=True)
-            content = destination.read_bytes()
-            os.utime(destination, None)
-            files = sorted((self.directory / 'audio').glob('*/*.wav'), key=lambda p: p.stat().st_mtime, reverse=True)
-            total = 0
-            for path in files:
-                total += path.stat().st_size
-                if total > CACHE_LIMIT and path != destination:
-                    path.unlink(missing_ok=True)
+            if narrative and any('pauseAfter' in s for s in doc['segments'][index:end - 1]):
+                raise ShadowError('Este fragmento contiene una pausa. Abre de nuevo la lectura.')
+            return self._audio_text(identifier, text, speed, narrative)
+
+    def preview_audio(self, text, speed):
+        if not isinstance(text, str) or not 0 < len(text) <= MAX_NARRATION or '[pausa' in text.lower():
+            raise ShadowError('Selecciona un fragmento más corto para escucharlo.')
+        with self.voice_lock, self.locked():
+            return self._audio_text('preview', text, speed, True)
+
+    def _audio_text(self, identifier, text, speed, narrative):
+        speed = 'slow' if speed == 'slow' else 'natural'
+        if not self.available()['voice'] and self.voice_factory is None:
+            raise ShadowError('Falta la voz para leer documentos. Instala la voz de Shadowing siguiendo el README; las historias incluidas sí tienen audio.', 'unavailable')
+        digest = hashlib.sha256(('davefx-medium-1.8|' + ('narration-v1|' if narrative else '') + speed + '|' + text).encode()).hexdigest()
+        destination = self.directory / 'audio' / identifier / (digest + '.wav')
+        if not destination.is_file():
+            if self.voice is None:
+                if self.voice_factory:
+                    self.voice = self.voice_factory()
+                else:
+                    from piper import PiperVoice
+                    self.voice = PiperVoice.load(ROOT / 'models/davefx/voice.onnx')
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            descriptor, temporary = tempfile.mkstemp(suffix='.wav', dir=destination.parent)
+            os.close(descriptor)
+            try:
+                with wave.open(temporary, 'wb') as output:
+                    synthesize(self.voice, text, output, speed, narrative)
+                os.replace(temporary, destination)
+            finally:
+                Path(temporary).unlink(missing_ok=True)
+        content = destination.read_bytes()
+        os.utime(destination, None)
+        files = sorted((self.directory / 'audio').glob('*/*.wav'), key=lambda p: p.stat().st_mtime, reverse=True)
+        total = 0
+        for path in files:
+            total += path.stat().st_size
+            if total > CACHE_LIMIT and path != destination:
+                path.unlink(missing_ok=True)
         return 'data:audio/wav;base64,' + base64.b64encode(content).decode('ascii')
+
+    def edit(self, message):
+        identifier = message.get('id')
+        self.path(identifier)
+        title, changes = message.get('title'), message.get('changes')
+        if not isinstance(title, str) or not title.strip() or len(title) > 160:
+            raise ShadowError('Pon un título de hasta 160 caracteres.')
+        if not isinstance(changes, list) or len(changes) > 500:
+            raise ShadowError('No se han podido leer los cambios.')
+        with self.voice_lock, self.locked():
+            doc = self.get(identifier)
+            if message.get('revision') != doc.get('revision', 0):
+                raise ShadowError('Esta lectura ha cambiado en otra ventana. Conserva tu texto y vuelve a abrirla antes de editar.', 'conflict')
+            original = json.loads(json.dumps(doc['segments']))
+            segments, cursor, positions = [], 0, []
+            if any(not isinstance(c, dict) or type(c.get('start')) is not int for c in changes):
+                raise ShadowError('El tramo no es válido.')
+            for change in sorted(changes, key=lambda c: c['start']):
+                start, end = change.get('start'), change.get('end')
+                if type(end) is not int or not cursor <= start < end <= doc['count']:
+                    raise ShadowError('Los tramos editados se superponen o no son válidos.')
+                replacement = edited_segments(change.get('text'), allow_empty=True)
+                for segment in replacement: segment['page'] = doc['segments'][start].get('page', 1)
+                segments.extend(doc['segments'][cursor:start])
+                positions.append((start, end, len(replacement)))
+                for segment in replacement: segment['paragraph'] = f"edit-{start}-{segment['paragraph']}"
+                segments.extend(replacement)
+                cursor = end
+            segments.extend(doc['segments'][cursor:])
+            if not segments:
+                raise ShadowError('La lectura necesita al menos una frase. No se han guardado los cambios.')
+            if len(segments) > MAX_SEGMENTS or sum(len(s['text']) for s in segments) > MAX_TEXT:
+                raise ShadowError('La lectura supera el límite de 20.000 frases o 2.000.000 de caracteres.')
+            previous, paragraph = object(), -1
+            for segment in segments:
+                if segment['paragraph'] != previous: previous = segment['paragraph']; paragraph += 1
+                segment['paragraph'] = paragraph
+            doc.setdefault('importedText', {'title': doc['title'], 'segments': original})
+            doc.update(title=title.strip(), segments=segments, count=len(segments), revision=doc.get('revision', 0) + 1)
+            doc.pop('originalStructure', None)
+            doc['narration'] = narration_groups(segments)
+            state = self.state()
+            position = state['positions'].get(identifier)
+            if position and changes:
+                old, shift = position['index'], 0
+                for start, end, count in positions:
+                    if start <= old < end:
+                        position.update(index=start + shift, offset=0, complete=False)
+                        break
+                    if end <= old: shift += count - (end - start)
+                else: position['index'] = min(len(segments) - 1, old + shift)
+            atomic_json(self.path(identifier), doc)
+            atomic_json(self.directory / 'state.json', state)
+            shutil.rmtree(self.directory / 'audio' / identifier, ignore_errors=True)
+            return {'document': doc, 'position': position}
 
     def organize(self, identifier):
         path = self.path(identifier)
@@ -481,6 +575,8 @@ class Library:
         suggestion = self.assistant.organize(doc)
         with self.locked():
             latest = self.get(identifier)  # No resucitar un documento eliminado durante la consulta.
+            if latest.get('revision', 0) != doc.get('revision', 0):
+                raise ShadowError('El texto cambió durante la consulta. Vuelve a organizarlo.')
             latest.setdefault('originalStructure', {'title': latest['title'], 'paragraphs': [s['paragraph'] for s in latest['segments']]})
             latest.update(title=suggestion['title'], level=suggestion['level'])
             starts = set(suggestion['paragraphStarts'])
@@ -489,6 +585,7 @@ class Library:
                 if i in starts: paragraph += 1
                 segment['paragraph'] = paragraph
             latest['narration'] = narration_groups(latest['segments'])
+            latest['revision'] = latest.get('revision', 0) + 1
             atomic_json(path, latest)
             return latest
 
@@ -502,6 +599,7 @@ class Library:
                 for segment, paragraph in zip(doc['segments'], original['paragraphs']):
                     segment['paragraph'] = paragraph
                 doc['narration'] = narration_groups(doc['segments'])
+                doc['revision'] = doc.get('revision', 0) + 1
                 atomic_json(self.path(identifier), doc)
             return doc
 
@@ -525,6 +623,9 @@ class Library:
         if action == 'upload-finish': return self.upload_finish(message.get('token'), message.get('password', ''))
         if action == 'upload-cancel': return self.upload_cancel(message.get('token'))
         if action == 'list': return self.list()
+        if action == 'edit': return self.edit(message)
+        if action == 'preview': return narration_groups(edited_segments(message.get('text')))
+        if action == 'preview-audio': return self.preview_audio(message.get('text'), message.get('speed'))
         if action == 'get': return self.get(message.get('id'))
         if action == 'import': return self.import_pdf(message.get('data'), message.get('name'), message.get('password', ''))
         if action == 'save': return self.save(message)

@@ -158,7 +158,7 @@ class NoteApp(Gtk.Application):
                 if not isinstance(message.get('state'), dict):
                     return
                 content = clean_state(message['state'])
-                for key in ('startDate', 'saved', 'learned', 'level', 'showEnglish', 'viewMode', 'audioSettings'):
+                for key in ('startDate', 'saved', 'words', 'learned', 'level', 'showEnglish', 'viewMode', 'audioSettings'):
                     self.state[key] = content[key]
                 success = self.persist()
                 self.webview.evaluate_javascript('window.nativeSaveResult && window.nativeSaveResult(' + str(success).lower() + ')', -1, None, None, None, None, None)

@@ -2,6 +2,8 @@
 import datetime
 import json
 import math
+import re
+import unicodedata
 import os
 import sys
 import tempfile
@@ -17,6 +19,19 @@ def clean_audio_settings(value):
     pause = seconds('pause', 1, 10, 2)
     return {'speed': source.get('speed') if source.get('speed') in ('slow', 'natural', 'fast') else 'natural',
             'pause': pause, 'transition': max(pause + 1, seconds('transition', 2, 30, 5))}
+
+
+def clean_words(value):
+    if not isinstance(value, list): return []
+    words = []
+    for word in value:
+        if not isinstance(word, str): continue
+        word = re.sub(r'\s+', ' ', unicodedata.normalize('NFC', word).lower().strip())
+        if not 0 < len(word) <= 100 or not all(c.isalpha() or c in " '’-" or unicodedata.category(c).startswith('M') for c in word): continue
+        if not all(part and any(c.isalpha() for c in part) for part in re.split("[ '’-]", word)): continue
+        if word not in words: words.append(word)
+        if len(words) == 2000: break
+    return words
 
 
 def clean_state(value):
@@ -36,6 +51,7 @@ def clean_state(value):
         return sorted({x for x in values if type(x) is int and 1 <= x <= 1100})
 
     result = {'version': 2, 'startDate': date, 'saved': ids('saved'), 'learned': ids('learned'),
+              'words': clean_words(source.get('words')),
               'pinned': source.get('pinned', True) is not False,
               'level': source.get('level', '') if source.get('level', '') in ('', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2') else '',
               'showEnglish': source.get('showEnglish', False) is True,

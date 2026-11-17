@@ -57,7 +57,7 @@ class Desktop:
         elif kind == 'state' and isinstance(message.get('state'), dict):
             content = clean_state(message['state'])
             with self.lock:
-                for key in ('startDate', 'saved', 'learned', 'level', 'viewMode', 'audioSettings'):
+                for key in ('startDate', 'saved', 'words', 'learned', 'level', 'viewMode', 'audioSettings'):
                     self.state[key] = content[key]
                 self.state['showEnglish'] = False
                 success = self.persist()
@@ -145,7 +145,8 @@ def self_test(report):
     assert (ROOT / 'web/desktop.js').is_file()
     with tempfile.TemporaryDirectory() as directory:
         state = StateStore(Path(directory) / 'estado.json')
-        state.write({'saved': [1, 1100], 'level': 'C2'})
+        state.write({'saved': [1, 1100], 'level': 'C2', 'words': ['sobremesa']})
+        assert state.read()['words'] == ['sobremesa']
         assert state.read()['saved'] == [1, 1100]
         from shadowing import Library
         import base64
@@ -165,6 +166,12 @@ def self_test(report):
         assert len(base64.b64decode(narration.split(',')[1])) > 1000
         library.save({'id': document['id'], 'position': {'index': 1}})
         assert Library(library.directory).state()['positions'][document['id']]['index'] == 1
+        edited = library.edit({'id':document['id'],'revision':0,'title':'Pausas',
+            'changes':[{'start':0,'end':2,'text':'Hola [pausa 0,5s] vamos al mercado.'}]})['document']
+        assert edited['narration'][0]['pauseAfter'] == .5 and len(edited['narration']) == 2
+        preview = library.preview_audio('Hola', 'natural')
+        assert len(base64.b64decode(preview.split(',')[1])) > 1000
+        assert Library(library.directory).get(document['id'])['revision'] == 1
         wav = Path(directory) / 'silencio.wav'
         with wave.open(str(wav), 'wb') as output:
             output.setparams((1, 2, 16000, 0, 'NONE', 'not compressed'))
@@ -172,7 +179,7 @@ def self_test(report):
         result = Recognizer().analyze(wav, 'Hola')
         assert result['duration'] == 1.0 and result['transcript'] == ''
     Path(report).write_text(json.dumps({'ok': True, 'phrases': 1100, 'audio': 2200,
-                                       'dictionary_shards': 64, 'vosk': 'loaded', 'piper': 'synthesized', 'shadowing': 'imported-and-bookmarked', 'portaudio': sounddevice.get_portaudio_version()[1]}), encoding='utf-8')
+                                       'dictionary_shards': 64, 'vosk': 'loaded', 'piper': 'synthesized', 'shadowing': 'imported-edited-and-bookmarked', 'portaudio': sounddevice.get_portaudio_version()[1]}), encoding='utf-8')
 
 
 def single_instance():

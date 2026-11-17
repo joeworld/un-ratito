@@ -14,6 +14,9 @@
       speed:['slow','natural','fast'].includes(value.speed)?value.speed:'natural',repetitions:number('repetitions',1,5,2),
       pause:number('pause',1,30,5),transition:number('transition',0,30,1),narrationPause:number('narrationPause',0,3,0),loop:value.loop===true};
   }
+  function editorText(segments){
+    return segments.map((s,i)=>`${i?(s.paragraph!==segments[i-1].paragraph?'\n\n':' '):''}${s.text}${Number.isFinite(s.pauseAfter)?` [pausa ${s.pauseAfter}s]`:''}`).join('');
+  }
   class Section{
     constructor({main,loop,native,isNative,isVisible,activate,isCurrent,viewControl,announce}){
       Object.assign(this,{main,loop,native,isNative,isVisible,activate,isCurrent,viewControl,announce});
@@ -68,7 +71,7 @@
     }
     render(){
       if(!this.loaded&&!this.loading&&!this.loadAttempted)this.load();
-      if(this.screen==='reader'&&this.doc)this.renderReader();else this.renderShelf();
+      if(this.screen==='editor'&&this.editor)this.renderEditor();else if(this.screen==='reader'&&this.doc)this.renderReader();else this.renderShelf();
     }
     notice(){
       return `<p class="shadow-error" role="alert" ${this.error?'':'hidden'}>${escape(this.error)} <button class="text-button" data-shadow="${!this.loaded?'retry-save':'dismiss-error'}">${!this.loaded?'Reintentar':'Cerrar'}</button></p>`;
@@ -84,6 +87,7 @@
       document.querySelector('#pdf-password-form')?.addEventListener('submit',event=>{event.preventDefault();this.importPDF(this.importFile,document.querySelector('#pdf-password').value);});
     }
     async open(id){
+      if(this.previewing)this.stopPreview();
       const revision=++this.openRevision;
       try{
         const doc=this.stories.find(s=>s.id===id)||await this.request('get',{id});
@@ -97,17 +101,75 @@
       const doc=this.doc,p=this.state.preferences;
       const settingsOpen=document.querySelector('.shadow-reader .audio-settings')?.open,studyOpen=document.querySelector('.reader-study details')?.open;
       const options=[['read','Leer y escuchar'],['shadow','Shadowing'],['listen','Solo audio']];
-      this.main.innerHTML=`<section class="shadow-page shadow-reader"><div class="reader-top"><button class="text-button" data-shadow="shelf">← Historias y documentos</button>${this.viewControl()}</div><div class="reader-heading"><p class="eyebrow">${escape(doc.level||'TU DOCUMENTO')}${doc.originalStructure?' (orientativo)':''} · ${escape(doc.kind)}</p><h1>${escape(doc.title)}</h1></div>${this.notice()}${doc.missingPages?.length?`<p class="pdf-note">${doc.missingPages.length} de ${doc.pages} páginas no contienen texto legible y no se leerán. Puede que sean imágenes o páginas en blanco.</p>`:''}<div class="shadow-layout"><aside class="shadow-transport"><label class="reader-mode">Cómo quieres practicar<select id="shadow-mode">${options.map(([value,label])=>`<option value="${value}" ${p.mode===value?'selected':''}>${label}</option>`).join('')}</select></label><div class="audio-kicker"><span id="shadow-position"></span><span id="shadow-repetition"></span></div><p id="shadow-status" class="loop-status" role="status"></p>${window.RatitoAudio.controls()}<div class="reader-tools"><button class="text-button" data-shadow="previous" aria-label="Frase anterior">← Anterior</button><button class="text-button" data-shadow="repeat">↻ Repetir frase</button></div><progress id="shadow-progress" max="${doc.count}" value="0" aria-label="Progreso de lectura"></progress><details class="audio-settings"><summary>Ajustar la escucha</summary><div class="settings-fields"><label>Velocidad<select id="shadow-speed">${[['slow','Despacio'],['natural','Natural'],['fast','Un poco más rápido · 1,15×']].map(([value,label])=>`<option value="${value}" ${p.speed===value?'selected':''}>${label}</option>`).join('')}</select></label>${p.mode==='shadow'?`<label>Cómo repetir<select id="shadow-simultaneous"><option value="false" ${!p.simultaneous?'selected':''}>Después del audio</option><option value="true" ${p.simultaneous?'selected':''}>A la vez que el audio</option></select></label><label>Escuchas de cada frase<input id="shadow-repetitions" type="number" min="1" max="5" value="${p.repetitions}"></label>${!p.simultaneous?`<label>Tu turno para repetir · segundos<input id="shadow-pause" type="number" min="1" max="30" value="${p.pause}"></label>`:''}`:''}<label>${p.mode==='listen'?'Entre párrafos':'Entre frases'} · segundos<input id="shadow-${p.mode==='listen'?'narrationPause':'transition'}" type="number" min="0" max="${p.mode==='listen'?3:30}" value="${p.mode==='listen'?p.narrationPause:p.transition}"></label><label class="reader-check"><input id="shadow-loop" type="checkbox" ${p.loop?'checked':''}>Volver a empezar al terminar</label></div></details><p class="tiny-note">${p.mode==='shadow'?(p.simultaneous?'Habla a la vez que la voz; intenta seguir su ritmo.':'Escucha cada frase y repítela durante tu turno.'):'Puedes cambiar de ventana y seguir escuchando. Mantén la aplicación abierta y el ordenador despierto.'}</p></aside><article class="shadow-text-area" aria-label="Texto de la lectura">${p.mode==='listen'?'<h2 id="shadow-current-text" class="shadow-now"></h2>':`<div class="reading-toolbar"><span>Selecciona una palabra para entenderla.</span><button class="text-button" data-shadow="follow" aria-pressed="${this.follow}">Seguir la voz</button></div><div id="shadow-text" class="shadow-text"></div><div class="pagination"><button data-shadow="page-prev" aria-label="Texto anterior">←</button><span id="shadow-page-label"></span><button data-shadow="page-next" aria-label="Texto siguiente">→</button></div>`}${this.studyControls()}<details class="story-credit"><summary>Sobre este texto</summary><p>${escape(doc.id.startsWith('pdf-')?'Documento importado por ti. Se guarda el texto extraído, no el archivo original. Los saltos de línea, las columnas y las tablas pueden necesitar revisión.':`${doc.author} · ${doc.kind}. ${doc.source||'Texto original para practicar español cotidiano.'}`)}</p>${doc.sourceUrl?`<p class="tiny-note">${escape(doc.sourceUrl)}</p><p>${escape(doc.sourceNote)}</p>`:''}</details></article></div></section>`;
+      this.main.innerHTML=`<section class="shadow-page shadow-reader"><div class="reader-top"><button class="text-button" data-shadow="shelf">← Historias y documentos</button>${this.viewControl()}</div><div class="reader-heading"><p class="eyebrow">${escape(doc.level||'TU DOCUMENTO')}${doc.originalStructure?' (orientativo)':''} · ${escape(doc.kind)}</p><h1>${escape(doc.title)}</h1>${doc.id.startsWith('pdf-')?`<button class="text-button edit-reading" data-shadow="edit" ${this.organizing?'disabled':''}>Editar texto y pausas</button>`:''}</div>${this.notice()}${doc.missingPages?.length?`<p class="pdf-note">${doc.missingPages.length} de ${doc.pages} páginas no contienen texto legible y no se leerán. Puede que sean imágenes o páginas en blanco.</p>`:''}<div class="shadow-layout"><aside class="shadow-transport"><label class="reader-mode">Cómo quieres practicar<select id="shadow-mode">${options.map(([value,label])=>`<option value="${value}" ${p.mode===value?'selected':''}>${label}</option>`).join('')}</select></label><div class="audio-kicker"><span id="shadow-position"></span><span id="shadow-repetition"></span></div><p id="shadow-status" class="loop-status" role="status"></p>${window.RatitoAudio.controls()}<div class="reader-tools"><button class="text-button" data-shadow="previous" aria-label="Frase anterior">← Anterior</button><button class="text-button" data-shadow="repeat">↻ Repetir frase</button></div><progress id="shadow-progress" max="${doc.count}" value="0" aria-label="Progreso de lectura"></progress><details class="audio-settings"><summary>Ajustar la escucha</summary><div class="settings-fields"><label>Velocidad<select id="shadow-speed">${[['slow','Despacio'],['natural','Natural'],['fast','Un poco más rápido · 1,15×']].map(([value,label])=>`<option value="${value}" ${p.speed===value?'selected':''}>${label}</option>`).join('')}</select></label>${p.mode==='shadow'?`<label>Cómo repetir<select id="shadow-simultaneous"><option value="false" ${!p.simultaneous?'selected':''}>Después del audio</option><option value="true" ${p.simultaneous?'selected':''}>A la vez que el audio</option></select></label><label>Escuchas de cada frase<input id="shadow-repetitions" type="number" min="1" max="5" value="${p.repetitions}"></label>${!p.simultaneous?`<label>Tu turno para repetir · segundos<input id="shadow-pause" type="number" min="1" max="30" value="${p.pause}"></label>`:''}`:''}<label>${p.mode==='listen'?'Entre párrafos':'Entre frases'} · segundos<input id="shadow-${p.mode==='listen'?'narrationPause':'transition'}" type="number" min="0" max="${p.mode==='listen'?3:30}" value="${p.mode==='listen'?p.narrationPause:p.transition}"></label><label class="reader-check"><input id="shadow-loop" type="checkbox" ${p.loop?'checked':''}>Volver a empezar al terminar</label></div></details><p class="tiny-note">${p.mode==='shadow'?(p.simultaneous?'Habla a la vez que la voz; intenta seguir su ritmo.':'Escucha cada frase y repítela durante tu turno.'):'Puedes cambiar de ventana y seguir escuchando. Mantén la aplicación abierta y el ordenador despierto.'}</p></aside><article class="shadow-text-area" aria-label="Texto de la lectura">${p.mode==='listen'?'<h2 id="shadow-current-text" class="shadow-now"></h2>':`<div class="reading-toolbar"><span>Selecciona una palabra para entenderla.</span><button class="text-button" data-shadow="follow" aria-pressed="${this.follow}">Seguir la voz</button></div><div id="shadow-text" class="shadow-text"></div><div class="pagination"><button data-shadow="page-prev" aria-label="Texto anterior">←</button><span id="shadow-page-label"></span><button data-shadow="page-next" aria-label="Texto siguiente">→</button></div>`}${this.studyControls()}<details class="story-credit"><summary>Sobre este texto</summary><p>${escape(doc.id.startsWith('pdf-')?'Documento importado por ti. Se guarda el texto extraído, no el archivo original. Los saltos de línea, las columnas y las tablas pueden necesitar revisión.':`${doc.author} · ${doc.kind}. ${doc.source||'Texto original para practicar español cotidiano.'}`)}</p>${doc.sourceUrl?`<p class="tiny-note">${escape(doc.sourceUrl)}</p><p>${escape(doc.sourceNote)}</p>`:''}</details></article></div></section>`;
       if(settingsOpen)document.querySelector('.shadow-reader .audio-settings').open=true;
       if(studyOpen||this.organizing){const details=document.querySelector('.reader-study details');if(details)details.open=true;}
       this.renderText();this.update(this.loop.snapshot());this.loop.emit();
+    }
+    beginEdit(){
+      if(this.organizing||!this.doc?.id.startsWith('pdf-'))return;
+      if(this.isCurrent()){this.persistPosition(this.loop.snapshot(),true);this.loop.stop();}
+      if(!this.editor||this.editor.id!==this.doc.id){
+        const chunks=[];
+        for(let start=0;start<this.doc.count;){
+          let end=Math.min(start+40,this.doc.count);
+          if(end<this.doc.count){const boundary=this.doc.segments.slice(start+1,end).findLastIndex((s,i)=>s.paragraph!==this.doc.segments[start+i].paragraph);if(boundary>=0)end=start+boundary+1;}
+          const text=editorText(this.doc.segments.slice(start,end));chunks.push({start,end,text,original:text});start=end;
+        }
+        const index=this.state.positions[this.doc.id]?.index||0;
+        this.editor={id:this.doc.id,title:this.doc.title,chunks,page:Math.max(0,chunks.findIndex(c=>c.start<=index&&index<c.end)),pause:'1',revision:this.doc.revision||0};
+      }
+      this.screen='editor';this.error='';this.render();
+    }
+    captureEdit(){
+      if(!this.editor)return;
+      const text=document.querySelector('#editor-text'),title=document.querySelector('#editor-title');
+      if(text)this.editor.chunks[this.editor.page].text=text.value;
+      if(title)this.editor.title=title.value;
+    }
+    renderEditor(){
+      const e=this.editor,c=e.chunks[e.page];
+      this.main.innerHTML=`<section class="shadow-page shadow-editor"><div class="reader-top"><button class="text-button" data-shadow="editor-back">← Volver a la lectura</button>${this.viewControl()}</div><div class="reader-heading"><p class="eyebrow">A TU RITMO</p><h1>Texto y pausas.</h1></div><p class="editor-intro">Corrige el texto y dale espacio a cada idea. Los cambios se quedan en tu biblioteca.</p><p id="editor-error" class="shadow-error" role="alert" ${this.error?'':'hidden'}>${escape(this.error)}</p><label class="editor-label" for="editor-title">Título</label><input id="editor-title" maxlength="160" value="${escape(e.title)}"><div class="editor-toolbar"><label>Duración<select id="editor-pause">${[['0.5','½ segundo'],['1','1 segundo'],['1.5','1½ segundos'],['2','2 segundos'],['3','3 segundos'],['5','5 segundos']].map(([v,t])=>`<option value="${v}" ${e.pause===v?'selected':''}>${t}</option>`).join('')}</select></label><button class="secondary" data-shadow="editor-insert">Insertar pausa</button></div><label class="editor-label" for="editor-text">Texto${e.chunks.length>1?` · tramo ${e.page+1} de ${e.chunks.length}`:''}</label><textarea id="editor-text" maxlength="50000" rows="14" spellcheck="true" lang="es" aria-describedby="editor-tip">${escape(c.text)}</textarea><p id="editor-tip" class="tiny-note">Coloca el cursor donde quieras parar. Una línea nueva deja 0,6 s; una línea en blanco, 1 s. Puedes escribir <b>[pausa 1,5s]</b> para elegir otra duración, de 0,2 a 30 s.</p>${e.chunks.length>1?`<div class="pagination"><button data-shadow="editor-prev" ${e.page===0?'disabled':''} aria-label="Tramo anterior">←</button><span>Tramo ${e.page+1} de ${e.chunks.length}</span><button data-shadow="editor-next" ${e.page===e.chunks.length-1?'disabled':''} aria-label="Tramo siguiente">→</button></div>`:''}<div class="editor-preview"><button class="secondary" data-shadow="editor-preview">Escuchar este tramo</button><button class="text-button" data-shadow="editor-stop">Detener</button><p id="editor-status" role="status"></p><p id="editor-spoken"></p></div><div class="editor-actions"><button class="primary" data-shadow="editor-save">Guardar cambios</button><button class="text-button" data-shadow="editor-cancel">Descartar cambios</button></div><p class="tiny-note">Las pausas se respetan al leer y en Solo audio. En Shadowing se amplían si necesitas más tiempo para repetir.</p></section>`;
+      for(const id of ['editor-title','editor-text'])document.getElementById(id).addEventListener('input',()=>{this.captureEdit();this.previewToken=(this.previewToken||0)+1;if(this.previewing&&this.isCurrent())this.loop.stop();});
+      document.querySelector('#editor-pause').onchange=event=>{e.pause=event.target.value;};
+      this.update(this.loop.snapshot());
+    }
+    editorMessage(text){this.error=text;const node=document.querySelector('#editor-error');if(node){node.textContent=text;node.hidden=!text;}}
+    stopPreview(){this.previewToken=(this.previewToken||0)+1;if(this.previewing&&this.isCurrent())this.loop.stop();this.previewing=false;}
+    async previewEdit(){
+      this.captureEdit();this.stopPreview();const token=this.previewToken;
+      const button=document.querySelector('[data-shadow="editor-preview"]');button.disabled=true;button.textContent='Preparando…';this.editorMessage('');
+      try{
+        const field=document.querySelector('#editor-text');
+        const text=field.selectionStart!==field.selectionEnd?field.value.slice(field.selectionStart,field.selectionEnd):field.value;
+        const items=await this.request('preview',{text});
+        if(token!==this.previewToken||this.screen!=='editor')return;
+        this.previewing=true;this.activate();this.loop.start(items,this.state.preferences,{repetitions:1,loop:false,gap:0,transition:0,pausePolicy:'exact',title:'Prueba de lectura',source:(entry,speed)=>this.request('preview-audio',{text:entry.phrase,speed})});
+      }catch(error){if(token===this.previewToken)this.editorMessage(error.message);}
+      finally{if(button.isConnected){button.disabled=false;button.textContent='Escuchar este tramo';}}
+    }
+    async saveEdit(){
+      if(this.editSaving)return;this.captureEdit();this.stopPreview();this.editSaving=true;
+      const e=this.editor,changes=e.chunks.filter(c=>c.text!==c.original).map(({start,end,text})=>({start,end,text}));
+      const message={id:e.id,title:e.title,revision:e.revision,changes};
+      const button=document.querySelector('[data-shadow="editor-save"]');button.disabled=true;button.textContent='Guardando…';this.editorMessage('');
+      try{
+        if(new TextEncoder().encode(JSON.stringify(message)).length>1800000)throw new Error('Hay demasiados cambios para guardarlos a la vez. Edita menos tramos en esta sesión.');
+        await this.saving;
+        const result=await this.request('edit',message);
+        this.documents=this.documents.map(d=>d.id===e.id?result.document:d);
+        if(result.position)this.state.positions[e.id]=result.position;
+        for(const [key,value]of this.cache)if(key.startsWith(e.id+':')){this.cache.delete(key);value.then(url=>URL.revokeObjectURL(url)).catch(()=>{});}
+        this.prefetchKey='';this.lastSaved='';if(this.editor?.id===e.id)this.editor=null;this.announce('Texto y pausas guardados.');if(this.doc?.id===e.id){this.doc=result.document;this.screen='reader';this.textPage=Math.floor((result.position?.index||0)/80);if(this.isVisible())this.render();}
+      }catch(error){this.editorMessage(error.message);}
+      finally{this.editSaving=false;if(button.isConnected){button.disabled=false;button.textContent='Guardar cambios';}}
     }
     renderText(){
       const target=document.querySelector('#shadow-text');if(!target||!this.doc)return;
       const start=this.textPage*80,segments=this.doc.segments.slice(start,start+80);let paragraph=null,html='';
       segments.forEach((segment,offset)=>{
         if(segment.paragraph!==paragraph){if(paragraph!==null)html+='</p>';html+='<p>';paragraph=segment.paragraph;}
-        html+=`<span data-segment="${start+offset}" tabindex="0" role="button" aria-label="Escuchar: ${escape(segment.text)}">${escape(segment.text)}</span> `;
+        html+=`<span data-segment="${start+offset}" tabindex="0" role="button" aria-label="Escuchar: ${escape(segment.text)}">${escape(segment.text)}</span>${Number.isFinite(segment.pauseAfter)?`<span class="reading-pause" aria-label="Pausa de ${segment.pauseAfter} segundos">${String(segment.pauseAfter).replace('.',',')} s</span>`:''} `;
       });
       target.innerHTML=html+'</p>';this.lastHighlight=-1;
       document.querySelector('#shadow-page-label').textContent=`Frases ${start+1}–${Math.min(start+80,this.doc.count)} de ${this.doc.count}`;
@@ -127,10 +189,10 @@
       }catch(error){this.error=error.message;}
       this.organizing=false;if(this.isVisible())this.render();
     }
-    items(){if(this.state.preferences.mode==='listen'&&this.doc.narration)return this.doc.narration;return this.doc.segments.map((segment,index)=>({id:index,phrase:segment.text,audio:segment.audio}));}
+    items(){if(this.state.preferences.mode==='listen'&&this.doc.narration)return this.doc.narration;return this.doc.segments.map((segment,index)=>({id:index,phrase:segment.text,audio:segment.audio,pauseAfter:segment.pauseAfter}));}
     program(index=0,offset=0){
       const p=this.state.preferences,turns=p.mode==='shadow'&&!p.simultaneous,id=this.doc.id;
-      return {index,offset,title:this.doc.title,repetitions:p.mode==='shadow'?p.repetitions:1,loop:p.loop,
+      return {index,offset,pausePolicy:p.mode==='shadow'?'minimum':'exact',title:this.doc.title,repetitions:p.mode==='shadow'?p.repetitions:1,loop:p.loop,
         gap:turns?p.pause:0,transition:p.mode==='listen'?p.narrationPause:turns?Math.max(p.pause,p.transition):p.transition,
         source:(entry,speed)=>this.source(id,entry.id,speed,entry.end)};
     }
@@ -149,6 +211,7 @@
       return this.cache.get(key);
     }
     start(index,offset=0){
+      if(this.previewing)this.stopPreview();
       if(!this.doc)return;
       const position=this.state.positions[this.doc.id];
       if(index===undefined){index=position?.complete?0:position?.index||0;offset=position?.complete?0:position?.offset||0;}
@@ -158,6 +221,7 @@
     }
     command(command){
       if(!this.doc)return;
+      if(this.previewing){if(command==='stop')this.loop.stop();else if(command==='next')this.loop.next();else if(this.loop.status==='playing')this.loop.pause();else this.loop.resume();return;}
       if(command==='stop'){this.persistPosition(this.loop.snapshot(),true);this.loop.stop();return;}
       if(command==='next'){
         if(!this.isCurrent()||!this.loop.active){const items=this.items(),index=this.state.positions[this.doc.id]?.index||0,at=items.findIndex(item=>item.id===index||item.end>index);return this.start(items[Math.min(at+1,items.length-1)].id);}
@@ -167,7 +231,7 @@
       if(this.loop.status==='playing')this.loop.pause();else this.loop.resume();
     }
     persistPosition(snapshot,force=false){
-      if(!this.doc||!this.isCurrent()||snapshot.status==='idle')return;
+      if(this.previewing||!this.doc||!this.isCurrent()||snapshot.status==='idle')return;
       const position={index:snapshot.entry?.id??snapshot.index,offset:snapshot.phase==='phrase'?snapshot.offset:0,complete:snapshot.status==='ended'};
       const signature=`${this.doc.id}:${position.index}:${Math.floor(position.offset/5)}:${snapshot.status}:${snapshot.phase}`;
       this.state.positions[this.doc.id]=position;
@@ -183,6 +247,14 @@
       });
     }
     update(snapshot){
+      if(this.previewing){
+        if(this.isVisible()&&this.screen==='editor'){
+          const label=document.querySelector('#editor-status'),text=document.querySelector('#editor-spoken');
+          if(label)label.textContent=snapshot.status==='error'?snapshot.error:snapshot.loading?'Preparando el audio…':snapshot.status==='ended'?'Prueba terminada.':snapshot.status==='playing'?(snapshot.phase==='gap'?`Pausa · ${snapshot.entry?.pauseAfter||0} s`:'Escuchando'):snapshot.status==='paused'?'En pausa':'';
+          if(text)text.textContent=snapshot.status==='idle'?'':snapshot.entry?.phrase||'';
+        }
+        return;
+      }
       const current=this.isCurrent()&&this.loop.active;
       if(current)this.persistPosition(snapshot);
       // Preparar el siguiente bloque también cuando se consulta otra sección.
@@ -271,6 +343,18 @@
       }
       const button=event.target.closest('[data-shadow]');if(!button)return;
       const action=button.dataset.shadow;
+      if(action==='edit')return this.beginEdit();
+      if(action.startsWith('editor-')){
+        if(this.editSaving)return;this.captureEdit();
+        if(action==='editor-insert'){const field=document.querySelector('#editor-text');field.setRangeText(` [pausa ${this.editor.pause}s] `,field.selectionStart,field.selectionEnd,'end');field.focus();this.captureEdit();this.stopPreview();return;}
+        if(action==='editor-preview')return this.previewEdit();
+        if(action==='editor-save')return this.saveEdit();
+        if(action==='editor-stop')return this.stopPreview();
+        this.stopPreview();
+        if(action==='editor-next'||action==='editor-prev'){this.editor.page+=action==='editor-next'?1:-1;this.renderEditor();return;}
+        if(action==='editor-cancel')this.editor=null;
+        this.screen='reader';this.error='';this.render();return;
+      }
       if(action==='cancel-import')return this.cancelImport();
       if(action==='cancel-pending'){this.cancelImport().then(()=>{this.uploadToken=null;this.importFile=null;this.error='';this.render();});return;}
       if(action==='import'){if(!this.capabilities.pdf&&!this.capabilities.word){this.error='Abre Un ratito en su ventana de escritorio o con «python serve.py» para importar documentos.';return this.render();}return document.querySelector('#shadow-file').click();}
@@ -298,5 +382,5 @@
       this.render();document.querySelector(`#${event.target.id}`)?.focus({preventScroll:true});
     }
   }
-  window.RatitoShadowing={Section,receive,preferences};
+  window.RatitoShadowing={Section,receive,preferences,editorText};
 })();

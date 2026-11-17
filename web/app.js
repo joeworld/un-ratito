@@ -69,6 +69,14 @@
     isVisible:()=>view==='shadowing',isCurrent:()=>audioContext==='shadow',
     activate:()=>{audioContext='shadow';stopMedia();}});
   const studyHelp=new window.RatitoStudy((action,values)=>{if(!shadow.isNative)shadow.remote=location.protocol==='http:';return shadow.request(action,values);},isNative);
+  const vocabulary=new window.RatitoVocabularySection({main,getWords:()=>state.words,setWords:words=>{state.words=core.cleanWords(words);save();},viewControl,announce});
+  const learningPanel=document.createElement('div');learningPanel.className='learning-panel';
+  const learningHelp=new window.RatitoStudy(studyHelp.request,isNative,learningPanel);let learningOpened=false;
+  function renderLearning(){
+    main.innerHTML=`<section class="shadow-page learning-page"><div class="page-header"><h1 id="learn-title">Ayuda para aprender.</h1>${viewControl()}</div><p class="collection-count">Tus dudas, tus ejemplos, a tu ritmo.</p><p class="tiny-note">Con Claude · ayuda opcional con conexión</p><div id="learning-host"></div></section>`;
+    main.querySelector('#learning-host').append(learningPanel);
+    if(!learningOpened){learningOpened=true;learningHelp.open();}
+  }
   function audioLabel(snapshot){
     if(snapshot.status==='idle')return 'Escucha las cinco de hoy';
     if(snapshot.status==='paused')return 'En pausa';
@@ -168,11 +176,11 @@
   }
   function render(){
     const scroll=main.scrollTop;
-    if(view==='today')renderHome();else if(view==='audio')renderAudio();else if(view==='practice')renderPractice();else if(view==='shadowing')shadow.render();else renderLibrary();
+    if(view==='today')renderHome();else if(view==='audio')renderAudio();else if(view==='practice')renderPractice();else if(view==='shadowing')shadow.render();else if(view==='dictionary')vocabulary.render();else if(view==='learn')renderLearning();else renderLibrary();
     document.querySelectorAll('[data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
     $('#saved-count').textContent=state.saved.length||'';main.scrollTop=scroll;updateAudioUI(loop.snapshot());
   }
-  function changeView(next){if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
+  function changeView(next){if(shadow.screen==='editor')shadow.captureEdit();if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
   function detailPanel(entry){
     if(detailTab==='understand')return `<p class="meaning">${escape(entry.meaning)}</p><button class="english-reveal" id="reveal-english" aria-expanded="${englishRevealed}" aria-controls="phrase-english">${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span></button><div id="phrase-english" class="english-translation" ${englishRevealed?'':'hidden'}><span class="section-label">SIGNIFICADO EN INGLÉS</span><p lang="en">${escape(entry.english)}</p></div><button class="text-button study-launch" data-study-context="${escape(entry.phrase)}">Tengo una duda sobre esta frase ↗</button><section class="usage-section"><h3>Cuándo y cómo usarla</h3><p>${escape(entry.usage)}</p></section><section class="conversation" aria-label="Ejemplo de conversación"><h3>En una conversación</h3>${entry.dialogue.map(line=>`<p>${escape(line)}</p>`).join('')}</section>`;
     if(detailTab==='use')return `<section class="usage-section"><span class="section-label">EN QUÉ FIJARTE</span><h3 class="focus-title">${escape(entry.focus)}</h3><p>${escape(entry.nuance||entry.usage)}</p></section>${entry.alternative?`<section class="alternative"><h3>Otra forma de decirlo</h3><p class="alternative-phrase">${escape(entry.alternative)}</p><p class="tiny-note">Elige la versión que encaje con la confianza y la situación.</p></section>`:''}<section class="transfer-exercise"><h3>Llévala a tu vida</h3><p>Piensa en una situación parecida de tu casa, tu trabajo o tus amigos. Di la frase adaptándola a esa situación.</p><button class="secondary full-width" data-detail-tab="pronounce">Ensayarla en voz alta →</button></section>`;
@@ -278,9 +286,9 @@
     if(button.id==='start-recording')return startRecording();
     if(button.id==='stop-recording'){native({type:'record-stop',request:recordRequest});button.disabled=true;return;}
     switch(button.dataset.action){
-      case 'toggle-view':state.viewMode=state.viewMode==='expanded'?'compact':'expanded';applyView();save();render();document.querySelector('[data-action="toggle-view"]')?.focus({preventScroll:true});return;
+      case 'toggle-view':if(shadow.screen==='editor')shadow.captureEdit();state.viewMode=state.viewMode==='expanded'?'compact':'expanded';applyView();save();render();document.querySelector('[data-action="toggle-view"]')?.focus({preventScroll:true});return;
       case 'start-daily':openAudio();if(loop.status==='paused')loop.resume();return;
-      case 'open-audio':if(audioContext==='shadow'){view='shadowing';shadow.screen='reader';render();return;}return openAudio(false);
+      case 'open-audio':if(audioContext==='shadow'){view='shadowing';shadow.screen=shadow.previewing?'editor':'reader';render();return;}return openAudio(false);
       case 'audio-detail':return openPhrase((loop.snapshot().entry||daily()[0]).id,daily().map(entry=>entry.id));
       case 'stop-audio':return stopAudio();
       case 'next-phrase':return nextPhrase(1);

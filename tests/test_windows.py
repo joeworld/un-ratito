@@ -32,9 +32,10 @@ class BridgeTest(unittest.TestCase):
     def test_progress_survives_initialize_and_update(self):
         self.send(type='initialize')
         self.assertEqual(self.messages[-1]['state']['saved'], [1, 500])
-        self.send(type='state', state={'saved': [1100], 'learned': [500], 'level': 'C2', 'pinned': True, 'showEnglish': True, 'viewMode':'expanded', 'audioSettings':{'speed':'slow','pause':4,'transition':8}})
+        self.send(type='state', state={'saved': [1100], 'words':['sobremesa'], 'learned': [500], 'level': 'C2', 'pinned': True, 'showEnglish': True, 'viewMode':'expanded', 'audioSettings':{'speed':'slow','pause':4,'transition':8}})
         state = self.store.read()
         self.assertEqual(state['saved'], [1100])
+        self.assertEqual(state['words'], ['sobremesa'])
         self.assertEqual(state['learned'], [500])
         self.assertFalse(state['pinned'])
         self.assertFalse(state['showEnglish'])

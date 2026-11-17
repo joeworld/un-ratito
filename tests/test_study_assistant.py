@@ -52,7 +52,9 @@ class StudyTest(unittest.TestCase):
         self.assertEqual(changed['title'],'Mañana en el mercado');self.assertEqual(changed['level'],'A2')
         self.assertEqual(self.library.state()['positions'][id]['index'],2)
         self.assertNotIn('tools',body[0]);self.assertEqual(body[0]['output_config']['format']['type'],'json_schema')
-        self.assertEqual(self.library.restore(id),self.document)
+        restored=self.library.restore(id)
+        self.assertEqual(restored.pop('revision'),2)
+        self.assertEqual(restored,self.document)
 
     def test_invalid_or_truncated_response_never_overwrites_import(self):
         for result in [self.response({'title':'Test','level':'A2','paragraphStarts':[1]}), self.response({'title':'Test','level':'A2','paragraphStarts':[0,3,2]}), {'stop_reason':'max_tokens','content':[]}]:

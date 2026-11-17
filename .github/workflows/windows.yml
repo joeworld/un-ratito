@@ -67,7 +67,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.3.0'
+          $version = '0.3.1'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -123,6 +123,9 @@ jobs:
 
           Novedades de esta versión:
 
+          - **Texto y pausas:** edita tus lecturas por tramos, inserta descansos de 0,2 a 30 segundos y escucha una prueba antes de guardar. Las pausas también se respetan en Solo audio.
+          - **Diccionario:** una sección propia para buscar y guardar palabras en favoritos, también desde las lecturas, sin conexión.
+          - **Ayuda para aprender:** acceso directo a Claude con ejemplos, dudas de gramática y revisión de textos. Solo consulta al pulsar el botón.
           - **Shadowing:** tres lecturas iniciales y una biblioteca personal de PDF y Word (.docx), de hasta 100 MB.
           - **Leer, escuchar y repetir:** seguimiento del texto, repeticiones ajustables y continuación donde lo dejaste.
           - **Historias en Solo audio:** narración por párrafos, sin pausas de práctica entre frases, con la misma voz local de España.

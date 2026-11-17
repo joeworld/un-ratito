@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.3.0 incorpora Shadowing, PDF y Word, narración por párrafos y la ayuda opcional para estudiar.
+La versión 0.3.1 añade edición de lecturas con pausas, un diccionario con palabras favoritas y una sección de ayuda para aprender con Claude. Conserva Shadowing, PDF y Word, y la narración local.
 
-Descarga **Un-ratito-0.3.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.3.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -154,6 +154,19 @@ python3 serve.py --port 8765
 ```
 
 Abre `http://127.0.0.1:8765/`. El servidor solo escucha en este ordenador y comparte la biblioteca de documentos con la ventana nativa. El progreso de las 1.100 frases del navegador sigue siendo independiente. Abrir directamente `web/index.html` permite escuchar las historias incluidas, pero no importar documentos ni usar la ayuda conectada.
+
+**Editar el texto y las pausas.** Abre un documento importado y pulsa «Editar texto y pausas». Puedes corregir el título, separar un glosario en líneas o colocar el cursor entre dos palabras y pulsar «Insertar pausa». Una nueva línea añade 0,6 segundos; una línea en blanco, un segundo. Las marcas como `[pausa 1,5s]` permiten de 0,2 a 30 segundos y nunca se leen en voz alta. Por ejemplo:
+
+```text
+Echar humo [pausa 0,5s] tener muchísima actividad en poco tiempo.
+Servirse un café [pausa 0,5s] poner café en la taza para beberlo.
+```
+
+«Escuchar este tramo» reproduce una prueba sin cambiar la lectura guardada; si seleccionas texto, prueba solo esa selección. «Guardar cambios» actualiza el documento y su audio. Las lecturas largas se editan por tramos de hasta 40 frases; puedes cambiar de tramo antes de guardar. El marcador se ajusta si cambia el número de frases y vuelve al inicio del tramo si lo has editado. Las pausas indicadas prevalecen en lectura y Solo audio; en Shadowing se deja al menos el tiempo configurado para repetir. Todo funciona sin conexión. El texto importado queda conservado como copia en el documento local (`importedText`).
+
+**Diccionario y favoritos.** En «Diccionario» puedes buscar palabras y expresiones y guardarlas en «Mis palabras». El mismo botón aparece al seleccionar una palabra durante la lectura. Se guardan hasta 2.000 palabras, junto al resto de tu progreso; las frases guardadas siguen teniendo su propia sección.
+
+**Ayuda para aprender.** La pestaña «Ayuda» reúne las consultas opcionales a Claude, con puntos de partida para expresiones, conversaciones y revisión de textos. Reutiliza tu conexión con Anthropic; solo envía la pregunta al pulsar «Consultar». El buscador de fuentes es opcional. El diccionario, las palabras favoritas, la edición y el audio local no necesitan esta conexión.
 
 La biblioteca está en `shadowing/`, junto a `estado.json`: `documents/` contiene el texto extraído, `state.json` los marcadores y ajustes, y `audio/` una caché de hasta 250 MB que se regenera localmente cuando hace falta. Para trasladarla a otro ordenador, cierra la aplicación y el servidor y copia esa carpeta; el PDF o Word original no se guarda dentro de ella. Los documentos de 60–300 páginas pueden practicarse con paginación de 80 frases y audio preparado conforme avanzas. El tiempo depende del contenido, no solo del tamaño: una página con columnas o muchas fuentes puede costar más que varias páginas de texto sencillo. La extracción tiene un límite de tres minutos; si lo supera, se pide dividir el archivo y se conserva el original. Límites por documento: 1.000 páginas PDF, 2.000.000 de caracteres y 20.000 frases; hasta 100 documentos personales.
 

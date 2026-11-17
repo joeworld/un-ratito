@@ -65,6 +65,13 @@ class StorageTest(unittest.TestCase):
         self.assertEqual(result['audioSettings'], {'speed': 'natural', 'pause': 10, 'transition': 11})
         self.assertEqual(clean_state({'audioSettings': None})['audioSettings']['pause'], 2)
 
+    def test_favorite_words_roundtrip_normalization_and_rejection(self):
+        self.store.write({'saved':[3], 'words':[' CAFÉ ', 'cafe\u0301','echar   humo', '<script>', 3, '', 'palabra'*30]})
+        data=self.store.read()
+        self.assertEqual(data['words'],['café','echar humo'])
+        self.assertEqual(data['saved'],[3])
+        self.assertEqual(clean_state({'words':None})['words'],[])
+
     def test_write_error_propagates(self):
         blocker = Path(self.temporary.name) / 'blocked'
         blocker.write_text('file')

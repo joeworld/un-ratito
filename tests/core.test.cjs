@@ -76,7 +76,7 @@ test('paginación cubre toda la colección y sus límites',()=>{
 });
 test('migra el progreso original, conserva nuevos IDs y valida preferencias',()=>{
   const state=core.cleanState({version:1,startDate:'2026-02-31',saved:[1,1,2,'3',null,501,1100,1101,-1],learned:'bad'},'2026-11-17');
-  assert.deepEqual(state,{version:2,startDate:'2026-11-17',saved:[1,2,501,1100],learned:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
+  assert.deepEqual(state,{version:2,startDate:'2026-11-17',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).level,'C2');
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).showEnglish,false);
   assert.equal(core.cleanState({level:'C3'}).level,'');
@@ -86,4 +86,10 @@ test('dictado tolera tildes y puntuación, distingue ñ y palabras omitidas o a�
   assert(!core.compareWords('año','ano').exact);
   assert.equal(core.compareWords('me viene bien','me bien').differences,1);
   assert(!core.compareWords('me viene bien','me viene muy bien').exact);
+});
+
+test('Las palabras favoritas se normalizan sin alterar las frases guardadas',()=>{
+  const value=core.cleanState({words:[' CAFÉ ','cafe\u0301','echar   humo','<script>',3,''],saved:[7]});
+  assert.deepEqual(value.words,['café','echar humo']);assert.deepEqual(value.saved,[7]);
+  assert.deepEqual(core.cleanState({words:null}).words,[]);
 });
