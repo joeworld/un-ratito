@@ -28,6 +28,27 @@ SCRIPT = r"""
       audio.load();
     });
     check(audio.duration>0,'audio-ogg');
+    const gap=new Audio(window.RatitoAudio.silence(2));
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('pausa-timeout')),10000);
+      gap.onloadedmetadata=()=>{clearTimeout(timer);resolve();};
+      gap.onerror=()=>{clearTimeout(timer);reject(new Error('pausa-no-compatible'));};
+      gap.load();
+    });
+    check(Math.abs(gap.duration-2)<.01,'pausas-de-audio');
+    document.querySelector('#detail').close();
+    document.querySelector('[data-action="toggle-view"]').click();
+    check(document.documentElement.dataset.view==='expanded','vista-ampliada');
+    document.querySelector('[data-action="start-daily"]').click();
+    document.querySelector('#loop-toggle').click();
+    check(document.querySelector('#loop-toggle').getAttribute('aria-label')==='Reanudar Solo audio','audio-pausa');
+    document.querySelector('#loop-next').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 2 de 5','audio-siguiente');
+    const pause=document.querySelector('#loop-pause'),transition=document.querySelector('#loop-transition');
+    pause.value='4';pause.dispatchEvent(new Event('input',{bubbles:true}));
+    transition.value='8';transition.dispatchEvent(new Event('input',{bubbles:true}));
+    document.querySelector('#loop-stop').click();
+    check(document.querySelector('#loop-next').disabled,'audio-detenido');
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
     window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report}});
@@ -44,7 +65,9 @@ def attach(app, report_path):
             report = message['report']
             if report.get('ok'):
                 report['saved_state'] = app.store.path.is_file()
-                report['ok'] = report['saved_state']
+                saved = app.store.read()
+                report['saved_preferences'] = saved['viewMode'] == 'expanded' and saved['audioSettings']['pause'] == 4 and saved['audioSettings']['transition'] == 8
+                report['ok'] = report['saved_state'] and report['saved_preferences']
             path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
             app.window.destroy()
         else:

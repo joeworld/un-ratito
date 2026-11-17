@@ -57,7 +57,7 @@
   };
   function viewControl(){
     const expanded=state.viewMode==='expanded';
-    return `<button class="view-toggle" data-action="toggle-view" aria-pressed="${expanded}" title="${expanded?'Cambiar a vista compacta':'Cambiar a vista ampliada'}"><span aria-hidden="true">${expanded?'↔':'↔'}</span> ${expanded?'Compacta':'Ampliar'}</button>`;
+    return `<button class="view-toggle" data-action="toggle-view" aria-label="${expanded?'Cambiar a vista compacta':'Cambiar a vista ampliada'}"><span aria-hidden="true">↔</span> ${expanded?'Compacta':'Ampliar'}</button>`;
   }
   function applyView(){document.documentElement.dataset.view=state.viewMode;}
   const loop=new window.RatitoAudio.Player({audio:new Audio(),onChange:updateAudioUI,beforePlay:stopMedia,
@@ -281,14 +281,21 @@
     }
     renderResults();main.scrollTop=0;$('#search').focus({preventScroll:true});
   });
+  function saveListeningSettings(normalize=false){
+    const pause=Number($('#loop-pause').value),transition=Number($('#loop-transition').value);
+    if(!normalize&&(!Number.isInteger(pause)||pause<1||pause>10||!Number.isInteger(transition)||transition<2||transition>30))return;
+    state.audioSettings=core.cleanAudioSettings({speed:$('#loop-speed').value,pause,transition});
+    loop.configure(state.audioSettings);save();
+    if(normalize){$('#loop-pause').value=state.audioSettings.pause;$('#loop-transition').value=state.audioSettings.transition;$('#loop-transition').min=state.audioSettings.pause+1;}
+  }
   document.addEventListener('input',event=>{
+    if(['loop-pause','loop-transition'].includes(event.target.id))return saveListeningSettings();
     if(event.target.id==='search'){query=event.target.value;page=1;renderResults();}
     if(event.target.id==='practice-answer')practiceAnswer=event.target.value;
   });
   document.addEventListener('change',event=>{
     if(['loop-speed','loop-pause','loop-transition'].includes(event.target.id)){
-      state.audioSettings=core.cleanAudioSettings({speed:$('#loop-speed').value,pause:Number($('#loop-pause').value),transition:Number($('#loop-transition').value)});
-      loop.configure(state.audioSettings);save();$('#loop-pause').value=state.audioSettings.pause;$('#loop-transition').value=state.audioSettings.transition;$('#loop-transition').min=state.audioSettings.pause+1;return;
+      return saveListeningSettings(true);
     }
     if(event.target.id==='category'){category=event.target.value;page=1;renderResults();}
     if(event.target.id==='level-select'){stopMedia();state.level=event.target.value;page=1;practiceIndex=0;practiceAnswer='';practiceRevealed=false;save();refreshAudio();render();main.scrollTop=0;$('#level-select').focus();}

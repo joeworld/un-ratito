@@ -132,7 +132,7 @@ class Recorder:
             self._emit(serial, request, 'result', **result, recording=clip)
         except Exception:
             logging.getLogger(__name__).exception('Fallo del análisis local de voz')
-            self._emit(serial, request, 'error', message='No se pudo analizar la toma. Comprueba la instalación del modelo de voz y vuelve a intentarlo.')
+            self._emit(serial, request, 'error', message='No se pudo analizar la toma. Vuelve a intentarlo; si se repite, reinstala Un ratito.')
 
     def cancel(self):
         with self.lock:

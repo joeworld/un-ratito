@@ -220,6 +220,7 @@ def main():
         if timer:
             timer.cancel()
         if temporary:
+            logging.shutdown()
             temporary.cleanup()
 
 

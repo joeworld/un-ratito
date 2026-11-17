@@ -16,7 +16,7 @@ class PronunciationTest(unittest.TestCase):
         result=compare_transcript('Me viene bien','me bien')
         self.assertEqual(result['matched'],2)
         self.assertFalse(result['words'][1]['matched'])
-        self.assertIn('error del reconocedor',result['message'])
+        self.assertIn('error al reconocer la grabación',result['message'])
 
     def test_added_words_repetition_and_enye(self):
         self.assertFalse(compare_transcript('Me viene bien','me viene muy bien')['exact'])
