@@ -242,7 +242,7 @@ def main():
     app.window.events.closing += app.closing
     timer = None
     if smoke:
-        from windows_smoke import attach
+        from windows_smoke import attach, cleanup
         timer = attach(app, sys.argv[2])
     webview.settings['ALLOW_DOWNLOADS'] = False
     webview.settings['OPEN_EXTERNAL_LINKS_IN_BROWSER'] = False
@@ -261,7 +261,7 @@ def main():
             timer.cancel()
         if temporary:
             logging.shutdown()
-            temporary.cleanup()
+            cleanup(temporary, sys.argv[2])
 
 
 if __name__ == '__main__':

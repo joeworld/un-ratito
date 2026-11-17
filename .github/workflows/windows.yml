@@ -67,7 +67,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.3.2'
+          $version = '0.3.3'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -122,6 +122,8 @@ jobs:
           Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
 
           Novedades de esta versión:
+
+          - **Comprobación de Windows:** reintenta la limpieza si WebView2 tarda en liberar su caché temporal. Un bloqueo persistente de esa caché se registra como aviso, conservando el resultado real de las pruebas. Los demás errores siguen haciendo fallar la compilación.
 
           - **Sugerir pausas:** Claude propone descansos para el tramo que estás editando, sin cambiar palabras ni tus pausas. Puedes escuchar, ajustar o deshacer antes de guardar. Es opcional y requiere conexión y saldo de Anthropic.
           - **Texto y pausas:** edita tus lecturas por tramos, inserta descansos de 0,2 a 30 segundos y escucha una prueba antes de guardar. Las pausas también se respetan en Solo audio.

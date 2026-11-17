@@ -1,6 +1,7 @@
 """Diagnóstico de instalación en CI, con estado aislado y sin abrir el micrófono."""
 import json
 import threading
+import time
 from pathlib import Path
 
 SCRIPT = r"""
@@ -89,6 +90,32 @@ SCRIPT = r"""
   }
 })();
 """
+
+
+def cleanup(temporary, report_path):
+    """WebView2 puede soltar su caché después de que se cierre la ventana."""
+    cache = (Path(temporary.name) / 'webview-cache').resolve()
+    for attempt in range(6):
+        try:
+            temporary.cleanup()
+            return True
+        except OSError as error:
+            # Solo toleramos bloqueos de Windows dentro de la caché aislada
+            # de esta prueba. Otros errores de limpieza siguen siendo fallos.
+            if (getattr(error, 'winerror', None) not in (5, 32, 33)
+                    or not error.filename
+                    or not Path(error.filename).resolve().is_relative_to(cache)):
+                raise
+            if attempt < 5:
+                time.sleep(.1 * 2 ** attempt)
+    # El runner es desechable. Conservamos el resultado real de la prueba,
+    # incluido cualquier fallo, y dejamos constancia de la caché pendiente.
+    report = Path(report_path)
+    if report.is_file():
+        result = json.loads(report.read_text(encoding='utf-8'))
+        result['cleanup_warning'] = 'WebView2 sigue usando su caché temporal; se eliminará con el runner.'
+        report.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
+    return False
 
 
 def attach(app, report_path):

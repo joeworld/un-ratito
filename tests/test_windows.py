@@ -6,12 +6,13 @@ import unittest
 import wave
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app_windows import Desktop, PAGE
 from recording_windows import Recorder
 from storage import StateStore
+from windows_smoke import cleanup
 
 
 class BridgeTest(unittest.TestCase):
@@ -76,6 +77,91 @@ class BridgeTest(unittest.TestCase):
     def test_windows_storage_uses_local_appdata(self):
         with patch('storage.sys.platform', 'win32'), patch.dict('os.environ', {'LOCALAPPDATA': self.temp.name}):
             self.assertEqual(StateStore().path, Path(self.temp.name) / 'un-ratito/estado.json')
+
+
+class SmokeCleanupTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='ratito-smoke-test-')
+        self.addCleanup(self.temp.cleanup)
+        self.directory = Path(self.temp.name) / 'smoke'
+        self.cache_file = self.directory / 'webview-cache/EBWebView/BrowserMetrics/metrics.pma'
+        self.cache_file.parent.mkdir(parents=True)
+        self.cache_file.write_bytes(b'cache')
+        self.report = Path(self.temp.name) / 'report.json'
+
+    def locked(self, filename=None, code=5):
+        error = PermissionError(13, 'Access is denied', str(filename or self.cache_file))
+        error.winerror = code
+        return error
+
+    def test_retries_a_releasing_cache_lock_and_removes_the_directory(self):
+        import shutil
+        effects = iter([self.locked(), self.locked(code=32), None])
+        def attempt():
+            error = next(effects)
+            if error:
+                raise error
+            shutil.rmtree(self.directory)
+        temporary = SimpleNamespace(name=str(self.directory), cleanup=Mock(side_effect=attempt))
+        with patch('windows_smoke.time.sleep') as sleep:
+            self.assertTrue(cleanup(temporary, self.report))
+        self.assertEqual(temporary.cleanup.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [.1, .2])
+        self.assertFalse(self.directory.exists())
+
+    def test_persistent_cache_lock_preserves_both_success_and_failure_reports(self):
+        for ok in (True, False):
+            with self.subTest(ok=ok):
+                original = {'ok': ok, 'checks': {'audio': True}, 'error': 'original failure' if not ok else None}
+                self.report.write_text(json.dumps(original), encoding='utf-8')
+                temporary = SimpleNamespace(name=str(self.directory), cleanup=Mock(side_effect=self.locked()))
+                with patch('windows_smoke.time.sleep') as sleep:
+                    self.assertFalse(cleanup(temporary, self.report))
+                self.assertEqual(temporary.cleanup.call_count, 6)
+                self.assertEqual(sleep.call_count, 5)
+                result = json.loads(self.report.read_text(encoding='utf-8'))
+                self.assertIn('cleanup_warning', result)
+                for key, value in original.items():
+                    self.assertEqual(result[key], value)
+
+    def test_unrelated_cleanup_errors_are_not_suppressed(self):
+        errors = [self.locked(self.directory / 'estado.json'),
+                  self.locked(Path(self.temp.name) / 'another-cache/metrics.pma'),
+                  self.locked(code=112), OSError('disk error')]
+        for error in errors:
+            with self.subTest(error=error):
+                temporary = SimpleNamespace(name=str(self.directory), cleanup=Mock(side_effect=error))
+                with patch('windows_smoke.time.sleep') as sleep:
+                    with self.assertRaises(OSError):
+                        cleanup(temporary, self.report)
+                    sleep.assert_not_called()
+                self.assertEqual(temporary.cleanup.call_count, 1)
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows file sharing semantics')
+    def test_real_windows_cache_lock_is_released_before_retry(self):
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                      ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+        kernel.CreateFileW.restype = wintypes.HANDLE
+        kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        temporary = tempfile.TemporaryDirectory(dir=self.temp.name)
+        # Usamos un TemporaryDirectory real para verificar su limpieza y sus reintentos.
+        self.addCleanup(temporary.cleanup)
+        cache = Path(temporary.name) / 'webview-cache/EBWebView/BrowserMetrics'
+        cache.mkdir(parents=True)
+        target = cache / 'metrics.pma'
+        target.write_bytes(b'cache')
+        handle = kernel.CreateFileW(str(target), 0x80000000, 0, None, 3, 0, None)
+        self.assertNotEqual(handle, ctypes.c_void_p(-1).value)
+        release = threading.Timer(.35, lambda: kernel.CloseHandle(handle))
+        release.start()
+        try:
+            self.assertTrue(cleanup(temporary, self.report))
+            self.assertFalse(Path(temporary.name).exists())
+        finally:
+            release.join()
 
 
 class Audio:
