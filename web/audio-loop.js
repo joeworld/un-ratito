@@ -21,9 +21,11 @@
     return 'data:audio/wav;base64,'+btoa(binary);
   }
   class Player{
-    constructor({audio,onChange=()=>{},pauseSource=silence,mediaSession=null,metadata=null,beforePlay=()=>{}}={}){
+    constructor({audio,onChange=()=>{},pauseSource=silence,mediaSession=null,metadata=null,beforePlay=()=>{},onProgress=()=>{}}={}){
       this.audio=audio;this.onChange=onChange;this.beforePlay=beforePlay;this.pauseSource=pauseSource;
-      this.mediaSession=mediaSession;this.metadata=metadata;this.settings=cleanSettings();
+      this.mediaSession=mediaSession;this.metadata=metadata;this.settings=cleanSettings();this.program={repetitions:3,loop:true,gap:null,transition:null};this.loading=false;this.ready=false;this.source=null;this.offset=0;this.seekTime=0;
+      audio.addEventListener('loadedmetadata',()=>{if(this.seekTime>0){try{audio.currentTime=Math.min(this.seekTime,Number.isFinite(audio.duration)?Math.max(0,audio.duration-.05):this.seekTime);}catch(_){}this.seekTime=0;}});
+      audio.addEventListener('timeupdate',()=>onProgress(this.snapshot()));
       this.items=[];this.index=0;this.repetition=1;this.cycle=1;this.phase='phrase';this.status='idle';this.serial=0;
       this.error='';this.cache=new Map();audio.preload='auto';audio.preservesPitch=true;
       audio.addEventListener('ended',()=>{if(this.status==='playing'&&audio.ended)this.advance();});
@@ -35,13 +37,14 @@
     }
     get active(){return this.status!=='idle';}
     snapshot(){return {status:this.status,phase:this.phase,index:this.index,repetition:this.repetition,cycle:this.cycle,
-      entry:this.items[this.index]||null,total:this.items.length,error:this.error};}
+      entry:this.items[this.index]||null,total:this.items.length,error:this.error,loading:this.loading,
+      repetitions:this.program.repetitions,offset:this.phase==='phrase'?(this.audio.currentTime||0):0};}
     emit(){
       this.onChange(this.snapshot());
       if(this.mediaSession){
         try{
           this.mediaSession.playbackState=this.status==='playing'?'playing':this.status==='idle'?'none':'paused';
-          if(this.active&&this.metadata&&this.items.length)this.mediaSession.metadata=new this.metadata({title:this.items[this.index].phrase,artist:'Un ratito',album:'Las cinco de hoy'});
+          if(this.active&&this.metadata&&this.items.length)this.mediaSession.metadata=new this.metadata({title:this.items[this.index].phrase,artist:'Un ratito',album:this.program.title||'Las cinco de hoy'});
         }catch(_){}
       }
     }
@@ -56,8 +59,10 @@
       if(this.phase==='phrase')this.audio.playbackRate=this.settings.speed==='fast'?1.15:1;
       // El archivo lento se utiliza a partir de la próxima repetición.
     }
-    start(items,settings=this.settings){
+    start(items,settings=this.settings,program={}){
       this.beforePlay();this.stop(false);this.items=[...items];this.configure(settings);
+      this.setProgram(program);this.index=Math.max(0,Math.min(this.items.length-1,Number.isInteger(program.index)?program.index:0));
+      this.offset=Number.isFinite(program.offset)?Math.max(0,Math.min(300,program.offset)):0;
       if(!this.items.length){this.emit();return;}
       this.status='playing';this.controls();this.load();
     }
@@ -67,16 +72,39 @@
       this.start(items);
       if(previous!=='playing')this.pause();
     }
+    setProgram(program={}){
+      const seconds=(value)=>typeof value==='number'&&Number.isFinite(value)?Math.max(0,Math.min(30,value)):null;
+      this.program={repetitions:Number.isInteger(program.repetitions)?Math.max(1,Math.min(5,program.repetitions)):3,
+        loop:program.loop!==false,gap:seconds(program.gap),transition:seconds(program.transition),title:program.title||''};
+      this.repetition=Math.min(this.repetition,this.program.repetitions);
+      if('source' in program)this.source=program.source;else this.source=null;
+    }
     load(){
       const token=++this.serial;
-      // Cambiar src detiene el archivo anterior sin emitir una pausa del usuario.
-      this.audio.src=this.phase==='gap'?this.gapSource():this.items[this.index].audio[this.settings.speed==='slow'?'slow':'natural'];
-      this.audio.playbackRate=this.phase==='phrase'&&this.settings.speed==='fast'?1.15:1;
-      this.audio.currentTime=0;this.error='';this.emit();
-      if(this.status==='playing')this.play(token);
+      this.ready=false;this.loading=false;this.seekTime=0;
+      // Detener primero evita que la frase anterior siga sonando durante la preparación.
+      this.audio.removeAttribute('src');this.audio.load();this.error='';
+      const apply=src=>{
+        if(token!==this.serial||this.status==='idle')return;
+        this.loading=false;this.ready=true;this.audio.src=src;
+        this.audio.playbackRate=this.phase==='phrase'&&this.settings.speed==='fast'?1.15:1;
+        this.seekTime=this.offset;try{this.audio.currentTime=this.offset;}catch(_){}this.offset=0;this.emit();
+        if(this.status==='playing')this.play(token);
+      };
+      try{
+        const speed=this.settings.speed==='slow'?'slow':'natural';
+        const result=this.phase==='gap'?this.gapSource():this.source?this.source(this.items[this.index],speed):this.items[this.index].audio[speed];
+        if(result&&typeof result.then==='function'){
+          this.loading=true;this.emit();
+          result.then(apply).catch(error=>{if(token===this.serial)this.fail(error?.message||'No se pudo preparar el audio. Vuelve a intentarlo.');});
+        }else apply(result);
+      }catch(error){this.fail(error?.message||'No se pudo abrir el audio.');}
+    }
+    gapSeconds(){
+      return this.repetition===this.program.repetitions?(this.program.transition??this.settings.transition):(this.program.gap??this.settings.pause);
     }
     gapSource(){
-      const seconds=this.repetition===3?this.settings.transition:this.settings.pause;
+      const seconds=this.gapSeconds();
       if(!this.cache.has(seconds))this.cache.set(seconds,this.pauseSource(seconds));
       return this.cache.get(seconds);
     }
@@ -89,25 +117,40 @@
       }catch(_){this.fail('No se pudo reproducir el audio. Vuelve a intentarlo.');}
     }
     advance(){
-      if(this.phase==='phrase')this.phase='gap';
+      if(this.phase==='phrase'&&this.gapSeconds()>0)this.phase='gap';
       else{
         this.phase='phrase';
-        if(this.repetition<3)this.repetition++;
-        else{this.repetition=1;this.index++;if(this.index===this.items.length){this.index=0;this.cycle++;}}
+        if(this.repetition<this.program.repetitions)this.repetition++;
+        else{
+          this.repetition=1;
+          if(this.index===this.items.length-1&&!this.program.loop){
+            this.status='ended';this.loading=false;this.emit();return;
+          }
+          this.index++;if(this.index===this.items.length){this.index=0;this.cycle++;}
+        }
       }
       this.load();
     }
     pause(){
       if(this.status!=='playing')return;
-      this.status='paused';this.serial++;this.audio.pause();this.emit();
+      this.status='paused';this.serial++;if(this.loading){this.loading=false;this.ready=false;}this.audio.pause();this.emit();
     }
     resume(){
       if(!this.items.length||this.status==='playing'||this.status==='idle')return;
-      this.beforePlay();const failed=this.status==='error';this.status='playing';this.controls();
+      if(this.status==='ended'){this.seek(0);return;}
+      this.beforePlay();const failed=this.status==='error'||!this.ready;this.status='playing';this.controls();
       if(failed)this.load();else{this.emit();this.play();}
     }
+    seek(index,autoplay=true){
+      if(!this.items.length)return;
+      this.index=Math.max(0,Math.min(this.items.length-1,index));this.repetition=1;this.phase='phrase';this.offset=0;
+      if(autoplay){this.beforePlay();this.status='playing';this.controls();}else this.status='paused';
+      this.load();
+    }
+    repeat(){this.seek(this.index);}
     next(){
       if(!this.active||!this.items.length)return;
+      if(this.index===this.items.length-1&&!this.program.loop){this.audio.pause();this.status='ended';this.serial++;this.emit();return;}
       this.index++;if(this.index===this.items.length){this.index=0;this.cycle++;}
       this.repetition=1;this.phase='phrase';if(this.status==='error')this.status='paused';this.load();
     }
@@ -116,13 +159,14 @@
       this.index=(this.index-1+this.items.length)%this.items.length;this.repetition=1;this.phase='phrase';this.load();
     }
     stop(notify=true){
-      this.serial++;this.status='idle';this.index=0;this.repetition=1;this.cycle=1;this.phase='phrase';this.error='';
+      this.serial++;this.status='idle';this.index=0;this.repetition=1;this.cycle=1;this.phase='phrase';this.error='';this.loading=false;this.ready=false;this.offset=0;this.seekTime=0;
       this.audio.pause();this.audio.removeAttribute('src');this.audio.load();
       if(this.mediaSession){for(const action of ['play','pause','stop','nexttrack','previoustrack']){try{this.mediaSession.setActionHandler(action,null);}catch(_){}}}
       if(notify)this.emit();
     }
-    fail(message){this.serial++;this.status='error';this.error=message;this.audio.pause();this.emit();}
+    fail(message){this.serial++;this.loading=false;this.ready=false;this.status='error';this.error=message;this.audio.pause();this.emit();}
   }
-  const api={Player,cleanSettings,silence};
+  const controls=()=>'<div class="loop-controls"><button class="primary" data-loop="toggle" id="loop-toggle">Reproducir</button><button class="secondary" data-loop="next" id="loop-next" aria-label="Pasar a la siguiente frase">Siguiente →</button><button class="text-button" data-loop="stop" id="loop-stop">Detener</button></div>';
+  const api={Player,cleanSettings,silence,controls};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.RatitoAudio=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

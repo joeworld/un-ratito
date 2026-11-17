@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contenedor nativo sin servidor ni acceso a recursos de red."""
+"""Contenedor nativo local; ayuda conectada opcional mediante el puente Python."""
 import json
 import importlib.util
 import os
@@ -42,6 +42,7 @@ class NoteApp(Gtk.Application):
         self.webview = None
         self.testing = testing
         self.recorder = None
+        self.shadowing = None
         self.catalog = {}
         catalog_path = ROOT / "catalogo.json"
         if catalog_path.exists():
@@ -122,6 +123,7 @@ class NoteApp(Gtk.Application):
 
     def do_shutdown(self):
         if self.recorder: self.recorder.close()
+        if self.shadowing: self.shadowing.close()
         Gtk.Application.do_shutdown(self)
 
     def on_load_changed(self, _view, event):
@@ -139,11 +141,20 @@ class NoteApp(Gtk.Application):
 
     def on_message(self, _manager, result):
         try:
-            message = json.loads(result.get_js_value().to_string())
+            raw = result.get_js_value().to_string()
+            if len(raw) > 36 * 1024 * 1024: return
+            message = json.loads(raw)
             if not isinstance(message, dict):
                 return
             kind = message.get('type')
-            if kind == 'state':
+            if kind == 'shadowing':
+                if self.shadowing is None:
+                    from shadowing import Bridge
+                    def deliver(payload):
+                        GLib.idle_add(lambda: (self.notify(payload), False)[1])
+                    self.shadowing = Bridge(self.store.path.parent / 'shadowing', deliver)
+                self.shadowing.handle(message)
+            elif kind == 'state':
                 if not isinstance(message.get('state'), dict):
                     return
                 content = clean_state(message['state'])

@@ -33,6 +33,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p test_windows.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_shadowing.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_study_assistant.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_shadowing_server.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_large_documents.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_speech.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Prepare verified model and dependency licenses
         run: |
           python tools/prepare_windows.py
@@ -57,7 +67,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.2.0'
+          $version = '0.3.0'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -111,7 +121,15 @@ jobs:
 
           Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
 
-          Incluye el modo **Solo audio**, con tres repeticiones de cada frase, pausas ajustables y reproducción continua, y las vistas **compacta y ampliada** con preferencias guardadas.
+          Novedades de esta versión:
+
+          - **Shadowing:** tres lecturas iniciales y una biblioteca personal de PDF y Word (.docx), de hasta 100 MB.
+          - **Leer, escuchar y repetir:** seguimiento del texto, repeticiones ajustables y continuación donde lo dejaste.
+          - **Historias en Solo audio:** narración por párrafos, sin pausas de práctica entre frases, con la misma voz local de España.
+          - **Ayuda opcional para estudiar:** explicaciones con ejemplos y fuentes, y organización de documentos con Anthropic. Requiere tu propia clave, conexión y saldo; el aprendizaje local sigue funcionando sin internet.
+          - Explicaciones más cómodas de leer, con subtítulos, listas, ejemplos destacados y citas desplegables.
+
+          Se conservan las 1.100 frases, el modo de escucha de las cinco diarias, el diccionario, el micrófono local y las vistas **compacta y ampliada**. Incluye los modelos de reconocimiento y pronunciación; no se descargan al estudiar.
 
           El inglés solo aparece cuando pulsas «Ver significado en inglés». El progreso se guarda por usuario en `%LOCALAPPDATA%\un-ratito\estado.json`; la desinstalación lo conserva.
 

@@ -1,6 +1,12 @@
-# Python 3.12 x64. Piper no hace falta: los audios ya están generados.
+# Python 3.12 x64. Piper prepara localmente la voz de los PDF importados.
 pywebview==6.2.1
 sounddevice==0.5.6
 vosk==0.3.45
 pyinstaller==6.22.3
 Pillow==13.0.0
+piper-tts==1.8.0
+onnxruntime==1.32.0
+pypdf[crypto]==7.0.1
+
+# Clave opcional de Anthropic en el almacén seguro del sistema.
+keyring==25.7.0

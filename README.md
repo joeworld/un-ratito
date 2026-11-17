@@ -1,13 +1,15 @@
 # Un ratito
 
-Una nota de escritorio para aprender el español cotidiano de España. Funciona **sin internet, sin cuentas y sin enviar grabaciones fuera del ordenador**.
+Una nota de escritorio para aprender el español cotidiano de España. El aprendizaje principal funciona **sin internet, sin cuentas y sin enviar grabaciones fuera del ordenador**. La ayuda opcional de Anthropic requiere conexión y una clave propia; solo se utiliza cuando la solicitas.
 
 ## Instalar en Windows
 
-Descarga **Un-ratito-0.2.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+La versión 0.3.0 incorpora Shadowing, PDF y Word, narración por párrafos y la ayuda opcional para estudiar.
+
+Descarga **Un-ratito-0.3.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
-- Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios y el modelo Vosk. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
+- Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
 - Utiliza **Microsoft WebView2**. Si falta, el instalador lo añade desde Microsoft y necesita internet para ese paso. Después, el aprendizaje y el reconocimiento de voz funcionan sin conexión. WebView2 puede actualizarse por su cuenta como componente de Windows.
 - Instala solo para tu usuario en `%LOCALAPPDATA%\Programs\UnRatito`. Puedes desinstalarlo desde Configuración → Aplicaciones; tu progreso se conserva.
 - El instalador todavía no está firmado con un certificado de editor. Windows puede mostrar un aviso de editor desconocido. Descárgalo únicamente desde las versiones de este repositorio; `SHA256SUMS.txt` contiene su huella de integridad.
@@ -50,7 +52,7 @@ unzip models/vosk-es.zip -d models
 ./abrir.sh
 ```
 
-Después puedes borrar el ZIP descargado. Las descargas iniciales requieren internet; el aprendizaje, los audios, el diccionario y el análisis de voz funcionan localmente. El modelo de Piper no es necesario para escuchar los audios incluidos: solo para regenerarlos.
+Después puedes borrar el ZIP descargado. Las descargas iniciales requieren internet; el aprendizaje, los audios, el diccionario y el análisis de voz funcionan localmente. El modelo de Piper no es necesario para escuchar los audios incluidos: para regenerarlos y para leer los documentos que importes.
 
 Para probar la interfaz en un navegador, abre `web/index.html` o sirve la carpeta `web` con un servidor local. El progreso de esa vista es independiente y el micrófono corresponde al contenedor de escritorio.
 
@@ -129,9 +131,47 @@ Las tomas son temporales: se borran del disco al terminar el análisis o al canc
 
 Si no se oye el audio, revisa la salida de sonido del sistema. Si no se abre el micrófono, revisa la entrada predeterminada y los permisos del sistema. El motor de reconocimiento se carga con la primera toma, por lo que ese primer análisis puede tardar un poco más.
 
+## Shadowing: historias y documentos propios
+
+En **Shadowing** encontrarás exactamente tres relatos originales: «El pan de los domingos» (A1), «El paquete del tercero» (A2) y «La bicicleta que volvió» (B1). Incluyen audio natural y lento de la misma voz peninsular que las frases diarias. No se generan ni se añaden historias automáticamente.
+
+Pulsa **Añadir documento** para importar un **PDF con texto seleccionable o un Word `.docx`**, de hasta 100 MB. Los archivos se cargan en bloques de 1 MB, con progreso y cancelación, para no mantener una copia completa en la memoria de la interfaz. El texto y el título se extraen en un proceso separado en el ordenador; no necesitas conexión, cuenta ni clave. Los `.doc` antiguos deben guardarse como `.docx`. Los PDF escaneados necesitan una copia con OCR; no se incorpora reconocimiento de imágenes. Se admiten contraseñas de PDF y se avisa si hay páginas sin texto. El orden de lectura de columnas, cuadros y tablas depende de cómo esté guardado el documento: revísalo antes de practicar.
+
+Elige cómo practicar y pulsa **Reproducir**:
+
+- **Leer y escuchar**: avanza por el texto y resalta la frase actual.
+- **Shadowing**: repite cada frase entre una y cinco veces, con un turno de uno a treinta segundos para hablar. También puedes repetir a la vez que la voz.
+- **Solo audio**: escucha por párrafos con prosodia continua, sin las pausas de práctica entre frases. Puedes ajustar aparte la pausa entre párrafos (cero por defecto). La aplicación prepara el siguiente bloque mientras escuchas el actual y conserva el punto de lectura; activa «Volver a empezar al terminar» si quieres un ciclo continuo.
+
+Shadowing conserva el audio de cada frase; Solo audio utiliza la misma voz Piper con el contexto del párrafo en una sola síntesis. Los tres modos comparten el reproductor existente: pausa, reanudar, detener, siguiente, repetir, velocidad y controles multimedia. La reproducción en segundo plano necesita que la aplicación permanezca abierta y el ordenador esté despierto. El punto de lectura y las preferencias se guardan automáticamente. **Eliminar** retira el texto importado, su progreso y su audio de la biblioteca; no modifica el archivo original del ordenador.
+
+Para importar y escuchar documentos en Linux, instala las dependencias de `requirements-voz.txt` en `.venv` y prepara `models/davefx/voice.onnx` como se explica en «Desarrollo y regeneración». La voz se usa localmente para el texto nuevo; las historias incluidas tienen audio ya preparado. No se descargan modelos al reproducir.
+
+También puedes usar la vista completa en un navegador:
+
+```sh
+python3 serve.py --port 8765
+```
+
+Abre `http://127.0.0.1:8765/`. El servidor solo escucha en este ordenador y comparte la biblioteca de documentos con la ventana nativa. El progreso de las 1.100 frases del navegador sigue siendo independiente. Abrir directamente `web/index.html` permite escuchar las historias incluidas, pero no importar documentos ni usar la ayuda conectada.
+
+La biblioteca está en `shadowing/`, junto a `estado.json`: `documents/` contiene el texto extraído, `state.json` los marcadores y ajustes, y `audio/` una caché de hasta 250 MB que se regenera localmente cuando hace falta. Para trasladarla a otro ordenador, cierra la aplicación y el servidor y copia esa carpeta; el PDF o Word original no se guarda dentro de ella. Los documentos de 60–300 páginas pueden practicarse con paginación de 80 frases y audio preparado conforme avanzas. El tiempo depende del contenido, no solo del tamaño: una página con columnas o muchas fuentes puede costar más que varias páginas de texto sencillo. La extracción tiene un límite de tres minutos; si lo supera, se pide dividir el archivo y se conserva el original. Límites por documento: 1.000 páginas PDF, 2.000.000 de caracteres y 20.000 frases; hasta 100 documentos personales.
+
+## Ayuda opcional para estudiar
+
+**Ayuda para estudiar** en Shadowing y **Tengo una duda sobre esta frase** en las fichas permiten hacer consultas breves en español. Desde el lector también puedes preguntar sobre la frase actual. Solo se envían la pregunta y el fragmento que puedes consultar en el panel. Si marcas **Consultar fuentes en internet**, se habilitan hasta dos búsquedas por consulta en fuentes de la RAE y el Instituto Cervantes. Las respuestas separan la explicación, los ejemplos y los matices con párrafos, subtítulos y listas. Al responder, la pregunta se recoge y se puede volver a editar. Las citas abren la sección «Fuentes consultadas» con sus enlaces; no se copian artículos enteros a la biblioteca.
+
+En **Organizar esta lectura → Organizar con ayuda**, se envía el texto extraído del documento a Anthropic para identificar el título, estimar un nivel A1–C2 y proponer párrafos. Se mantienen todas las palabras, su orden y el punto de lectura. Puedes **Restaurar organización original**. El nivel es orientativo. Esta opción admite hasta 60.000 caracteres y 600 frases por consulta; los documentos mayores se pueden leer y escuchar localmente sin ese límite adicional.
+
+Introduce tu clave en el panel de ayuda. **Guardar de forma segura en este ordenador** utiliza exclusivamente el almacén seguro del sistema (Secret Service en Linux, Administrador de credenciales en Windows). Si no está disponible, desmarca esa opción para usar la clave solo en la sesión. Nunca se incluye en el código, `localStorage`, documentos, registros ni exportaciones. La clave de un ordenador no se transfiere con la biblioteca. Puedes retirarla desde el mismo panel.
+
+Las consultas consumen saldo de tu cuenta de Anthropic. No hay consultas al abrir la aplicación, programación de tareas ni reintentos de pago automáticos. La importación local, el diccionario, las frases, los ejercicios, la voz y la biblioteca guardada siguen funcionando si no hay conexión o si falla la ayuda. Las grabaciones del micrófono no se envían a Anthropic. Las respuestas pueden contener errores: contrasta los matices con las fuentes.
+
+La integración utiliza [Messages](https://platform.claude.com/docs/en/api/messages), [salidas estructuradas](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) para organizar y [búsqueda web](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) solo bajo petición. El modelo y los prompts están en `study_assistant.py`; los documentos y páginas se tratan como datos, nunca como instrucciones ejecutables.
+
 ## Datos, tamaño y privacidad
 
-En Linux, la ventana usa Python 3, GTK 3, WebKitGTK 4.1 y GStreamer. En Windows, usa Python 3.12, pywebview, Microsoft WebView2 y PortAudio (sounddevice). Ambos reutilizan la misma interfaz y contenido, sin mantener un servidor ni abrir puertos. La interfaz bloquea conexiones externas y solo carga archivos locales.
+En Linux, la ventana usa Python 3, GTK 3, WebKitGTK 4.1 y GStreamer. En Windows, usa Python 3.12, pywebview, Microsoft WebView2 y PortAudio (sounddevice). Ambos reutilizan la misma interfaz y contenido, sin mantener un servidor ni abrir puertos. La interfaz carga recursos locales y el navegador solo puede consultar su servidor local. Las peticiones opcionales a Anthropic se realizan desde Python; nunca desde el JavaScript de la interfaz.
 
 El modelo de voz ocupa aproximadamente **63 MB**, y la descarga del modelo de reconocimiento, **39 MB** (unos 60 MB descomprimido). Las bibliotecas Python y los 2200 audios ocupan espacio adicional. La instalación completa preparada en este ordenador ocupa aproximadamente 425 MB (sin contar las copias de seguridad ni las dependencias del sistema), incluidos los 36 MB del diccionario, los modelos, las bibliotecas y 57 MB de audios. Los modelos ya están descargados; no se descargan al abrir la aplicación.
 
@@ -163,7 +203,10 @@ Los [planes de las versiones móviles](docs/plans/README.md) describen cómo reu
 - `generar_contenido.py`: valida el conjunto y produce `catalogo.json` y `web/data.js`, con fonética y rutas de audio.
 - `generar_audio.py`: genera las dos velocidades; el manifiesto evita regenerar audios cuyo texto, modelo y velocidad no han cambiado.
 - `app.py`, `storage.py`: ventana y persistencia; `recording.py`, `pronunciation.py`: captura y análisis local.
-- `web/audio-loop.js`: reproducción diaria, pausas y controles multimedia; pruebas en `tests/audio-loop.test.cjs`.
+- `shadowing.py`, `web/shadowing.js`: importación, biblioteca privada, marcadores y lectura.
+- `study_assistant.py`, `web/study-help.js`: ayuda opcional, clave segura y fuentes.
+- `historias.json`, `tools/prepare_stories.py`: los tres relatos y generación de sus audios con `--audio`.
+- `web/audio-loop.js`: reproducción diaria y de documentos, pausas y controles multimedia; pruebas en `tests/audio-loop.test.cjs`.
 - `web/`: interfaz compartida sin dependencias de red; `desktop.js` conecta con Windows conservando la política CSP sin `eval`.
 - `app_windows.py`, `recording_windows.py`: ventana WebView2, persistencia y captura con PortAudio.
 - `packaging/`, `requirements-windows.txt`, `.github/workflows/windows.yml`: ejecutable, instalador y compilación automática para Windows.

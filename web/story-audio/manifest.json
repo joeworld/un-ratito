@@ -1,0 +1,782 @@
+{
+  "story-a1-pan-0-natural": {
+    "hash": "b7cac19ee4747b5e31720d54bf91fbcd3518d619d8d323691ef9e2ae60f254be",
+    "duration": 2.566,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-0-slow": {
+    "hash": "d09a23ecc4d7aa029f982c6ef0bf626e7cc026f47c3ab3d5a3a05b43ae931d93",
+    "duration": 3.146,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-1-natural": {
+    "hash": "3acd03593c8b5b1ffaf2cf686ef88f0af9a1cd76e7f02714db7a3b29c2e88daa",
+    "duration": 1.834,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-1-slow": {
+    "hash": "528b7cd3f94b6446b731aca779399674105641df52f993d20ec9d4e761d1420d",
+    "duration": 2.403,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-2-natural": {
+    "hash": "407441398277c32cf43da44a5fcbdcb8b3a48b2f9eb1c806fd38989a3191669b",
+    "duration": 2.531,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-2-slow": {
+    "hash": "28cc082324420cf8a13964c42301d771faeded019955f4e89394eb092097e4a4",
+    "duration": 3.1,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-3-natural": {
+    "hash": "68ff5238e4658135d2d44ba0b298fe5d1113835fccc9126015f2b514b388701f",
+    "duration": 2.194,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-3-slow": {
+    "hash": "b5f597863e989b3fa78977cd3931163fb63531556b838c9d9a66b68c5d07a5ea",
+    "duration": 2.763,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-4-natural": {
+    "hash": "d6be711e6704ffa02ea6ba4350a97f3d01d1994a15dfc0f2e48847a4907a2bbb",
+    "duration": 1.498,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-4-slow": {
+    "hash": "afe9bc11264f3b1d8275fa3536f04bb6efd1c498ad96cb05fc9b25663c9092b3",
+    "duration": 1.904,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-5-natural": {
+    "hash": "8f7ab330833b67cab4e52751d344ba815df63ce3de8884d4f3bc340600fa8370",
+    "duration": 1.254,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-5-slow": {
+    "hash": "b5503a3fa7e2861b5ad51864da2ee800be137063d2d021ce54d3003d191a0dab",
+    "duration": 1.579,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-6-natural": {
+    "hash": "e4f21b7ec6ea705ae605302d5b733a3343de5da41cd0cf1adbec41760be8cbb7",
+    "duration": 1.033,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-6-slow": {
+    "hash": "94c9c21b22e67038c9cbe664e4cc177b118e1cb5c0619738db8263c763fd0729",
+    "duration": 1.37,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-7-natural": {
+    "hash": "3d90da5857457353ea17c4073e462e9d6e254c0d3cebcef9c21eed41ef1b46c6",
+    "duration": 2.02,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-7-slow": {
+    "hash": "282f1d8bfb4f4b792a9674003e7c52e1d9371ca3f809094b7b51a5071bf4b3a9",
+    "duration": 2.554,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-8-natural": {
+    "hash": "6b1409dbe495f3034861b10a2d0bcab40ea845c6abda9cc2c7c28d19279015ad",
+    "duration": 1.463,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-8-slow": {
+    "hash": "1971bd34db34b031506207128390e4e9fd24429db3c4dfc4d115b150e193eba5",
+    "duration": 1.765,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-9-natural": {
+    "hash": "92ab3de13831b9d2cae8132098c4e438eab6a27d092a1653faa2bb255d80604b",
+    "duration": 1.115,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-9-slow": {
+    "hash": "56842d7c4d5460a1fedb4c69fa9c64c1577bd960cc4bd50f6e682a3678a9fdd8",
+    "duration": 1.463,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-10-natural": {
+    "hash": "d6aea27658bbbdabaeef95ffa6e18e67eb5e9bf75c35708a8bda9f1b5eb1e5b4",
+    "duration": 1.718,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-10-slow": {
+    "hash": "94e840b6727700412518716e0bc1df2794c118cd646c76ce810132ae9fc00999",
+    "duration": 2.101,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-11-natural": {
+    "hash": "ac641e567fc53da48ede6c52c907c0f8af14d2109f0cabcc65a516baf085ab01",
+    "duration": 1.382,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-11-slow": {
+    "hash": "88b35f0a67c19f3c3dd7df187e83599c16f29d3d598bf68decbd9d84a62b4704",
+    "duration": 1.741,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-12-natural": {
+    "hash": "94be9b84c6ad4f2cbbfbbbaba832ec1a4fc80f6e578bf8b857a93e937fef418f",
+    "duration": 1.869,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-12-slow": {
+    "hash": "f78b989ea984870da05d4c2ccccd72a187b8e285270b77f7f114741fc317d8ba",
+    "duration": 2.392,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-13-natural": {
+    "hash": "2f9be0c4a3121ac9c8242a6d189dba65ed33fb00101eb358e1bc55836e5f056d",
+    "duration": 2.392,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-13-slow": {
+    "hash": "11f99ee5cec1bbbf7228a094a7e8f6941b84c962971b7ab38bfec8f572986496",
+    "duration": 2.879,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-14-natural": {
+    "hash": "9fb18e8ee97d05325e8573e641719d0df02289c19267550d6491ea772c93c68b",
+    "duration": 1.649,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-14-slow": {
+    "hash": "4c42cc2907ef3bb7e53308fd6782813225f9a56051866f0a7a5ef40e7599242c",
+    "duration": 2.055,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-15-natural": {
+    "hash": "78a6d9bd59d2b1369946f881a011610e9ac598e7a39f0e4c55589384470cbbbe",
+    "duration": 1.927,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-15-slow": {
+    "hash": "0d28378bf124a169a279438a794b922991ccd96580250169c8fe895a0048802a",
+    "duration": 2.392,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-16-natural": {
+    "hash": "55b5dd8472abe8a239171bad0a670216ae702b8bcdeead58ace0667dd87bd712",
+    "duration": 3.634,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-16-slow": {
+    "hash": "79b3f430824bc32b39f5067ce82ae26f643ab6d4d360934543c0538255ead397",
+    "duration": 4.528,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-17-natural": {
+    "hash": "8106f0548ba2980e3999d9fc2eb20da9c38253c46694feefed6ce905a9d9f30e",
+    "duration": 3.611,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-17-slow": {
+    "hash": "9a3c53304048a97e72ead9e675f0112a90f80674305c85bd559858f7961d5497",
+    "duration": 4.656,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-0-natural": {
+    "hash": "d2ef66e4945f7f7b6f778404768d0f03e0bbb36a64a58de21094194604651a39",
+    "duration": 3.193,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-0-slow": {
+    "hash": "6b348d40bda9a613c50827d5b938dfacd3ca61d7e5f84aa556501f9abaeda9a7",
+    "duration": 3.936,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-1-natural": {
+    "hash": "ad5637ab955f6a82c63fd9f019479c67b6293b550ea576409d529ad3fc2c3707",
+    "duration": 2.543,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-1-slow": {
+    "hash": "0f3446f34f562423c418f5812a7e9aafeedf6910b671c0f27e2caa772e864c80",
+    "duration": 3.193,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-2-natural": {
+    "hash": "17e5eb885f2131be82c671617e6f851bcda0c06bde3f7f75dff7c8f095e65888",
+    "duration": 3.448,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-2-slow": {
+    "hash": "382c41ae2213fdd3d764f9e876682a46d452d39d3317790c3d399cffdc91b956",
+    "duration": 4.145,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-3-natural": {
+    "hash": "b8a72f5e4ce90d84923b3aa0eb33cee6207c52ede580cfee0217ba610ec06b07",
+    "duration": 1.939,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-3-slow": {
+    "hash": "26e2f421d01c4c953685400405a59167c41408e210a614205b3f2111816b83f4",
+    "duration": 2.38,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-4-natural": {
+    "hash": "f75baddc649f33a2798844e386ce1572aff5c6288e0fa45289ac9f3efa7f4662",
+    "duration": 2.276,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-4-slow": {
+    "hash": "cdee7f75dac3d12800c994a0aff84515a3d37caadfbf4b372ee126a4c4f1bc5d",
+    "duration": 2.74,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-5-natural": {
+    "hash": "0e893d2534227e4d64115d2158ecd2ca9549162e37ea0155ff2271f9da4a624f",
+    "duration": 4.098,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-5-slow": {
+    "hash": "018408ab72414faf3b3512c4f827bd2fc6dbe88a9c898963d929eb985d97b109",
+    "duration": 5.155,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-6-natural": {
+    "hash": "3ebe7b595acf449b9ec0e24f2c17c326d6e6198208ce8d7784ce12143e0855f5",
+    "duration": 2.844,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-6-slow": {
+    "hash": "5de19307392046c83565ea09d0c8b851b1f134a50dde9d63609ff7c142356074",
+    "duration": 3.529,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-7-natural": {
+    "hash": "fd076fde74cc1c9018a1cef8bfc9407c3b0eaa498b23fefa0ac090e25349ad18",
+    "duration": 1.347,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-7-slow": {
+    "hash": "14de5196ac8f33317b08f7fa8ecf7abc974619ad4c0b18b4bdc7e90a2ee8c98b",
+    "duration": 1.741,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-8-natural": {
+    "hash": "51084ba6a34d8b8f70e2ea3e46da227098945d100bc89bb6aea35c96346514fe",
+    "duration": 1.881,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-8-slow": {
+    "hash": "a96d221e8259177ea347787e2030e6997f03a947a322575a699eecc6923144c9",
+    "duration": 2.368,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-9-natural": {
+    "hash": "98a9435d66005855c7ba41967616176c682b84e19ec1efff85ad7a661a380529",
+    "duration": 1.95,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-9-slow": {
+    "hash": "25b3ac6d8a5822e6e70214bf8dbd03d39449875fc396f8951805b4bb0ef1f2de",
+    "duration": 2.496,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-10-natural": {
+    "hash": "386f573c6e14f8dff7889f18c47efefc491729aeb23971547c4c175ffbf3b54a",
+    "duration": 1.579,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-10-slow": {
+    "hash": "bc6db7c9464bb052c6fe2841a9f36278386612f1aae450df71db5068d87b6c7e",
+    "duration": 1.974,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-11-natural": {
+    "hash": "4c452a209c985ad1c1430f653243e370b031f723cbf200264d002c93632a7647",
+    "duration": 1.556,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-11-slow": {
+    "hash": "e671e256e1bda1b9f5bb0f4d618fa1c13d2d01478dc57351e30e645e9cfaf4e4",
+    "duration": 1.997,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-12-natural": {
+    "hash": "22048cc1b33c617275959afcf4f7ae6a78dfb98ae11b964115488ce1ed24c280",
+    "duration": 1.695,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-12-slow": {
+    "hash": "9828e01b75085b0db8d16b3dea9cc8aae892471ed6269eba15a7f1042523fa25",
+    "duration": 2.101,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-13-natural": {
+    "hash": "1c1d7f037a072f902150e9fd2fc5f1c6ba3f0afa43dbe1297edc46681ca99b8a",
+    "duration": 1.823,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-13-slow": {
+    "hash": "a01d622cc7ad25d885a9e42ef3cf7de382916d43468dac7bd71b3ceacd48fe71",
+    "duration": 2.334,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-14-natural": {
+    "hash": "b9b0cd0e0fa24958233731e6a12685775e73e437eb3f5668e644f208d4ad6400",
+    "duration": 2.949,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-14-slow": {
+    "hash": "71fcc0fe6ba9d1f9dfd441be81d253de5853359fbb966945a726137eff7e1f6c",
+    "duration": 3.762,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-15-natural": {
+    "hash": "167f559270e8924c31d9eebd2e41476927dc91376000a59c86befdff7e2ec11a",
+    "duration": 3.065,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-15-slow": {
+    "hash": "840e580fcc0228b17a6999b10871aba11d9cb589cd1d499e87f71523c8ca18c1",
+    "duration": 3.866,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-16-natural": {
+    "hash": "347f4bf023d3676bcf69eba9986f8be9fd16b497d06f1f3fa4d6fe148195fe74",
+    "duration": 2.38,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-16-slow": {
+    "hash": "2b129fd51220b2c215a17aba6b54c0cd62dfbae01e24b0be48ff7142b382b381",
+    "duration": 3.065,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-0-natural": {
+    "hash": "daf4e292c20f41d789d0031d27131a2f2db111994a8683aff5a49b10d852120d",
+    "duration": 4.342,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-0-slow": {
+    "hash": "d19b7d6ebaf091841e8d1e4392b408586f6519f573279183ebc94c21c54cb610",
+    "duration": 5.375,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-1-natural": {
+    "hash": "a2b0b536010876f4244c8de48eae0fb852c1da5a44bfb57b68f7cd32d5a69fa3",
+    "duration": 3.901,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-1-slow": {
+    "hash": "f295c0fe26d536f0fcc4185b96e69847458290ba39c3cb87e80df21d9f39d8ff",
+    "duration": 4.876,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-2-natural": {
+    "hash": "28d937a1538bced18585c6c71afc09b741264c6055c9a3c40422f156a6074869",
+    "duration": 3.042,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-2-slow": {
+    "hash": "6c65eec39ff8ff398d32d989d45d98dca622b6295f87ce29610e32b42344ca4a",
+    "duration": 3.657,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-3-natural": {
+    "hash": "c9b0f6be35cf0595f59e7e364f0321c5a804578ca08c318d0f8ee317fb055142",
+    "duration": 1.997,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-3-slow": {
+    "hash": "067eca98bdee5b4737ea71bc8a86fb3d82f730ca83224ccb917c64943cdc898b",
+    "duration": 2.392,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-4-natural": {
+    "hash": "59a08c56f0430a53c256ffe755e9cfad74f02b1d2e6b2aad8d62897e0531ae13",
+    "duration": 4.493,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-4-slow": {
+    "hash": "d67d4282dc525a7922131a9df10197a5b7e38046fc82fd8094442635a3c0335f",
+    "duration": 5.526,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-5-natural": {
+    "hash": "77959a16a1042a785b5bd5dc8e833955c261dfd77bd65604ab407674576b49f2",
+    "duration": 3.68,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-5-slow": {
+    "hash": "96a6ea479040f65a8b3564f531ec62388f7ff63fd241b2e255e810afa2c4a696",
+    "duration": 4.481,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-6-natural": {
+    "hash": "62d395f78756295f91dc7b3adbb6bcc4ae9fb5c67050cf7c324d90a35d8e2f99",
+    "duration": 4.516,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-6-slow": {
+    "hash": "7d9054f31e2275de3cc1dfe53f8789c47dc23789326fa75cfcdb68b4816a4d74",
+    "duration": 5.352,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-7-natural": {
+    "hash": "41180bec070a39d6d3827bd05e5fbec29ce42bf19b785de199e9d8389725393d",
+    "duration": 2.926,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-7-slow": {
+    "hash": "7bf65a4cec8e3d9c49b3924f518d1c026a52dc35638839ff81bb4faab5da6f6d",
+    "duration": 3.529,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-8-natural": {
+    "hash": "1715be53467902e4ca301709e3e407c0d8f07f155295eac3ce41bd3704a93cd8",
+    "duration": 2.798,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-8-slow": {
+    "hash": "4e5d59c48d6a973b9ffa9181f91a230f533d7dd5c8fc78bf140a7d6396d5b5d4",
+    "duration": 3.483,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-9-natural": {
+    "hash": "819de0b0245de39bf149495e212564160044a70e2468278d3887b5f83b895aea",
+    "duration": 3.32,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-9-slow": {
+    "hash": "d8e5a9d6659b7f3bf3b0750f0911b28c384422e4a4f838fc53f07d60238faa31",
+    "duration": 4.156,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-10-natural": {
+    "hash": "19c67cfd1f80580f49f7241da1ba2287f9800e91a603141706ae9b43a605064c",
+    "duration": 2.485,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-10-slow": {
+    "hash": "a7985438854a55832e9e8cc9774443969813d80d39f321123d5d58246ced507c",
+    "duration": 3.007,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-11-natural": {
+    "hash": "09b2282ecf7006c6b27f75697a8e90ff93ec41b3b30fb5dc85c8b7064a856983",
+    "duration": 4.191,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-11-slow": {
+    "hash": "e4d073ff8a1a6972729f63129743553448063b5166c401fda5f3c9a026178ca0",
+    "duration": 5.132,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-12-natural": {
+    "hash": "f3abced1b2ce571cf316f078ed8014df48574dc001098fd39136ad99737713ea",
+    "duration": 4.423,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-12-slow": {
+    "hash": "3a0d6f014c348662d384916ade8eb847a2176bb5200727b21e4a2118af37f2cc",
+    "duration": 5.387,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-0-natural": {
+    "hash": "030944e02a576c64279b659eae762ec534d72dd3efdcf054214196c6b651bd7f",
+    "duration": 8.313,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-0-slow": {
+    "hash": "efa76323550fa779ddd7c9f3d811cc1ca2d85ece52d749e3516115022b8a9260",
+    "duration": 10.019,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-1-natural": {
+    "hash": "3cd882fbe645b942312b9f63a9e1de777a617a3f31af32a4891c3132081dd807",
+    "duration": 2.171,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-1-slow": {
+    "hash": "3d4c857dd9adf45007f456d33f223951bb974e2699384f46ff2e6f11f6a7744b",
+    "duration": 2.752,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-2-natural": {
+    "hash": "b17a0c8f7f287e5c242ee011d087c75d5529ffb10cc5bb491bb10c9d6adfa70e",
+    "duration": 3.506,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-2-slow": {
+    "hash": "a993aee5e5ce2d0c1f6f2042817372ef56121d0fd0dcfc02609f94f047ffcfb6",
+    "duration": 4.214,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-3-natural": {
+    "hash": "6fceceeaa478a36023a32f1e0452bb9f8bf17cdb4e486c31ace39c18d029a745",
+    "duration": 2.38,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-3-slow": {
+    "hash": "3d424c97c329ffc99e6cb16b7c5ff37e0d23d14da5b6c8d80aabe49903631959",
+    "duration": 3.065,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-4-natural": {
+    "hash": "90f8b284ae880d623ddb3cc48d23f48ce7dc751cb49c12ba76b57b71067a474c",
+    "duration": 2.543,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-4-slow": {
+    "hash": "8535b67eaf319924cd6f5fa1477bb33f05f1d5798f65cb9be93b886f18567941",
+    "duration": 3.065,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-5-natural": {
+    "hash": "70d08371ab29a030cb10984ceb2aee43be2b8c90c18915c9aa35f21b83c0b577",
+    "duration": 11.54,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a1-pan-reading-5-slow": {
+    "hash": "313576466d5ac5c8da762c4a65d70aa499996b84ecccb907843ea251ee8a174c",
+    "duration": 14.315,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-0-natural": {
+    "hash": "d39ebab2a05488472c92ae994096c8408fc1303f6e7f4f2aefb504e051f8f9c0",
+    "duration": 8.545,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-0-slow": {
+    "hash": "2cd44a6123a65992508fd3d13d08fa6544524dc5b1a61001b42b74706fbe8f6f",
+    "duration": 10.228,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-1-natural": {
+    "hash": "26cc28117e3c7fc41eabb9f557f82930f62378b91bc1150534db39c1b09df753",
+    "duration": 9.752,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-1-slow": {
+    "hash": "007bd483563fba5cce91c86a396ae83a6d16715693db43ceff46c3c7dd8ea0b8",
+    "duration": 12.063,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-2-natural": {
+    "hash": "1d04cff191d28a342178095be95cba2d823f98a0696a3c789a484447e0350d33",
+    "duration": 4.156,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-2-slow": {
+    "hash": "099c19afe7406557a02fe47146e88b63ed1b7bad4fe157c8a7c8461a2a557b2b",
+    "duration": 5.074,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-3-natural": {
+    "hash": "b8982a02de74d9f0af807c94c0b6ae818a29a3cc1da70e5eee2714c2ddf9e72e",
+    "duration": 1.625,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-3-slow": {
+    "hash": "e372b894c1863815825337b936de8620b941546b776118c84fa9734165fc0ee7",
+    "duration": 1.974,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-4-natural": {
+    "hash": "c0ef3c58352f1392052e97cf0ed9e935d9b5cb4ad2f1e52aa13b628acaaab9d2",
+    "duration": 4.098,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-4-slow": {
+    "hash": "5a255b13c7c206e5bf0ccb9443d54ead5afe594f9e623534721c5312f1c15a1b",
+    "duration": 5.039,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-5-natural": {
+    "hash": "35121a4e41546fc6612732ef8402498180efc64d1ae840777328f1a08f5cc1c9",
+    "duration": 7.605,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-a2-paquete-reading-5-slow": {
+    "hash": "5585efba4a675ba84a6a44fa046c9bbc4c88df79f793e36f89efd91abf06f15a",
+    "duration": 9.242,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-0-natural": {
+    "hash": "27d13c40d4da06490c08c492e77902e5714e115be54c473b296a68fc73c5c2a7",
+    "duration": 11.088,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-0-slow": {
+    "hash": "d1a4737aa1a97f3d20f1568f1f21e888942866c931a92bcacd43e095cabdbc51",
+    "duration": 13.816,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-1-natural": {
+    "hash": "ea5fd8eed0bda54a38ebbcd091763e8e3b9b391eb9985f5c6f71a0b7c9b8b5cf",
+    "duration": 15.267,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-1-slow": {
+    "hash": "7f852c87a9143dec63b8fa2ddacf1edc71399c6d6a30772ed820a4de18312ba4",
+    "duration": 18.646,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-2-natural": {
+    "hash": "e0be1939b321d2ecfde2cdf5462f439cdc3485fd31408bac2a5c79f39f32588c",
+    "duration": 10.17,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-2-slow": {
+    "hash": "58c9ea70ae579027e8ecbb23f310cffa15df2706e684ae09b8dfcf48dec7927c",
+    "duration": 12.458,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-3-natural": {
+    "hash": "dd317642c329afc71734eeb38611bdcb93db4043405cc23cc06572282b3249c0",
+    "duration": 4.191,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-3-slow": {
+    "hash": "2b5591ecc590cb7b2da68f314cc917717f8ecf5100e0c1aafc951c49fea535fe",
+    "duration": 5.074,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-4-natural": {
+    "hash": "91a15d2e6e3dd63f4ec9f8636d7815f1b95865e666c396f1e78d16b3314272ff",
+    "duration": 4.458,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  },
+  "story-b1-bici-reading-4-slow": {
+    "hash": "67c1f6cc23ef3d11f0af1a92a9c927a64051bedbcb3867d810cc31891b929ed9",
+    "duration": 5.294,
+    "voice": "es_ES-davefx-medium",
+    "engine": "Piper 1.8.0"
+  }
+}

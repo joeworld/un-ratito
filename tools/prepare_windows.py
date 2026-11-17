@@ -21,6 +21,15 @@ with zipfile.ZipFile(archive) as package:
         if not target.is_relative_to((ROOT / 'models').resolve()):
             raise ValueError('Ruta no válida en el modelo')
     package.extractall(ROOT / 'models')
+# La misma voz de las frases permite leer PDF nuevos sin conexión.
+voice = json.loads((ROOT / 'modelos.json').read_text(encoding='utf-8'))['voice']
+voice_path = ROOT / voice['file']
+voice_path.parent.mkdir(parents=True, exist_ok=True)
+if not voice_path.exists() or hashlib.sha256(voice_path.read_bytes()).hexdigest() != voice['sha256']:
+    urllib.request.urlretrieve(voice['source'], voice_path)
+assert hashlib.sha256(voice_path.read_bytes()).hexdigest() == voice['sha256'], 'La voz no coincide'
+shutil.copyfile(ROOT / 'third_party/davefx/voice.onnx.json', voice_path.with_suffix('.onnx.json'))
+shutil.copyfile(ROOT / 'third_party/davefx/MODEL_CARD', voice_path.parent / 'MODEL_CARD')
 # Bootstrapper oficial de Microsoft, cuya firma Authenticode se comprueba en CI.
 url = 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'
 urllib.request.urlretrieve(url, OUT / 'MicrosoftEdgeWebview2Setup.exe')

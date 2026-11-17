@@ -22,6 +22,7 @@ class Desktop:
         self.lock = threading.RLock()
         self.window = None
         self.recorder = None
+        self.shadowing = None
         self.recorder_factory = recorder_factory
         self.closed = False
         self.catalog = {e['id']: e for e in json.loads((ROOT / 'catalogo.json').read_text(encoding='utf-8'))['entries']}
@@ -48,6 +49,11 @@ class Desktop:
         if kind == 'initialize':
             self.notify({'type': 'ready', 'state': self.state, 'warning': self.store.warning,
                          'capabilities': {'pin': True, 'recording': (ROOT / 'models/vosk-model-small-es-0.42').is_dir()}})
+        elif kind == 'shadowing':
+            if self.shadowing is None:
+                from shadowing import Bridge
+                self.shadowing = Bridge(self.store.path.parent / 'shadowing', self.notify)
+            self.shadowing.handle(message)
         elif kind == 'state' and isinstance(message.get('state'), dict):
             content = clean_state(message['state'])
             with self.lock:
@@ -86,9 +92,11 @@ class Desktop:
 
     def on_message(self, sender, args):
         try:
-            if len(args.WebMessageAsJson) > 64000:
+            if len(args.WebMessageAsJson) > 36 * 1024 * 1024:
                 return
             message = json.loads(args.WebMessageAsJson)
+            if message.get('type') != 'shadowing' and len(args.WebMessageAsJson) > 64000:
+                return
             if not self.closed:
                 self.queue.submit(self.handle, message)
         except (ValueError, RuntimeError):
@@ -118,6 +126,8 @@ class Desktop:
         self.queue.shutdown(wait=True, cancel_futures=False)
         if self.recorder:
             self.recorder.close()
+        if self.shadowing:
+            self.shadowing.close()
 
 
 def self_test(report):
@@ -137,6 +147,24 @@ def self_test(report):
         state = StateStore(Path(directory) / 'estado.json')
         state.write({'saved': [1, 1100], 'level': 'C2'})
         assert state.read()['saved'] == [1, 1100]
+        from shadowing import Library
+        import base64
+        import io
+        import zipfile
+        library = Library(Path(directory) / 'shadowing')
+        assert len(library.stories) == 3
+        assert len(list((ROOT / 'web/story-audio').glob('*.ogg'))) == 130
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            archive.writestr('word/document.xml', '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Hola. Vamos al mercado.</w:t></w:r></w:p></w:body></w:document>')
+        document = library.import_pdf(base64.b64encode(buffer.getvalue()).decode(), 'Prueba.docx')
+        assert document['count'] == 2
+        speech = library.audio(document['id'], 0, 'natural')
+        assert len(base64.b64decode(speech.split(',')[1])) > 1000
+        narration = library.audio(document['id'], 0, 'natural', end=2)
+        assert len(base64.b64decode(narration.split(',')[1])) > 1000
+        library.save({'id': document['id'], 'position': {'index': 1}})
+        assert Library(library.directory).state()['positions'][document['id']]['index'] == 1
         wav = Path(directory) / 'silencio.wav'
         with wave.open(str(wav), 'wb') as output:
             output.setparams((1, 2, 16000, 0, 'NONE', 'not compressed'))
@@ -144,7 +172,7 @@ def self_test(report):
         result = Recognizer().analyze(wav, 'Hola')
         assert result['duration'] == 1.0 and result['transcript'] == ''
     Path(report).write_text(json.dumps({'ok': True, 'phrases': 1100, 'audio': 2200,
-                                       'dictionary_shards': 64, 'vosk': 'loaded', 'portaudio': sounddevice.get_portaudio_version()[1]}), encoding='utf-8')
+                                       'dictionary_shards': 64, 'vosk': 'loaded', 'piper': 'synthesized', 'shadowing': 'imported-and-bookmarked', 'portaudio': sounddevice.get_portaudio_version()[1]}), encoding='utf-8')
 
 
 def single_instance():
@@ -174,6 +202,10 @@ def single_instance():
 
 
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == '--extract-pdf':
+        from shadowing import extract_worker
+        extract_worker(sys.argv[2], sys.argv[3])
+        return
     if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
         self_test(sys.argv[2])
         return

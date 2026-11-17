@@ -1,0 +1,278 @@
+[
+  {
+    "id": "story-a1-pan",
+    "level": "A1",
+    "title": "El pan de los domingos",
+    "description": "Un pequeño encargo que acaba en desayuno.",
+    "kind": "Relato original",
+    "author": "Un ratito",
+    "license": "MIT",
+    "segments": [
+      {
+        "text": "Los domingos voy a la panadería de mi barrio.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "Está al lado de la farmacia.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "Hoy hay mucha gente y espero junto a la puerta.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "Delante de mí está mi vecina Carmen.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "—Buenos días, Carmen.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "¿Qué tal estás?",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "—Muy bien.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Voy a comprar pan para mis nietos.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Hoy comen en casa.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "—¡Qué bien!",
+        "paragraph": 3,
+        "page": 1
+      },
+      {
+        "text": "Yo solo quiero una barra.",
+        "paragraph": 3,
+        "page": 1
+      },
+      {
+        "text": "—Pues lleva dos.",
+        "paragraph": 4,
+        "page": 1
+      },
+      {
+        "text": "El pan de hoy está muy bueno.",
+        "paragraph": 4,
+        "page": 1
+      },
+      {
+        "text": "Compro dos barras y vuelvo a casa.",
+        "paragraph": 5,
+        "page": 1
+      },
+      {
+        "text": "Mi hermano está en la cocina.",
+        "paragraph": 5,
+        "page": 1
+      },
+      {
+        "text": "Hay café y tomates en la mesa.",
+        "paragraph": 5,
+        "page": 1
+      },
+      {
+        "text": "Cortamos el pan, ponemos tomate y aceite y desayunamos juntos.",
+        "paragraph": 5,
+        "page": 1
+      },
+      {
+        "text": "Al final, Carmen tiene razón: una barra es poco.",
+        "paragraph": 5,
+        "page": 1
+      }
+    ],
+    "count": 18
+  },
+  {
+    "id": "story-a2-paquete",
+    "level": "A2",
+    "title": "El paquete del tercero",
+    "description": "Un encuentro en la escalera y un favor de ida y vuelta.",
+    "kind": "Relato original",
+    "author": "Un ratito",
+    "license": "MIT",
+    "segments": [
+      {
+        "text": "Ayer llegó un paquete mientras estaba trabajando en casa.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "No era para mí, sino para la vecina del tercero.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "El repartidor me preguntó si podía guardarlo y le dije que sí.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "Por la tarde subí a llevárselo.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "Llamé dos veces, pero nadie abrió.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "Cuando bajaba, me la encontré en la escalera con dos bolsas enormes.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "Le ayudé a subir la compra y le entregué la caja.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "—¡Menos mal!",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Es un regalo para mi padre.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Mañana es su cumpleaños.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "—Pues ha llegado a tiempo.",
+        "paragraph": 3,
+        "page": 1
+      },
+      {
+        "text": "—Gracias por guardarlo.",
+        "paragraph": 4,
+        "page": 1
+      },
+      {
+        "text": "¿Quieres unas mandarinas?",
+        "paragraph": 4,
+        "page": 1
+      },
+      {
+        "text": "He comprado demasiadas.",
+        "paragraph": 4,
+        "page": 1
+      },
+      {
+        "text": "Volví a casa con seis mandarinas y sin el paquete.",
+        "paragraph": 5,
+        "page": 1
+      },
+      {
+        "text": "Hasta entonces solo nos saludábamos en el ascensor.",
+        "paragraph": 5,
+        "page": 1
+      },
+      {
+        "text": "Ahora también sabemos cómo nos llamamos.",
+        "paragraph": 5,
+        "page": 1
+      }
+    ],
+    "count": 17
+  },
+  {
+    "id": "story-b1-bici",
+    "level": "B1",
+    "title": "La bicicleta que volvió",
+    "description": "Un objeto perdido y la costumbre de preguntar.",
+    "kind": "Relato original",
+    "author": "Un ratito",
+    "license": "MIT",
+    "segments": [
+      {
+        "text": "Cuando salí de la biblioteca, mi bicicleta no estaba donde la había dejado.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "Miré alrededor varias veces, como si pudiera aparecer por insistir.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "La había atado junto a la entrada, de eso estaba segura.",
+        "paragraph": 0,
+        "page": 1
+      },
+      {
+        "text": "Entré de nuevo para preguntar.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "El bibliotecario me explicó que esa mañana habían empezado unas obras en la acera.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "Habían movido los aparcabicis unos metros, hasta la otra esquina.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "Yo había visto las vallas, pero ni se me había ocurrido relacionarlas con la bicicleta.",
+        "paragraph": 1,
+        "page": 1
+      },
+      {
+        "text": "Allí estaba, con su cesta roja y el candado puesto.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Me dio tanta alegría que casi le pedí perdón.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Justo entonces pasó un señor y me preguntó si necesitaba ayuda.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "Le conté lo que había pasado y se echó a reír.",
+        "paragraph": 2,
+        "page": 1
+      },
+      {
+        "text": "—A veces encontramos las cosas en cuanto dejamos de buscarlas en el mismo sitio.",
+        "paragraph": 3,
+        "page": 1
+      },
+      {
+        "text": "Volví a casa pensando que, antes de imaginar lo peor, merece la pena hacer una pregunta.",
+        "paragraph": 4,
+        "page": 1
+      }
+    ],
+    "count": 13
+  }
+]

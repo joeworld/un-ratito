@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; media-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#fbf7dc">
   <title>Un ratito · Español cotidiano</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,6 +13,9 @@
   <script src="audio-loop.js" defer></script>
   <script src="dictionary.js" defer></script>
   <script src="desktop.js" defer></script>
+  <script src="stories.js" defer></script>
+  <script src="shadowing.js" defer></script>
+  <script src="study-help.js" defer></script>
   <script src="app.js" defer></script>
   <script src="dictionary-ui.js" defer></script>
 </head>
@@ -26,6 +29,7 @@
     <nav class="navigation" aria-label="Secciones de la nota">
       <button data-view="today" aria-current="page"><span class="nav-icon" aria-hidden="true">☀</span>Hoy</button>
       <button data-view="audio"><span class="nav-icon" aria-hidden="true">♫</span>Solo audio</button>
+      <button data-view="shadowing"><span class="nav-icon" aria-hidden="true">≋</span>Shadowing</button>
       <button data-view="library"><span class="nav-icon" aria-hidden="true">▤</span>Biblioteca</button>
       <button data-view="practice"><span class="nav-icon" aria-hidden="true">✎</span>Practicar</button>
       <button data-view="saved"><span class="nav-icon" aria-hidden="true">♡</span>Guardadas<span id="saved-count"></span></button>

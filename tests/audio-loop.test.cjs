@@ -66,3 +66,40 @@ test('Una interrupción externa pausa la secuencia sin reiniciarla',()=>{
 test('Las pausas son WAV PCM válidos de la duración solicitada',()=>{
   const wav=Buffer.from(silence(3).split(',')[1],'base64');assert.equal(wav.toString('ascii',0,4),'RIFF');assert.equal(wav.toString('ascii',8,12),'WAVE');assert.equal(wav.readUInt32LE(24),8000);assert.equal(wav.readUInt16LE(34),16);assert.equal(wav.readUInt32LE(40),3*8000*2);assert(wav.subarray(44).every(byte=>byte===0));
 });
+
+test('Lectura finita: recorre el documento una vez y termina en la última frase',()=>{
+  const {audio,p}=setup();p.start(items,{}, {repetitions:1,loop:false,gap:0,transition:0});
+  for(let index=0;index<items.length;index++){assert.equal(p.index,index);audio.end();}
+  assert.equal(p.status,'ended');assert.equal(p.index,4);audio.end();assert.equal(p.status,'ended');
+});
+test('Shadowing respeta las escuchas y el turno de repetición, incluido el último',()=>{
+  const {audio,p}=setup();p.start(items.slice(0,2),{}, {repetitions:2,loop:false,gap:8,transition:12});
+  for(let index=0;index<2;index++)for(let repetition=1;repetition<=2;repetition++){
+    assert.equal(p.index,index);assert.equal(p.repetition,repetition);audio.end();
+    assert.equal(audio.src,repetition===2?'pause:12':'pause:8');audio.end();
+  }
+  assert.equal(p.status,'ended');
+});
+test('Detener o pausar durante la preparación impide que empiece un audio tardío',async()=>{
+  const {audio,p}=setup();let finish;
+  const source=()=>new Promise(resolve=>{finish=resolve;});
+  p.start(items,{}, {source,loop:false});assert.equal(p.loading,true);p.pause();finish('late.wav');await Promise.resolve();
+  assert.equal(p.status,'paused');assert.equal(audio.paused,true);assert.notEqual(audio.src,'late.wav');
+  p.resume();finish('ready.wav');await Promise.resolve();assert.equal(audio.src,'ready.wav');assert.equal(audio.paused,false);
+  p.next();p.stop();finish('stopped.wav');await Promise.resolve();assert.equal(p.status,'idle');assert.equal(audio.src,'');
+});
+test('Reanuda una lectura en la frase y posición guardadas y puede repetirla',()=>{
+  const {audio,p}=setup();p.start(items,{}, {index:2,offset:1.2,repetitions:1,loop:false,gap:0,transition:0});
+  assert.equal(p.index,2);assert.equal(audio.currentTime,1.2);p.repeat();assert.equal(p.index,2);assert.equal(audio.currentTime,0);
+  p.pause();p.next();assert.equal(p.index,3);assert.equal(p.status,'paused');
+});
+test('Volver a las cinco diarias restaura su programa después de una lectura',()=>{
+  const {audio,p}=setup();p.start(items,{}, {repetitions:1,loop:false,gap:0,transition:0});p.stop();p.start(items);
+  assert.equal(p.program.repetitions,3);assert.equal(p.program.loop,true);audio.end();assert.equal(audio.src,'pause:2');
+});
+test('Reanuda desde el principio tras completar una lectura y aplica el marcador al cargar metadatos',()=>{
+  const {audio,p}=setup();p.start(items.slice(0,1),{}, {repetitions:1,loop:false,gap:0,transition:0});
+  audio.end();assert.equal(p.status,'ended');p.resume();assert.equal(p.status,'playing');assert.equal(p.index,0);
+  p.start(items,{}, {index:1,offset:2.4});audio.currentTime=0;audio.duration=3;audio.events.loadedmetadata();
+  assert.equal(audio.currentTime,2.4);p.next();audio.events.loadedmetadata();assert.equal(audio.currentTime,0);
+});

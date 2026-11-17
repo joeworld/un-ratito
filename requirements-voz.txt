@@ -1,2 +1,6 @@
 piper-tts==1.8.0
 vosk==0.3.45
+pypdf[crypto]==7.0.1
+
+# Clave opcional de Anthropic en el almacén seguro del sistema.
+keyring==25.7.0

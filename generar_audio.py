@@ -8,12 +8,13 @@ import tempfile
 import wave
 from pathlib import Path
 
-from piper import PiperVoice, SynthesisConfig
+from piper import PiperVoice
+from speech import synthesize
 
 ROOT = Path(__file__).resolve().parent
 
 
-def generate(originals=False, source=None):
+def generate(originals=False, source=None, output=None):
     if source:
         entries = json.loads(Path(source).read_text())
     elif originals:
@@ -21,7 +22,7 @@ def generate(originals=False, source=None):
         entries = original_entries()[1]
     else:
         entries = json.loads((ROOT/'catalogo.json').read_text())['entries']
-    output = ROOT/'web/audio'
+    output = Path(output) if output else ROOT/'web/audio'
     output.mkdir(exist_ok=True)
     manifest_path = output/'manifest.json'
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
@@ -33,12 +34,12 @@ def generate(originals=False, source=None):
         for index, entry in enumerate(entries):
             for speed, scale in [('natural',1.0), ('slow',1.35)]:
                 key = f'{entry["id"]}-{speed}'
-                digest = hashlib.sha256((voice_hash+'|'+entry['phrase']+'|'+str(scale)).encode()).hexdigest()
+                digest = hashlib.sha256((voice_hash+'|'+entry['phrase']+'|'+str(scale)+('|narration-v1' if entry.get('narration') else '')).encode()).hexdigest()
                 destination = output/f'{key}.ogg'
                 if destination.exists() and destination.stat().st_size>1000 and manifest.get(key,{}).get('hash')==digest:
                     continue
                 with wave.open(str(wav),'wb') as stream:
-                    voice.synthesize_wav(entry['phrase'],stream,syn_config=SynthesisConfig(length_scale=scale))
+                    synthesize(voice, entry['phrase'], stream, speed, entry.get('narration', False))
                 with wave.open(str(wav)) as stream:
                     duration = stream.getnframes()/stream.getframerate()
                     assert duration>0.15

@@ -1,9 +1,11 @@
 Un ratito · Español cotidiano
 
-Incluye 1.100 frases, audios naturales y lentos, diccionario en español y reconocimiento local de voz. No necesitas instalar Python ni descargar modelos por separado.
+Incluye 1.100 frases, audios naturales y lentos, diccionario en español, reconocimiento local de voz y Shadowing con tres lecturas iniciales. Puedes añadir PDF y Word (.docx) de hasta 100 MB y escucharlos con una voz local de España. No necesitas instalar Python ni descargar modelos por separado.
 
 Windows 10 (versión 1809 o posterior) o Windows 11, de 64 bits (Intel/AMD).
 
 La aplicación utiliza Microsoft Edge WebView2. Si falta este componente, el instalador lo descargará e instalará desde Microsoft; solo ese paso requiere internet. En equipos que ya tienen WebView2, la instalación puede hacerse sin conexión.
 
 El progreso se guarda solo en este ordenador. Las grabaciones se analizan localmente y se eliminan tras el análisis. La desinstalación conserva tu progreso.
+
+La ayuda opcional para estudiar utiliza Anthropic con tu propia clave, requiere internet y consume saldo de tu cuenta. Solo se utiliza al solicitarla; tus documentos y el aprendizaje local siguen disponibles sin conexión.

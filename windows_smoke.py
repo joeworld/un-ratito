@@ -49,6 +49,30 @@ SCRIPT = r"""
     transition.value='8';transition.dispatchEvent(new Event('input',{bubbles:true}));
     document.querySelector('#loop-stop').click();
     check(document.querySelector('#loop-next').disabled,'audio-detenido');
+    document.querySelector('[data-view="shadowing"]').click();
+    for(let attempt=0;attempt<100&&!document.querySelector('[data-story]');attempt++)await new Promise(resolve=>setTimeout(resolve,100));
+    check(document.querySelectorAll('[data-story]').length===3,'tres-lecturas');
+    check(!document.querySelector('[data-shadow="import"]').disabled,'importacion-disponible');
+    document.querySelector('[data-story]').click();
+    for(let attempt=0;attempt<100&&!document.querySelector('#shadow-mode');attempt++)await new Promise(resolve=>setTimeout(resolve,100));
+    const mode=document.querySelector('#shadow-mode');
+    check(!!mode,'abrir-lectura');
+    mode.value='listen';mode.dispatchEvent(new Event('change',{bubbles:true}));
+    check(document.querySelector('#shadow-position').textContent==='Párrafo 1 de 6','narracion-por-parrafos');
+    const storyAudio=new Audio(window.RATITO_STORIES[0].narration[0].audio.natural);
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('historia-audio-timeout')),10000);
+      storyAudio.onloadedmetadata=()=>{clearTimeout(timer);resolve();};
+      storyAudio.onerror=()=>{clearTimeout(timer);reject(new Error('historia-audio-no-compatible'));};
+      storyAudio.load();
+    });
+    check(storyAudio.duration>0,'audio-de-historias');
+    document.querySelector('[data-study-context]').click();
+    check(document.querySelector('#study-help').open,'abrir-ayuda');
+    document.querySelector('#study-close').click();
+    document.querySelector('[data-view="audio"]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 1 de 5','volver-a-diarias');
+    document.querySelector('#loop-stop').click();
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
     window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report,page:{url:location.href,ready:document.readyState,text:document.body?.innerText.slice(0,1200),scripts:[...document.scripts].map(s=>s.src)}}});
