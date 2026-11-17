@@ -67,7 +67,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.3.1'
+          $version = '0.3.2'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -123,6 +123,7 @@ jobs:
 
           Novedades de esta versión:
 
+          - **Sugerir pausas:** Claude propone descansos para el tramo que estás editando, sin cambiar palabras ni tus pausas. Puedes escuchar, ajustar o deshacer antes de guardar. Es opcional y requiere conexión y saldo de Anthropic.
           - **Texto y pausas:** edita tus lecturas por tramos, inserta descansos de 0,2 a 30 segundos y escucha una prueba antes de guardar. Las pausas también se respetan en Solo audio.
           - **Diccionario:** una sección propia para buscar y guardar palabras en favoritos, también desde las lecturas, sin conexión.
           - **Ayuda para aprender:** acceso directo a Claude con ejemplos, dudas de gramática y revisión de textos. Solo consulta al pulsar el botón.

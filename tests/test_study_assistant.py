@@ -70,6 +70,34 @@ class StudyTest(unittest.TestCase):
             with self.assertRaisesRegex(ShadowError,'conectar'):self.library.dispatch({'action':'study-organize','id':self.document['id']})
         self.assertEqual(self.library.get(self.document['id']),self.document)
 
+    def test_pause_suggestions_only_insert_markers_and_preserve_manual_breaks(self):
+        bodies=[]
+        def transport(body):
+            bodies.append(body)
+            return self.response({'pauses':[{'afterWord':0,'seconds':.5},{'afterWord':1,'seconds':1.5},{'afterWord':3,'seconds':1}]})
+        self.library.assistant.transport=transport
+        text='Echar humo [pausa 2s] tener actividad.\nOtra entrada.'
+        result=self.library.dispatch({'action':'study-pauses','text':text})
+        self.assertEqual(result,{'text':'Echar [pausa 0.5s] humo [pausa 2s] tener actividad.\nOtra entrada.','count':1})
+        self.assertEqual(self.library.get(self.document['id']),self.document)
+        self.assertNotIn('tools',bodies[0])
+        payload=json.loads(bodies[0]['messages'][0]['content'])
+        self.assertEqual(payload['protectedAfter'],[1,3])
+        self.assertEqual([w['text'] for w in payload['words']],['Echar','humo','tener','actividad.','Otra','entrada.'])
+
+    def test_invalid_or_offline_pause_suggestions_never_change_a_document(self):
+        for pauses in [[{'afterWord':500,'seconds':1}],[{'afterWord':True,'seconds':1}],[{'afterWord':0,'seconds':99}],[{'afterWord':0,'seconds':1},{'afterWord':0,'seconds':2}],None]:
+            self.library.assistant.transport=lambda body:self.response({'pauses':pauses})
+            with self.assertRaises(ShadowError):self.library.dispatch({'action':'study-pauses','text':'Hola mundo.'})
+            self.assertEqual(self.library.get(self.document['id']),self.document)
+        def offline(body):raise urllib.error.URLError('offline')
+        self.library.assistant.transport=offline
+        with self.assertRaisesRegex(ShadowError,'conectar'):self.library.dispatch({'action':'study-pauses','text':'Hola mundo.'})
+        self.assertEqual(self.library.get(self.document['id']),self.document)
+        with patch.object(self.library.assistant,'call') as network:
+            with self.assertRaises(StudyError):self.library.assistant.pauses('a'*20001)
+            network.assert_not_called()
+
     def test_key_uses_secure_store_or_session_and_errors_never_echo_secrets(self):
         assistant=Assistant()
         with patch('study_assistant.secure_store') as store:

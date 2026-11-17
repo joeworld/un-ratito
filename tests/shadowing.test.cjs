@@ -32,3 +32,13 @@ test('Un documento largo se edita en tramos acotados sin saltarse ninguna frase'
   assert.equal(end,segments.length);
   const current=section.editor.chunks[section.editor.page];assert(current.start<=9000&&current.end>9000);
 });
+
+test('Las pausas sugeridas son un borrador y no reemplazan cambios hechos durante la consulta',async()=>{
+  let resolve;const chunk={text:'Hola mundo.'},editor={chunks:[chunk],page:0};
+  const section={editor,suggesting:false,editSaving:false,captureEdit:()=>{},stopPreview:()=>{},editorMessage:()=>{},renderEditor:()=>{},request:()=>new Promise(r=>resolve=r),announce:()=>{},isVisible:()=>false};
+  const first=Section.prototype.suggestPauses.call(section);chunk.text='Mi cambio manual.';
+  resolve({text:'Hola [pausa 1s] mundo.',count:1});await first;
+  assert.equal(chunk.text,'Mi cambio manual.');assert.equal(section.suggesting,false);
+  const second=Section.prototype.suggestPauses.call(section);resolve({text:'Mi [pausa 1s] cambio manual.',count:1});await second;
+  assert.equal(chunk.beforeSuggestion,'Mi cambio manual.');assert.equal(chunk.text,'Mi [pausa 1s] cambio manual.');
+});

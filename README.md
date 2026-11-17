@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.3.1 añade edición de lecturas con pausas, un diccionario con palabras favoritas y una sección de ayuda para aprender con Claude. Conserva Shadowing, PDF y Word, y la narración local.
+La versión 0.3.2 añade edición de lecturas con pausas, un diccionario con palabras favoritas y una sección de ayuda para aprender con Claude. Conserva Shadowing, PDF y Word, y la narración local.
 
-Descarga **Un-ratito-0.3.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.3.2-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -163,6 +163,8 @@ Servirse un café [pausa 0,5s] poner café en la taza para beberlo.
 ```
 
 «Escuchar este tramo» reproduce una prueba sin cambiar la lectura guardada; si seleccionas texto, prueba solo esa selección. «Guardar cambios» actualiza el documento y su audio. Las lecturas largas se editan por tramos de hasta 40 frases; puedes cambiar de tramo antes de guardar. El marcador se ajusta si cambia el número de frases y vuelve al inicio del tramo si lo has editado. Las pausas indicadas prevalecen en lectura y Solo audio; en Shadowing se deja al menos el tiempo configurado para repetir. Todo funciona sin conexión. El texto importado queda conservado como copia en el documento local (`importedText`).
+
+**Sugerir pausas.** El botón del editor pide a Claude descansos naturales para el tramo actual (hasta 20.000 caracteres y 3.000 palabras). Solo se envía ese tramo, al pulsar el botón; necesita conexión, tu clave y saldo de Anthropic. La respuesta contiene posiciones y duraciones, nunca texto de reemplazo: la aplicación inserta las marcas localmente, sin cambiar las palabras ni tus pausas existentes. Puedes escuchar, retocar o deshacer la sugerencia antes de guardar. Si no hay conexión o falla la consulta, el texto permanece igual y el editor manual sigue disponible.
 
 **Diccionario y favoritos.** En «Diccionario» puedes buscar palabras y expresiones y guardarlas en «Mis palabras». El mismo botón aparece al seleccionar una palabra durante la lectura. Se guardan hasta 2.000 palabras, junto al resto de tu progreso; las frases guardadas siguen teniendo su propia sección.
 

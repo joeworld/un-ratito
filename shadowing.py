@@ -609,6 +609,9 @@ class Library:
         action = message.get('action')
         if isinstance(action, str) and action.startswith('study-'):
             try:
+                if action == 'study-pauses':
+                    edited_segments(message.get('text'))
+                    return self.assistant.pauses(message.get('text'))
                 if action == 'study-source': return self.assistant.open_source(message.get('url'))
                 if action == 'study-status': return self.assistant.status()
                 if action == 'study-key': return self.assistant.configure(message.get('key'), message.get('remember') is True)
