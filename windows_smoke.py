@@ -50,7 +50,7 @@ SCRIPT = r"""
     document.querySelector('#loop-stop').click();
     check(document.querySelector('#loop-next').disabled,'audio-detenido');
     document.querySelector('[data-view="shadowing"]').click();
-    for(let attempt=0;attempt<100&&!document.querySelector('[data-story]');attempt++)await new Promise(resolve=>setTimeout(resolve,100));
+    for(let attempt=0;attempt<100&&(!document.querySelector('[data-shadow="import"]')||document.querySelector('[data-shadow="import"]').disabled);attempt++)await new Promise(resolve=>setTimeout(resolve,100));
     check(document.querySelectorAll('[data-story]').length===3,'tres-lecturas');
     check(!document.querySelector('[data-shadow="import"]').disabled,'importacion-disponible');
     document.querySelector('[data-story]').click();
