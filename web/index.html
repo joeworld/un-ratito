@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="core.js" defer></script>
+  <script src="audio-loop.js" defer></script>
   <script src="dictionary.js" defer></script>
   <script src="desktop.js" defer></script>
   <script src="app.js" defer></script>
@@ -21,8 +22,10 @@
     <div id="save-error" class="error-bar" role="alert" hidden>No se han guardado los últimos cambios. <button id="retry-save">Reintentar</button></div>
     <div id="initial-warning" class="error-bar" role="alert" hidden></div>
     <main id="main" tabindex="-1"></main>
+    <aside id="audio-mini" class="audio-mini" aria-label="Reproducción en curso" hidden></aside>
     <nav class="navigation" aria-label="Secciones de la nota">
       <button data-view="today" aria-current="page"><span class="nav-icon" aria-hidden="true">☀</span>Hoy</button>
+      <button data-view="audio"><span class="nav-icon" aria-hidden="true">♫</span>Solo audio</button>
       <button data-view="library"><span class="nav-icon" aria-hidden="true">▤</span>Biblioteca</button>
       <button data-view="practice"><span class="nav-icon" aria-hidden="true">✎</span>Practicar</button>
       <button data-view="saved"><span class="nav-icon" aria-hidden="true">♡</span>Guardadas<span id="saved-count"></span></button>
@@ -34,9 +37,9 @@
       <div class="sheet-bar"><span class="eyebrow">UN RATITO</span><button class="icon-button" data-close="about" aria-label="Cerrar información">×</button></div>
       <h2 id="about-title">El español se vive.<br>Un poquito cada día.</h2>
       <p>Elige tu nivel, escucha cinco frases cada día y descubre cómo usarlas. Ponlas a prueba en una situación o escucha y escribe sin mirar el texto.</p>
-      <div class="about-block"><h3>A tu ritmo</h3><p>Las frases cambian con la fecha de tu ordenador. Cada nivel tiene su propio recorrido, que vuelve a empezar al agotar sus frases. La biblioteca conserva las 500 originales y añade 300 de C1 y 300 de C2.</p></div>
+      <div class="about-block"><h3>Escuchar mientras haces otras cosas</h3><p>Solo audio repite tres veces cada una de las cinco frases de hoy y vuelve a empezar. Ajusta la velocidad y las pausas; puedes minimizar la ventana y seguir escuchando.</p><h3>El espacio que prefieras</h3><p>Ampliar aprovecha una pantalla grande. Compacta recupera tu pequeña nota. Recordamos tu elección y los ajustes de audio.</p></div><div class="about-block"><h3>A tu ritmo</h3><p>Las frases cambian con la fecha de tu ordenador. Cada nivel tiene su propio recorrido, que vuelve a empezar al agotar sus frases. La biblioteca conserva las 500 originales y añade 300 de C1 y 300 de C2.</p></div>
       <div class="about-block"><h3>Palabras de todos los días</h3><p>Una selección propia de expresiones habituales en España, con explicaciones y ejemplos originales. No es una clasificación estadística de las 500 más frecuentes.</p><p>Los niveles A1–C2 son orientaciones didácticas sobre estructuras y matices, no una certificación. C2 es el nivel superior de esta escala. «Formal», «Informal» y «Formal e informal» te ayudan a elegir según la situación.</p></div>
-      <div class="about-block"><h3>La pronunciación</h3><p>Voz neuronal peninsular local: natural, lenta y repetible. Es una voz sintética, no una grabación de un actor. La transcripción fonética es orientativa; ˈ señala el acento principal: la siguiente vocal es tónica.</p><p>El micrófono se activa al pulsar «Grabar» y se detiene a los 30 segundos. Vosk reconoce palabras sin conexión. Su resultado ayuda a comparar lo dicho, pero no mide con precisión el acento ni sustituye una corrección humana.</p></div><div class="about-block"><h3>Tu pequeña nota</h3><p id="storage-description">Tus frases guardadas y tu progreso se quedan en este ordenador. No hace falta conexión.</p><p>«Ya la entiendo» es una marca personal. Puedes quitarla en cualquier momento.</p></div>
+      <div class="about-block"><h3>La pronunciación</h3><p>Audios en español de España, a ritmo natural o despacio. Son una voz sintética preparada para esta colección. La transcripción fonética es orientativa; ˈ señala el acento principal: la siguiente vocal es tónica.</p><p>El micrófono se activa al pulsar «Grabar» y se detiene a los 30 segundos. La comparación de palabras funciona sin conexión. Te ayuda a practicar, pero no puntúa tu acento ni sustituye una corrección humana.</p></div><div class="about-block"><h3>Tu pequeña nota</h3><p id="storage-description">Tus frases guardadas y tu progreso se quedan en este ordenador. No hace falta conexión.</p><p>«Ya la entiendo» es una marca personal. Puedes quitarla en cualquier momento.</p></div>
       <div class="about-block"><h3>Primero, en español</h3><p>El inglés está oculto. Si lo necesitas, pulsa «Ver significado en inglés» dentro de una frase. Solo se muestra para esa consulta.</p><h3>Un diccionario a mano</h3><p>Selecciona una palabra en una frase o explicación para ver su significado en español. También puedes abrir «Diccionario» y escribirla. Todo funciona sin conexión.</p><p>Definiciones de los autores de Wikcionario en español, extraídas por Kaikki y adaptadas a este formato. CC BY-SA 4.0. Incluye acepciones regionales con sus etiquetas. Procedencia y licencia en README y web/dictionary/LICENSE.txt.</p></div><div class="about-block reference"><h3>Referencias generales</h3><p>Plan curricular del Instituto Cervantes y presentación del CORPES XXI de la RAE. Referencias y detalles en el archivo README de la aplicación.</p></div>
       <button class="primary full-width" data-close="about">Volver a mi nota</button>
     </div>

@@ -1,11 +1,22 @@
 """Estado local pequeño, validado y guardado mediante sustitución atómica."""
 import datetime
 import json
+import math
 import os
 import sys
 import tempfile
 import time
 from pathlib import Path
+
+
+def clean_audio_settings(value):
+    source = value if isinstance(value, dict) else {}
+    def seconds(key, low, high, default):
+        value = source.get(key)
+        return max(low, min(high, math.floor(value + .5))) if type(value) in (int, float) and math.isfinite(value) else default
+    pause = seconds('pause', 1, 10, 2)
+    return {'speed': source.get('speed') if source.get('speed') in ('slow', 'natural', 'fast') else 'natural',
+            'pause': pause, 'transition': max(pause + 1, seconds('transition', 2, 30, 5))}
 
 
 def clean_state(value):
@@ -27,7 +38,9 @@ def clean_state(value):
     result = {'version': 2, 'startDate': date, 'saved': ids('saved'), 'learned': ids('learned'),
               'pinned': source.get('pinned', True) is not False,
               'level': source.get('level', '') if source.get('level', '') in ('', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2') else '',
-              'showEnglish': source.get('showEnglish', False) is True}
+              'showEnglish': source.get('showEnglish', False) is True,
+              'viewMode': 'expanded' if source.get('viewMode') == 'expanded' else 'compact',
+              'audioSettings': clean_audio_settings(source.get('audioSettings'))}
     geometry = source.get('window')
     if isinstance(geometry, dict):
         limits = {'width': (360, 1200), 'height': (520, 1600), 'x': (-20000, 20000), 'y': (-20000, 20000)}

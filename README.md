@@ -63,6 +63,7 @@ La chincheta de la barra superior mantiene la nota sobre las demás ventanas. Ar
 ## Aprender
 
 - **Hoy:** cinco expresiones diarias del nivel elegido. «Todos» mezcla la colección. Pulsa una para explorarla.
+- **Solo audio:** las cinco de hoy, tres veces cada una y en bucle.
 - **Biblioteca:** 1100 frases, búsqueda en español e inglés, filtro por nivel y tema y páginas de 20.
 - **Practicar:** inventa una respuesta a una situación y compárala con un modelo; o escucha una frase sin verla, escríbela y compruébala.
 - **Guardadas:** tus favoritas para volver a ellas. «Ya la entiendo» es una marca personal reversible.
@@ -70,6 +71,22 @@ La chincheta de la barra superior mantiene la nota sobre las demás ventanas. Ar
 Cada frase tiene tres apartados: **Entender**, con explicación sencilla, significado en inglés y conversación; **Pronunciar**, con fonética y práctica oral; y **Usarla**, con estructura, matiz y, cuando procede, una alternativa. El inglés está **oculto por defecto**: pulsa «Ver significado en inglés» únicamente cuando lo necesites. Puedes ocultarlo de nuevo; al abrir otra frase vuelve a estar oculto, aunque antes hubieras activado la antigua preferencia global.
 
 Las cinco frases se mantienen durante todo el día según la fecha local y cambian al día siguiente, aunque la ventana siga abierta. Cada nivel recorre su colección antes de volver al principio. Al completar un nivel cuyo número de frases no es múltiplo de cinco, la siguiente selección continúa desde el inicio. Con «Todos», el ciclo dura 220 días; C1 y C2 tienen ciclos de 60 días cada uno. Cambiar de nivel no elimina el progreso.
+
+## Solo audio
+
+Pulsa **Solo audio** desde Hoy o la navegación: comienza a reproducir las cinco frases del día y nivel elegido. Cada frase suena **tres veces**; hay una pausa entre repeticiones y otra más larga antes de la siguiente. Al terminar las cinco, vuelve a la primera sin límite de vueltas.
+
+**Pausar/Reanudar** conserva el punto de la frase o de la pausa. **Siguiente** pasa a otra frase y reinicia sus tres repeticiones; si habías pausado, sigue en pausa. **Detener** termina la sesión. La pantalla indica frase, repetición y vuelta; un reproductor pequeño permite controlar la escucha al consultar otras secciones.
+
+En **Ajustar la escucha** puedes elegir **Despacio**, **Natural** o **Un poco más rápido (1,15×)**, una pausa de 1–10 segundos entre repeticiones y otra de hasta 30 segundos entre frases, siempre más larga. Por defecto son 2 y 5 segundos. Se reutilizan los audios ya incluidos: Despacio usa la grabación lenta existente. La selección del archivo lento y la duración de las pausas se aplican a partir de la siguiente repetición o pausa. Los ajustes se guardan, pero abrir la aplicación nunca inicia sonido por sorpresa.
+
+Cambiar de nivel o de día actualiza las cinco frases y comienza un ciclo nuevo, conservando si habías pausado. Escuchar una frase por separado, reproducir tu grabación o abrir el micrófono pone Solo audio en pausa para que no se mezclen sonidos. Puedes reanudarlo después.
+
+La reproducción continúa al cambiar de sección, pestaña o aplicación, o al minimizar la ventana. Las pausas usan segmentos de audio silencioso y el evento `ended`, sin temporizadores encadenados; se aprovechan los controles multimedia del sistema mediante Media Session cuando están disponibles. Mantén la aplicación abierta y el ordenador despierto. La suspensión del dispositivo, el cierre de la pestaña y las restricciones de batería de algunos móviles pueden interrumpirla; no se promete reproducción en esas condiciones. Véanse [los controles multimedia del navegador](https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API) y [las restricciones de temporizadores en segundo plano de Chromium](https://developer.chrome.com/blog/timer-throttling-in-chrome-88).
+
+## Vista compacta y ampliada
+
+**Ampliar**, en la parte superior de cada pantalla, aprovecha el espacio de un ordenador o tableta: biblioteca en columnas, explicación más ancha, escucha y lista de frases en paralelo, y navegación lateral en monitores grandes. **Compacta** recupera la nota centrada. En pantallas pequeñas, ambas opciones se adaptan a una columna sin desbordar el contenido. La elección se conserva al volver a abrir la aplicación, también en Linux y Windows.
 
 ## Diccionario en español
 
@@ -142,6 +159,7 @@ El código propio conserva la [licencia MIT del repositorio](LICENSE), de Joseph
 - `generar_contenido.py`: valida el conjunto y produce `catalogo.json` y `web/data.js`, con fonética y rutas de audio.
 - `generar_audio.py`: genera las dos velocidades; el manifiesto evita regenerar audios cuyo texto, modelo y velocidad no han cambiado.
 - `app.py`, `storage.py`: ventana y persistencia; `recording.py`, `pronunciation.py`: captura y análisis local.
+- `web/audio-loop.js`: reproducción diaria, pausas y controles multimedia; pruebas en `tests/audio-loop.test.cjs`.
 - `web/`: interfaz compartida sin dependencias de red; `desktop.js` conecta con Windows conservando la política CSP sin `eval`.
 - `app_windows.py`, `recording_windows.py`: ventana WebView2, persistencia y captura con PortAudio.
 - `packaging/`, `requirements-windows.txt`, `.github/workflows/windows.yml`: ejecutable, instalador y compilación automática para Windows.

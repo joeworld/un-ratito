@@ -55,6 +55,64 @@
     const pool=core.rotation(data,state.level);
     return pool[(core.ordinal(date)+practiceIndex)%pool.length];
   };
+  function viewControl(){
+    const expanded=state.viewMode==='expanded';
+    return `<button class="view-toggle" data-action="toggle-view" aria-pressed="${expanded}" title="${expanded?'Cambiar a vista compacta':'Cambiar a vista ampliada'}"><span aria-hidden="true">${expanded?'↔':'↔'}</span> ${expanded?'Compacta':'Ampliar'}</button>`;
+  }
+  function applyView(){document.documentElement.dataset.view=state.viewMode;}
+  const loop=new window.RatitoAudio.Player({audio:new Audio(),onChange:updateAudioUI,beforePlay:stopMedia,
+    mediaSession:navigator.mediaSession,metadata:window.MediaMetadata});
+  loop.configure(state.audioSettings);
+  function audioLabel(snapshot){
+    if(snapshot.status==='idle')return 'Escucha las cinco de hoy';
+    if(snapshot.status==='paused')return 'En pausa';
+    if(snapshot.status==='error')return snapshot.error;
+    return snapshot.phase==='gap'?(snapshot.repetition===3?'Una pausa antes de la siguiente':'Tu turno: repítela si te apetece'):'Escuchando';
+  }
+  function audioButton(snapshot){return snapshot.status==='playing'?'Pausar':snapshot.status==='paused'?'Reanudar':snapshot.status==='error'?'Reintentar':'Reproducir';}
+  function renderAudio(){
+    const items=daily(),settings=state.audioSettings;
+    main.innerHTML=`<section class="audio-page"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><p class="collection-count">Cinco frases. Tres escuchas. A tu ritmo.</p>${levelControl()}<div class="audio-layout"><div class="listening-room"><div class="audio-kicker"><span id="audio-position"></span><span id="audio-cycle"></span></div><h2 id="audio-phrase" tabindex="-1"></h2><p id="audio-topic" class="audio-topic"></p><div id="audio-repetitions" class="repeat-dots" aria-label="Repeticiones"></div><p id="audio-loop-status" class="loop-status" role="status"></p><div class="loop-controls"><button class="primary" data-loop="toggle" id="loop-toggle">Reproducir</button><button class="secondary" data-loop="next" id="loop-next" aria-label="Pasar a la siguiente frase">Siguiente →</button><button class="text-button" data-loop="stop" id="loop-stop">Detener</button></div><div id="cycle-progress" class="cycle-progress" aria-label="Progreso del ciclo"></div><button class="audio-explore text-button" data-action="audio-detail">Entender esta frase</button></div><aside class="audio-side"><h2 class="section-label">LAS CINCO DE HOY</h2><ol class="audio-queue">${items.map((entry,index)=>`<li data-queue-index="${index}"><span class="queue-number">${String(index+1).padStart(2,'0')}</span><span>${escape(entry.phrase)}</span></li>`).join('')}</ol><details class="audio-settings"><summary>Ajustar la escucha</summary><div class="settings-fields"><label>Velocidad<select id="loop-speed"><option value="slow" ${settings.speed==='slow'?'selected':''}>Despacio</option><option value="natural" ${settings.speed==='natural'?'selected':''}>Natural</option><option value="fast" ${settings.speed==='fast'?'selected':''}>Un poco más rápido · 1,15×</option></select></label><label>Entre repeticiones<span class="seconds-input"><input id="loop-pause" type="number" min="1" max="10" step="1" value="${settings.pause}" inputmode="numeric"><span>segundos</span></span></label><label>Entre frases<span class="seconds-input"><input id="loop-transition" type="number" min="${settings.pause+1}" max="30" step="1" value="${settings.transition}" inputmode="numeric"><span>segundos</span></span></label></div><p class="tiny-note">Cada frase se escucha tres veces. Al terminar las cinco, el ciclo vuelve a empezar.</p></details><details class="background-help"><summary>Escuchar en segundo plano</summary><p>Puedes cambiar de ventana o minimizar Un ratito. Mantén la aplicación abierta y el ordenador despierto. En el móvil, la reproducción con la pantalla bloqueada depende del navegador y del ahorro de batería.</p></details></aside></div></section>`;
+    updateAudioUI(loop.snapshot());
+  }
+  function updateAudioUI(snapshot){
+    const entry=snapshot.entry||daily()[0],index=snapshot.status==='idle'?0:snapshot.index;
+    if(view==='audio'&&$('#audio-phrase')){
+      $('#audio-position').textContent=`Frase ${index+1} de 5`;
+      $('#audio-cycle').textContent=`Vuelta ${snapshot.cycle}`;
+      $('#audio-phrase').textContent=entry.phrase;
+      $('#audio-topic').textContent=`${entry.level} · ${categories.get(entry.category).name}`;
+      $('#audio-repetitions').innerHTML=`<span>Repetición ${snapshot.repetition} de 3</span><div aria-hidden="true">${[1,2,3].map(i=>`<i class="${i===snapshot.repetition?'current':i<snapshot.repetition?'complete':''}"></i>`).join('')}</div>`;
+      $('#audio-loop-status').textContent=audioLabel(snapshot);
+      $('#audio-loop-status').classList.toggle('has-error',snapshot.status==='error');
+      $('#loop-toggle').textContent=audioButton(snapshot);
+      $('#loop-toggle').setAttribute('aria-label',`${audioButton(snapshot)} Solo audio`);
+      $('#loop-next').disabled=!loop.active;$('#loop-stop').disabled=!loop.active;
+      $('#cycle-progress').innerHTML=Array.from({length:5},(_,i)=>`<span class="${i===index?'current':i<index?'complete':''}" aria-label="Frase ${i+1}${i===index?', actual':''}"></span>`).join('');
+      document.querySelectorAll('[data-queue-index]').forEach(item=>{if(Number(item.dataset.queueIndex)===index)item.setAttribute('aria-current','true');else item.removeAttribute('aria-current');});
+    }
+    const mini=$('#audio-mini');mini.hidden=!loop.active||view==='audio';
+    if(!mini.hidden){
+      if(!mini.firstElementChild)mini.innerHTML='<button class="mini-title" data-action="open-audio"><span></span><strong></strong></button><button data-loop="toggle"></button><button data-loop="next" aria-label="Siguiente frase" title="Siguiente frase">→</button><button data-loop="stop" aria-label="Detener Solo audio" title="Detener">■</button>';
+      mini.querySelector('.mini-title span').textContent=`SOLO AUDIO · ${snapshot.index+1}/5 · ${snapshot.repetition}/3`;
+      mini.querySelector('.mini-title strong').textContent=entry.phrase;
+      const toggle=mini.querySelector('[data-loop="toggle"]');
+      toggle.textContent=snapshot.status==='playing'?'Ⅱ':'▶';toggle.setAttribute('aria-label',`${audioButton(snapshot)} Solo audio`);toggle.title=audioButton(snapshot);
+    }
+  }
+  function openAudio(start=true){
+    stopMedia();view='audio';render();main.scrollTop=0;
+    if(start&&!loop.active)loop.start(daily(),state.audioSettings);
+  }
+  function audioCommand(command){
+    if(command==='stop')loop.stop();
+    else if(command==='next')loop.next();
+    else if(loop.status==='playing')loop.pause();
+    else if(loop.active)loop.resume();
+    else loop.start(daily(),state.audioSettings);
+  }
+  function refreshAudio(){loop.replace(daily());if(view==='audio')renderAudio();}
+
   function phraseRow(entry,index){
     const learned=state.learned.includes(entry.id);
     return `<li><button class="phrase-button ${learned?'is-learned':''}" data-phrase="${entry.id}" aria-label="${escape(entry.phrase)}${learned?' · Ya la entiendo':''}"><span class="phrase-number" aria-hidden="true">${String(index).padStart(2,'0')}</span><span class="phrase-copy"><span class="phrase-text">${escape(entry.phrase)}</span><span class="phrase-topic"><b class="inline-level">${entry.level}</b> ${escape(categories.get(entry.category).name)}${state.saved.includes(entry.id)?' · Guardada':''}</span></span><span class="phrase-arrow" aria-hidden="true">${learned?'✓':'›'}</span></button></li>`;
@@ -62,12 +120,12 @@
   function renderHome(){
     const items=daily(),known=items.filter(e=>state.learned.includes(e.id)).length;
     const formatted=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'short'}).format(new Date());
-    main.innerHTML=`<section class="home"><div class="topline"><span class="eyebrow">ESPAÑOL DE AQUÍ</span><button class="icon-button info-button" id="show-about" aria-label="Cómo funciona Un ratito">i</button></div><div class="intro"><div><h1>Un ratito, cada día.</h1><p class="subheading">Escúchalo. Entiéndelo. Hazlo tuyo.</p></div><span class="small-sun" aria-hidden="true">☀</span></div>${levelControl()}<div class="today-label"><time datetime="${date}">${escape(formatted)}</time><span class="day-badge">5 frases para hoy</span></div><ol class="daily-list">${items.map((e,i)=>phraseRow(e,i+1)).join('')}</ol><div class="progress-area"><div class="progress-top"><span>${known===items.length?'Un poquito más tuyas.':`${known} de ${items.length} · ya las entiendo`}</span><div class="progress-dots" aria-hidden="true">${items.map(e=>`<span class="${state.learned.includes(e.id)?'done':''}"></span>`).join('')}</div></div><p class="little-note">Toca una frase para explorarla y escucharla.</p></div></section>`;
+    main.innerHTML=`<section class="home"><div class="topline"><span class="eyebrow">ESPAÑOL DE AQUÍ</span><div class="top-actions">${viewControl()}<button class="icon-button info-button" id="show-about" aria-label="Acerca de Un ratito">i</button></div></div><div class="intro"><div><h1>Un ratito, cada día.</h1><p class="subheading">Escúchalo. Entiéndelo. Hazlo tuyo.</p></div></div>${levelControl()}<button class="listen-daily" data-action="start-daily"><span>▶ &nbsp;Solo audio</span><span>Las cinco de hoy →</span></button><div class="daily-column"><div class="today-label"><time datetime="${date}">${escape(formatted)}</time><span class="day-badge">5 frases para hoy</span></div><ol class="daily-list">${items.map((e,i)=>phraseRow(e,i+1)).join('')}</ol></div><div class="progress-area"><div class="progress-top"><span>${known===items.length?'Un poquito más tuyas.':`${known} de ${items.length} · ya las entiendo`}</span><div class="progress-dots" aria-hidden="true">${items.map(e=>`<span class="${state.learned.includes(e.id)?'done':''}"></span>`).join('')}</div></div><p class="little-note">Toca una frase para explorarla y escucharla.</p></div></section>`;
   }
   function filtered(){return core.filter(data.entries,{query,category,level:state.level,saved:view==='saved'?state.saved:null});}
   function renderLibrary(){
     const saved=view==='saved';
-    main.innerHTML=`<section class="library"><div class="page-header"><h1>${saved?'Para volver.':'La biblioteca.'}</h1><span class="nav-icon" aria-hidden="true">${saved?'♡':'▤'}</span></div><p class="collection-count">${saved?'Las frases que quieres tener cerca.':`${data.entries.length.toLocaleString('es-ES')} expresiones. De A1 a C2.`}</p>${levelControl()}<div class="library-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Una frase, palabra o matiz…" aria-label="Buscar expresiones" autocomplete="off" value="${escape(query)}"></label><select id="category" aria-label="Filtrar por tema"><option value="">Todos los temas</option>${data.categories.map(c=>`<option value="${c.id}" ${c.id===category?'selected':''}>${escape(c.name)}</option>`).join('')}</select></div><div id="results"></div></section>`;
+    main.innerHTML=`<section class="library"><div class="page-header"><h1>${saved?'Para volver.':'La biblioteca.'}</h1>${viewControl()}</div><p class="collection-count">${saved?'Las frases que quieres tener cerca.':`${data.entries.length.toLocaleString('es-ES')} expresiones. De A1 a C2.`}</p>${levelControl()}<div class="library-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Una frase, palabra o matiz…" aria-label="Buscar expresiones" autocomplete="off" value="${escape(query)}"></label><select id="category" aria-label="Filtrar por tema"><option value="">Todos los temas</option>${data.categories.map(c=>`<option value="${c.id}" ${c.id===category?'selected':''}>${escape(c.name)}</option>`).join('')}</select></div><div id="results"></div></section>`;
     renderResults();
   }
   function renderResults(){
@@ -80,7 +138,7 @@
   }
   function renderPractice(){
     const entry=practiceEntry();
-    main.innerHTML=`<section class="library practice-page"><div class="page-header"><h1>Ahora, tú.</h1><span class="nav-icon" aria-hidden="true">✎</span></div><p class="collection-count">De reconocer una frase a saber usarla.</p>${levelControl()}<div class="segmented" aria-label="Tipo de práctica"><button data-practice-mode="context" aria-pressed="${practiceMode==='context'}">En contexto</button><button data-practice-mode="listen" aria-pressed="${practiceMode==='listen'}">Escucha y escribe</button></div><article class="practice-card"><div class="eyebrow">${entry.level} · ${escape(categories.get(entry.category).name)}</div><h2>${practiceMode==='context'?'¿Cómo lo dirías?':'Afina el oído.'}</h2>${practiceMode==='context'?`<p class="practice-situation">${escape(entry.usage)}</p><p class="context-hint">Intención: ${escape(entry.meaning)}</p>`:'<p class="practice-situation">Escucha la frase sin mirar el texto. Después escribe lo que has entendido.</p><div class="audio-buttons"><button class="primary" data-practice-audio="natural">▶ Escuchar</button><button class="secondary" data-practice-audio="slow">Despacio</button></div><p id="listen-status" class="audio-status" role="status">Voz neuronal de España · sin conexión</p>'}<label class="answer-label" for="practice-answer">${practiceMode==='context'?'Tu propuesta':'Lo que has oído'}</label><textarea id="practice-answer" rows="3" placeholder="Escribe aquí…">${escape(practiceAnswer)}</textarea><button class="primary full-width" data-action="reveal-practice">${practiceMode==='context'?'Ver una opción natural':'Comprobar lo que he oído'}</button><div id="practice-result" ${practiceRevealed?'':'hidden'}></div></article><button class="text-button full-width" data-action="next-practice">Probar con otra frase →</button></section>`;
+    main.innerHTML=`<section class="library practice-page"><div class="page-header"><h1>Ahora, tú.</h1>${viewControl()}</div><p class="collection-count">De reconocer una frase a saber usarla.</p>${levelControl()}<div class="segmented" aria-label="Tipo de práctica"><button data-practice-mode="context" aria-pressed="${practiceMode==='context'}">En contexto</button><button data-practice-mode="listen" aria-pressed="${practiceMode==='listen'}">Escucha y escribe</button></div><article class="practice-card"><div class="eyebrow">${entry.level} · ${escape(categories.get(entry.category).name)}</div><h2>${practiceMode==='context'?'¿Cómo lo dirías?':'Afina el oído.'}</h2>${practiceMode==='context'?`<p class="practice-situation">${escape(entry.usage)}</p><p class="context-hint">Intención: ${escape(entry.meaning)}</p>`:'<p class="practice-situation">Escucha la frase sin mirar el texto. Después escribe lo que has entendido.</p><div class="audio-buttons"><button class="primary" data-practice-audio="natural">▶ Escuchar</button><button class="secondary" data-practice-audio="slow">Despacio</button></div><p id="listen-status" class="audio-status" role="status"></p>'}<label class="answer-label" for="practice-answer">${practiceMode==='context'?'Tu propuesta':'Lo que has oído'}</label><textarea id="practice-answer" rows="3" placeholder="Escribe aquí…">${escape(practiceAnswer)}</textarea><button class="primary full-width" data-action="reveal-practice">${practiceMode==='context'?'Ver una opción natural':'Comprobar lo que he oído'}</button><div id="practice-result" ${practiceRevealed?'':'hidden'}></div></article><button class="text-button full-width" data-action="next-practice">Probar con otra frase →</button></section>`;
     if(practiceRevealed)renderPracticeAnswer();
   }
   function renderPracticeAnswer(){
@@ -89,27 +147,27 @@
     let comparison='Puede haber varias respuestas válidas. Compara la intención y el registro de tu propuesta.';
     if(practiceMode==='listen'){
       const check=core.compareWords(entry.phrase,practiceAnswer);
-      comparison=check.exact?'Has reconocido todas las palabras. Repítela ahora imitando el ritmo.':`Compara tu respuesta con la frase y vuelve a escuchar los grupos que te hayan costado. Se ignoran tildes y puntuación en esta comprobación.`;
+      comparison=check.exact?'Has reconocido todas las palabras. Repítela ahora imitando el ritmo.':`Compara tu respuesta con la frase y vuelve a escuchar los grupos que te hayan costado. No hace falta acertar las tildes ni la puntuación.`;
     }
     result.hidden=false;
     result.innerHTML=`<h3>Una forma de decirlo</h3><p class="practice-solution">${escape(entry.phrase)}</p><p>${escape(comparison)}</p>${entry.nuance?`<p class="practice-nuance">${escape(entry.nuance)}</p>`:''}<button class="secondary full-width" data-action="practice-detail">Explorar y practicar en voz alta</button>`;
   }
   function render(){
     const scroll=main.scrollTop;
-    if(view==='today')renderHome();else if(view==='practice')renderPractice();else renderLibrary();
+    if(view==='today')renderHome();else if(view==='audio')renderAudio();else if(view==='practice')renderPractice();else renderLibrary();
     document.querySelectorAll('[data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
-    $('#saved-count').textContent=state.saved.length||'';main.scrollTop=scroll;
+    $('#saved-count').textContent=state.saved.length||'';main.scrollTop=scroll;updateAudioUI(loop.snapshot());
   }
-  function changeView(next){stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
+  function changeView(next){if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
   function detailPanel(entry){
     if(detailTab==='understand')return `<p class="meaning">${escape(entry.meaning)}</p><button class="english-reveal" id="reveal-english" aria-expanded="${englishRevealed}" aria-controls="phrase-english">${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span></button><div id="phrase-english" class="english-translation" ${englishRevealed?'':'hidden'}><span class="section-label">SIGNIFICADO EN INGLÉS</span><p lang="en">${escape(entry.english)}</p></div><section class="usage-section"><h3>Cuándo y cómo usarla</h3><p>${escape(entry.usage)}</p></section><section class="conversation" aria-label="Ejemplo de conversación"><h3>En una conversación</h3>${entry.dialogue.map(line=>`<p>${escape(line)}</p>`).join('')}</section>`;
     if(detailTab==='use')return `<section class="usage-section"><span class="section-label">EN QUÉ FIJARTE</span><h3 class="focus-title">${escape(entry.focus)}</h3><p>${escape(entry.nuance||entry.usage)}</p></section>${entry.alternative?`<section class="alternative"><h3>Otra forma de decirlo</h3><p class="alternative-phrase">${escape(entry.alternative)}</p><p class="tiny-note">Elige la versión que encaje con la confianza y la situación.</p></section>`:''}<section class="transfer-exercise"><h3>Llévala a tu vida</h3><p>Piensa en una situación parecida de tu casa, tu trabajo o tus amigos. Di la frase adaptándola a esa situación.</p><button class="secondary full-width" data-detail-tab="pronounce">Ensayarla en voz alta →</button></section>`;
-    return `<section class="phonetics"><span class="section-label">TRANSCRIPCIÓN FONÉTICA ORIENTATIVA</span><p class="ipa" lang="es">[${escape(entry.ipa)}]</p><p class="tiny-note">ˈ señala el acento principal: la siguiente vocal es tónica. ˌ indica un apoyo secundario. Guía automática de pronunciación peninsular, con variaciones según la persona y el contexto.</p><details><summary>Cómo leer los signos</summary><p class="tiny-note">θ: z de «zapato» · x: j de «jamón» · ɲ: ñ de «niño» · ʝ: y de «yo» · ɾ: r de «cara» · r: rr de «perro». β, ð y ɣ representan las formas suaves de b, d y g. Por ejemplo, [kˈasa] lleva el acento en «ca».</p></details><details><summary>Claves para pronunciarla</summary><ul>${entry.pronunciationTips.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></details></section><section class="oral-practice"><h3>Escucha. Repite. Compárate.</h3><p>Graba hasta 30 segundos. Escúchate y comprueba qué palabras reconoce el ordenador.</p><div class="record-buttons"><button class="primary" id="start-recording" ${canRecord?'':'disabled'}>● Grabar mi voz</button><button class="secondary" id="stop-recording" disabled>Terminar</button></div><p id="record-status" class="audio-status" role="status">${canRecord?'La grabación y el análisis se quedan en este ordenador.':(isNative?'La práctica oral no está disponible. Comprueba que el modelo de reconocimiento esté incluido en la instalación.':'El micrófono está disponible en la ventana de escritorio de Un ratito.')}</p><div id="record-result"></div><p class="tiny-note">La comparación es orientativa: reconoce palabras; no puntúa el acento ni todos los sonidos. Las tomas temporales se eliminan al terminar el análisis o al cerrar.</p></section>`;
+    return `<section class="phonetics"><span class="section-label">TRANSCRIPCIÓN FONÉTICA ORIENTATIVA</span><p class="ipa" lang="es">[${escape(entry.ipa)}]</p><p class="tiny-note">ˈ señala el acento principal: la siguiente vocal es tónica. ˌ indica un apoyo secundario. Guía automática de pronunciación peninsular, con variaciones según la persona y el contexto.</p><details><summary>Cómo leer los signos</summary><p class="tiny-note">θ: z de «zapato» · x: j de «jamón» · ɲ: ñ de «niño» · ʝ: y de «yo» · ɾ: r de «cara» · r: rr de «perro». β, ð y ɣ representan las formas suaves de b, d y g. Por ejemplo, [kˈasa] lleva el acento en «ca».</p></details><details><summary>Claves para pronunciarla</summary><ul>${entry.pronunciationTips.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></details></section><section class="oral-practice"><h3>Escucha. Repite. Compárate.</h3><p>Graba hasta 30 segundos. Escúchate y comprueba qué palabras reconoce el ordenador.</p><div class="record-buttons"><button class="primary" id="start-recording" ${canRecord?'':'disabled'}>● Grabar mi voz</button><button class="secondary" id="stop-recording" disabled>Terminar</button></div><p id="record-status" class="audio-status" role="status">${canRecord?'La grabación y el análisis se quedan en este ordenador.':(isNative?'La práctica oral no está disponible. Reinstala la aplicación para recuperarla.':'El micrófono está disponible en la ventana de escritorio de Un ratito.')}</p><div id="record-result"></div><p class="tiny-note">La comparación te orienta sobre las palabras, no sobre tu acento. Tu grabación se borra al terminar.</p></section>`;
   }
   function renderDetail(){
     const entry=activeEntry();if(!entry)return;
     const saved=state.saved.includes(entry.id),learned=state.learned.includes(entry.id);
-    $('#detail-content').innerHTML=`<div class="sheet-bar"><span class="detail-category">${escape(categories.get(entry.category).name)}</span><div class="sheet-tools"><button class="dictionary-launch" data-dictionary-open aria-label="Abrir diccionario" title="Diccionario en español">Aa</button><button class="icon-button" data-close="detail" aria-label="Cerrar explicación">×</button></div></div><h2 id="detail-title" tabindex="-1">${escape(entry.phrase)}</h2><p class="word-hint">Selecciona una palabra para ver qué significa.</p><div class="detail-tags"><span class="level-badge">${entry.level}</span><span class="detail-register">${entry.register==='Ambos'?'Formal e informal':escape(entry.register)}</span></div><div class="audio-toolbar" aria-label="Pronunciación de la frase"><div class="audio-buttons"><button class="audio-play" data-audio="natural" aria-label="Escuchar pronunciación natural">▶ Natural</button><button data-audio="slow" aria-label="Escuchar pronunciación lenta">Despacio</button><button data-audio="repeat" aria-label="Repetir pronunciación">↻ Repetir</button><button data-action="stop-audio" aria-label="Detener audio">■</button></div><p id="speech-status" class="audio-status" role="status">Voz neuronal · español de España · sin conexión</p></div><div class="detail-tabs" role="tablist" aria-label="Aprender esta frase">${[['understand','Entender'],['pronounce','Pronunciar'],['use','Usarla']].map(([key,label])=>`<button role="tab" data-detail-tab="${key}" aria-selected="${detailTab===key}" aria-controls="detail-panel" id="tab-${key}">${label}</button>`).join('')}</div><div id="detail-panel" role="tabpanel" aria-labelledby="tab-${detailTab}">${detailPanel(entry)}</div><div class="detail-actions"><button class="secondary" id="toggle-save" aria-pressed="${saved}">${saved?'♥ Guardada':'♡ Guardar'}</button><button class="primary" id="toggle-learned" aria-pressed="${learned}">${learned?'✓ Ya la entiendo':'Ya la entiendo'}</button></div><div class="detail-navigation"><button data-action="previous-phrase" ${detailIndex===0?'disabled':''}>← Anterior</button><span>${detailIndex+1} de ${detailIds.length}</span><button data-action="next-phrase" ${detailIndex===detailIds.length-1?'disabled':''}>Siguiente →</button></div>`;
+    $('#detail-content').innerHTML=`<div class="sheet-bar"><span class="detail-category">${escape(categories.get(entry.category).name)}</span><div class="sheet-tools"><button class="dictionary-launch" data-dictionary-open aria-label="Abrir diccionario" title="Diccionario en español">Aa</button><button class="icon-button" data-close="detail" aria-label="Cerrar explicación">×</button></div></div><h2 id="detail-title" tabindex="-1">${escape(entry.phrase)}</h2><p class="word-hint">Selecciona una palabra para ver qué significa.</p><div class="detail-tags"><span class="level-badge">${entry.level}</span><span class="detail-register">${entry.register==='Ambos'?'Formal e informal':escape(entry.register)}</span></div><div class="audio-toolbar" aria-label="Pronunciación de la frase"><div class="audio-buttons"><button class="audio-play" data-audio="natural" aria-label="Escuchar pronunciación natural">▶ Natural</button><button data-audio="slow" aria-label="Escuchar pronunciación lenta">Despacio</button><button data-audio="repeat" aria-label="Repetir pronunciación">↻ Repetir</button><button data-action="stop-audio" aria-label="Detener audio">■</button></div><p id="speech-status" class="audio-status" role="status"></p></div><div class="detail-tabs" role="tablist" aria-label="Aprender esta frase">${[['understand','Entender'],['pronounce','Pronunciar'],['use','Usarla']].map(([key,label])=>`<button role="tab" data-detail-tab="${key}" aria-selected="${detailTab===key}" aria-controls="detail-panel" id="tab-${key}">${label}</button>`).join('')}</div><div id="detail-panel" role="tabpanel" aria-labelledby="tab-${detailTab}">${detailPanel(entry)}</div><div class="detail-actions"><button class="secondary" id="toggle-save" aria-pressed="${saved}">${saved?'♥ Guardada':'♡ Guardar'}</button><button class="primary" id="toggle-learned" aria-pressed="${learned}">${learned?'✓ Ya la entiendo':'Ya la entiendo'}</button></div><div class="detail-navigation"><button data-action="previous-phrase" ${detailIndex===0?'disabled':''}>← Anterior</button><span>${detailIndex+1} de ${detailIds.length}</span><button data-action="next-phrase" ${detailIndex===detailIds.length-1?'disabled':''}>Siguiente →</button></div>`;
   }
   function openPhrase(id,ids){
     stopMedia();detailIds=ids||(view==='today'?daily():core.paginate(filtered(),page).items).map(e=>e.id);
@@ -127,15 +185,15 @@
     stopMedia();englishRevealed=false;detailIndex=next;renderDetail();detail.scrollTop=0;$('#detail-title').focus({preventScroll:true});
   }
   function audioStatus(text){for(const selector of ['#speech-status','#listen-status'])if($(selector))$(selector).textContent=text;}
-  function stopAudio(){audio.pause();audio.currentTime=0;playingId=null;audioStatus('Voz neuronal · español de España · sin conexión');}
+  function stopAudio(){audio.pause();audio.currentTime=0;playingId=null;audioStatus('');}
   function play(entry,speed){
-    cancelRecording();document.querySelectorAll('audio').forEach(item=>item.pause());lastSpeed=speed==='repeat'?lastSpeed:speed;playingId=entry.id;
+    loop.pause();cancelRecording();document.querySelectorAll('audio').forEach(item=>item.pause());lastSpeed=speed==='repeat'?lastSpeed:speed;playingId=entry.id;
     audio.pause();audio.src=entry.audio[lastSpeed];audio.currentTime=0;
-    audioStatus(lastSpeed==='slow'?'Preparando la versión lenta…':'Preparando la pronunciación…');
-    audio.play().then(()=>audioStatus(lastSpeed==='slow'?'Escuchando despacio…':'Escuchando a ritmo natural…')).catch(()=>{if(playingId===entry.id)audioStatus('No se ha podido reproducir el audio. Comprueba la salida de sonido y vuelve a intentarlo.');});
+    audioStatus('');
+    audio.play().then(()=>audioStatus('')).catch(()=>{if(playingId===entry.id)audioStatus('No se ha podido reproducir el audio. Comprueba la salida de sonido y vuelve a intentarlo.');});
   }
-  audio.addEventListener('ended',()=>{playingId=null;audioStatus('Puedes repetirla tantas veces como quieras.');});
-  audio.addEventListener('error',()=>{if(playingId!==null)audioStatus('No se pudo abrir el audio local. Vuelve a intentarlo o revisa la instalación.');});
+  audio.addEventListener('ended',()=>{playingId=null;audioStatus('');});
+  audio.addEventListener('error',()=>{if(playingId!==null)audioStatus('No se pudo abrir el audio. Vuelve a intentarlo o revisa la instalación.');});
   function cancelRecording(){
     if(recordRequest)native({type:'record-cancel',request:recordRequest});
     if(['starting','recording','analysing'].includes(recordStage)&&$('#record-status'))$('#record-status').textContent='Grabación cancelada. Puedes volver a intentarlo.';
@@ -145,7 +203,7 @@
   }
   function stopMedia(){stopAudio();cancelRecording();document.querySelectorAll('audio').forEach(item=>item.pause());}
   function startRecording(){
-    if(!canRecord)return;stopAudio();document.querySelectorAll('audio').forEach(item=>item.pause());cancelRecording();$('#record-result').innerHTML='';
+    if(!canRecord)return;loop.pause();stopAudio();document.querySelectorAll('audio').forEach(item=>item.pause());cancelRecording();$('#record-result').innerHTML='';
     recordRequest=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;recordStage='starting';
     $('#start-recording').disabled=true;$('#record-status').textContent='Abriendo el micrófono…';
     if(!native({type:'record-start',id:activeEntry().id,request:recordRequest})){
@@ -160,13 +218,13 @@
       recordSeconds=0;status.textContent='● Grabando · 0 / 30 s';$('#stop-recording').disabled=false;
       clearInterval(recordClock);recordClock=setInterval(()=>{recordSeconds++;status.textContent=`● Grabando · ${Math.min(recordSeconds,30)} / 30 s`;},1000);
     }else if(message.stage==='analysing'){
-      clearInterval(recordClock);status.textContent='Reconociendo tu voz en este ordenador…';$('#stop-recording').disabled=true;
+      clearInterval(recordClock);status.textContent='Escuchando tu grabación…';$('#stop-recording').disabled=true;
     }else{
       clearInterval(recordClock);$('#start-recording').disabled=false;$('#stop-recording').disabled=true;
       if(message.stage==='error'){status.textContent=message.message;return;}
       if(message.stage==='result'){
         const result=message.comparison;status.textContent=`${result.matched} de ${result.total} palabras coinciden · ${message.duration} s`;
-        $('#record-result').innerHTML=`<div class="recognition-result"><h4>El ordenador ha entendido</h4><p class="transcript">${escape(message.transcript||'No se han reconocido palabras.')}</p><div class="word-comparison">${result.words.map(w=>`<span class="${w.matched?'word-matched':'word-unclear'}">${escape(w.word)}</span>`).join(' ')}</div><p>${escape(result.message)}</p>${message.rhythm?`<p>${escape(message.rhythm)}</p>`:''}<label class="section-label">ESCUCHAR MI GRABACIÓN</label><audio controls preload="metadata" src="${escape(message.recording)}" aria-label="Mi grabación"></audio></div>`;
+        $('#record-result').innerHTML=`<div class="recognition-result"><h4>Lo que se ha entendido</h4><p class="transcript">${escape(message.transcript||'No se han reconocido palabras.')}</p><div class="word-comparison">${result.words.map(w=>`<span class="${w.matched?'word-matched':'word-unclear'}">${escape(w.word)}</span>`).join(' ')}</div><p>${escape(result.message)}</p>${message.rhythm?`<p>${escape(message.rhythm)}</p>`:''}<label class="section-label">ESCUCHAR MI GRABACIÓN</label><audio controls preload="metadata" src="${escape(message.recording)}" aria-label="Mi grabación"></audio></div>`;
       }
     }
   };
@@ -177,6 +235,7 @@
       if(native({type:'pin',pinned})){button.setAttribute('aria-pressed',String(pinned));button.textContent=pinned?'Fijada encima':'Fijar encima';}
       return;
     }
+    if(button.dataset.loop)return audioCommand(button.dataset.loop);
     if(button.dataset.view)return changeView(button.dataset.view);
     if(button.dataset.close)return $(`#${button.dataset.close}`).close();
     if(button.dataset.phrase){
@@ -204,11 +263,15 @@
     if(button.id==='start-recording')return startRecording();
     if(button.id==='stop-recording'){native({type:'record-stop',request:recordRequest});button.disabled=true;return;}
     switch(button.dataset.action){
+      case 'toggle-view':state.viewMode=state.viewMode==='expanded'?'compact':'expanded';applyView();save();render();document.querySelector('[data-action="toggle-view"]')?.focus({preventScroll:true});return;
+      case 'start-daily':openAudio();if(loop.status==='paused')loop.resume();return;
+      case 'open-audio':return openAudio(false);
+      case 'audio-detail':return openPhrase((loop.snapshot().entry||daily()[0]).id,daily().map(entry=>entry.id));
       case 'stop-audio':return stopAudio();
       case 'next-phrase':return nextPhrase(1);
       case 'previous-phrase':return nextPhrase(-1);
       case 'browse':return changeView('library');
-      case 'clear':query='';category='';state.level='';page=1;save();renderLibrary();return $('#search').focus();
+      case 'clear':query='';category='';state.level='';page=1;save();refreshAudio();renderLibrary();return $('#search').focus();
       case 'next-page':page++;break;
       case 'previous-page':page--;break;
       case 'reveal-practice':practiceAnswer=$('#practice-answer').value;practiceRevealed=true;return renderPracticeAnswer();
@@ -223,8 +286,12 @@
     if(event.target.id==='practice-answer')practiceAnswer=event.target.value;
   });
   document.addEventListener('change',event=>{
+    if(['loop-speed','loop-pause','loop-transition'].includes(event.target.id)){
+      state.audioSettings=core.cleanAudioSettings({speed:$('#loop-speed').value,pause:Number($('#loop-pause').value),transition:Number($('#loop-transition').value)});
+      loop.configure(state.audioSettings);save();$('#loop-pause').value=state.audioSettings.pause;$('#loop-transition').value=state.audioSettings.transition;$('#loop-transition').min=state.audioSettings.pause+1;return;
+    }
     if(event.target.id==='category'){category=event.target.value;page=1;renderResults();}
-    if(event.target.id==='level-select'){stopMedia();state.level=event.target.value;page=1;practiceIndex=0;practiceAnswer='';practiceRevealed=false;save();render();main.scrollTop=0;$('#level-select').focus();}
+    if(event.target.id==='level-select'){stopMedia();state.level=event.target.value;page=1;practiceIndex=0;practiceAnswer='';practiceRevealed=false;save();refreshAudio();render();main.scrollTop=0;$('#level-select').focus();}
   });
   document.addEventListener('keydown',event=>{
     if(!detail.open||event.shiftKey||$('#dictionary').open||['INPUT','TEXTAREA','AUDIO'].includes(event.target.tagName))return;
@@ -243,16 +310,17 @@
     if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();
     if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
   });
-  function checkDay(){const current=core.dateKey();if(current===date)return;date=current;if(view==='today')render();announce('Un nuevo día. Ya tienes otras cinco frases.');}
+  function checkDay(){const current=core.dateKey();if(current===date)return;date=current;refreshAudio();if(view==='today')render();announce('Un nuevo día. Ya tienes otras cinco frases.');}
   setInterval(checkDay,15000);window.addEventListener('focus',checkDay);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
-  window.addEventListener('beforeunload',stopMedia);
+  window.addEventListener('beforeunload',()=>{loop.stop();stopMedia();});
+  document.addEventListener('play',event=>{if(event.target.closest?.('#record-result')){loop.pause();stopAudio();}},true);
   if(!isNative)$('#storage-description').textContent='Esta vista guarda tu progreso en este navegador, por separado de la aplicación de escritorio. El audio funciona sin internet; la grabación y su análisis están en la ventana de escritorio.';
   if(window.NATIVE_CAPABILITIES?.pin){
     $('#desktop-tools').hidden=false;
     $('#pin-note').setAttribute('aria-pressed',String(window.NATIVE_STATE.pinned));
     $('#pin-note').textContent=window.NATIVE_STATE.pinned?'Fijada encima':'Fijar encima';
   }
-  render();save();
+  applyView();render();save();
   if(window.NATIVE_WARNING||initialWarning){$('#initial-warning').textContent=window.NATIVE_WARNING||initialWarning;$('#initial-warning').hidden=false;}
 })();

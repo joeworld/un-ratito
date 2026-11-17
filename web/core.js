@@ -14,13 +14,22 @@
     return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d
       ? date.getTime() / DAY : NaN;
   }
+  function cleanAudioSettings(value) {
+    const source=value&&typeof value==='object'?value:{};
+    const seconds=(n,min,max,fallback)=>typeof n==='number'&&Number.isFinite(n)?Math.max(min,Math.min(max,Math.round(n))):fallback;
+    const pause=seconds(source.pause,1,10,2);
+    return {speed:['slow','natural','fast'].includes(source.speed)?source.speed:'natural',pause,
+      transition:Math.max(pause+1,seconds(source.transition,2,30,5))};
+  }
   function cleanState(value, today = dateKey()) {
     const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const ids = list => Array.isArray(list) ? [...new Set(list.filter(id => Number.isInteger(id) && id >= 1 && id <= 1100))] : [];
     return {version: 2, startDate: Number.isFinite(ordinal(source.startDate)) ? source.startDate : today,
       saved: ids(source.saved), learned: ids(source.learned),
       level: ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(source.level) ? source.level : '',
-      showEnglish: source.showEnglish === true};
+      showEnglish: source.showEnglish === true,
+      viewMode: source.viewMode === 'expanded' ? 'expanded' : 'compact',
+      audioSettings: cleanAudioSettings(source.audioSettings)};
   }
   function shuffle(items, seed) {
     const result = [...items];
@@ -71,7 +80,7 @@
     const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
   }
-  const api = {normalize, dateKey, ordinal, cleanState, rotation, daily, filter, paginate, compareWords, shuffle};
+  const api = {normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Ratito = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

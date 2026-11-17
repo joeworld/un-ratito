@@ -50,7 +50,7 @@ class Desktop:
         elif kind == 'state' and isinstance(message.get('state'), dict):
             content = clean_state(message['state'])
             with self.lock:
-                for key in ('startDate', 'saved', 'learned', 'level'):
+                for key in ('startDate', 'saved', 'learned', 'level', 'viewMode', 'audioSettings'):
                     self.state[key] = content[key]
                 self.state['showEnglish'] = False
                 success = self.persist()
@@ -181,6 +181,11 @@ def main():
     release_instance = (lambda: None) if smoke else single_instance()
     if release_instance is None:
         return
+    trace = None
+    if smoke:
+        import faulthandler
+        trace = Path(sys.argv[2]).with_suffix('.trace.log').open('w')
+        faulthandler.dump_traceback_later(35, file=trace)
     temporary = tempfile.TemporaryDirectory(prefix='ratito-smoke-') if smoke else None
     app = Desktop(StateStore(Path(temporary.name) / 'estado.json') if smoke else None)
     app.store.path.parent.mkdir(parents=True, exist_ok=True)
@@ -209,6 +214,9 @@ def main():
     finally:
         app.close()
         release_instance()
+        if trace:
+            faulthandler.cancel_dump_traceback_later()
+            trace.close()
         if timer:
             timer.cancel()
         if temporary:
@@ -216,4 +224,12 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] in ('--smoke-test', '--self-test'):
+        try:
+            main()
+        except Exception:
+            import traceback
+            Path(sys.argv[2]).write_text(json.dumps({'ok': False, 'error': traceback.format_exc()}), encoding='utf-8')
+            raise SystemExit(1)
+    else:
+        main()

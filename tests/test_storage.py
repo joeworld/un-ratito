@@ -55,6 +55,16 @@ class StorageTest(unittest.TestCase):
         self.assertEqual(backup[0].read_text(),'{not json')
         self.assertTrue(self.store.warning)
 
+    def test_view_and_listening_preferences_roundtrip_and_validate(self):
+        state = self.store.read()
+        state.update(viewMode='expanded', audioSettings={'speed': 'slow', 'pause': 4, 'transition': 7})
+        self.store.write(state)
+        self.assertEqual(self.store.read(), state)
+        result = clean_state({'viewMode': 'huge', 'audioSettings': {'speed': 'unknown', 'pause': 100, 'transition': 1}})
+        self.assertEqual(result['viewMode'], 'compact')
+        self.assertEqual(result['audioSettings'], {'speed': 'natural', 'pause': 10, 'transition': 11})
+        self.assertEqual(clean_state({'audioSettings': None})['audioSettings']['pause'], 2)
+
     def test_write_error_propagates(self):
         blocker = Path(self.temporary.name) / 'blocked'
         blocker.write_text('file')

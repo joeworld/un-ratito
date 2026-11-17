@@ -2,7 +2,7 @@ name: Windows installer
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'codex/windows-support']
+    branches: [main, 'windows-support']
     tags: ['v*']
   pull_request:
     branches: [main]
@@ -71,7 +71,7 @@ jobs:
           $report = Join-Path $env:RUNNER_TEMP 'window-check.json'
           $target = Join-Path $env:RUNNER_TEMP 'UnRatito-installed'
           $app = Start-Process -FilePath "$target/UnRatito.exe" -ArgumentList @('--smoke-test', $report) -PassThru
-          if (-not $app.WaitForExit(90000)) { $app.Kill(); throw 'Window check timed out' }
+          if (-not $app.WaitForExit(90000)) { $app.Kill(); Get-Content $report -ErrorAction Continue; Get-Content (Join-Path $env:RUNNER_TEMP 'window-check.trace.log') -ErrorAction Continue; Get-ChildItem "$env:TEMP/ratito-smoke-*/errores.log" | Get-Content; throw 'Window check timed out' }
           if (-not (Test-Path $report)) { throw 'No window report' }
           $result = Get-Content $report -Raw | ConvertFrom-Json
           Get-Content $report
@@ -103,6 +103,8 @@ jobs:
           Instalador de Un ratito para Windows 10/11 de 64 bits (Intel/AMD).
 
           Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
+
+          Incluye el modo **Solo audio**, con tres repeticiones de cada frase, pausas ajustables y reproducción continua, y las vistas **compacta y ampliada** con preferencias guardadas.
 
           El inglés solo aparece cuando pulsas «Ver significado en inglés». El progreso se guarda por usuario en `%LOCALAPPDATA%\un-ratito\estado.json`; la desinstalación lo conserva.
 

@@ -1,0 +1,68 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {Player,cleanSettings,silence}=require('../web/audio-loop.js');
+const core=require('../web/core.js');
+class Audio{
+  constructor(){this.events={};this.currentTime=0;this.paused=true;this.ended=false;this.src='';this.reject=null;}
+  addEventListener(event,callback){this.events[event]=callback;}
+  play(){this.paused=false;this.ended=false;return this.reject?Promise.reject(this.reject):Promise.resolve();}
+  pause(){this.paused=true;this.events.pause?.();}
+  load(){this.currentTime=0;this.ended=false;}
+  removeAttribute(name){if(name==='src')this.src='';}
+  end(){this.ended=true;this.paused=true;this.events.ended();}
+}
+const items=Array.from({length:5},(_,i)=>({id:i+1,phrase:`Frase ${i+1}`,audio:{natural:`${i+1}.ogg`,slow:`${i+1}-slow.ogg`}}));
+function setup(){const audio=new Audio(),changes=[],before=[];const p=new Player({audio,pauseSource:s=>`pause:${s}`,onChange:s=>changes.push(s),beforePlay:()=>before.push(true)});return {audio,p,changes,before};}
+test('Tres repeticiones por frase, pausa entre ellas y ciclo indefinido de cinco',()=>{
+  const {audio,p}=setup();p.start(items);
+  for(let cycle=1;cycle<=3;cycle++)for(let index=0;index<5;index++)for(let repetition=1;repetition<=3;repetition++){
+    assert.equal(p.index,index);assert.equal(p.repetition,repetition);assert.equal(p.cycle,cycle);assert.equal(p.phase,'phrase');
+    assert.equal(audio.src,`${index+1}.ogg`);audio.end();
+    assert.equal(p.phase,'gap');assert.equal(audio.src,repetition===3?'pause:5':'pause:2');audio.end();
+  }
+  assert.equal(p.index,0);assert.equal(p.repetition,1);assert.equal(p.cycle,4);assert.equal(p.status,'playing');
+});
+test('Pausar conserva la posición tanto durante la frase como durante la pausa',()=>{
+  const {audio,p}=setup();p.start(items);audio.currentTime=1.25;p.pause();
+  assert.equal(p.status,'paused');assert.equal(audio.currentTime,1.25);p.resume();assert.equal(audio.currentTime,1.25);
+  audio.end();audio.currentTime=.8;p.pause();assert.equal(p.phase,'gap');p.resume();assert.equal(audio.currentTime,.8);
+  audio.end();assert.equal(p.repetition,2);
+});
+test('Siguiente reinicia repeticiones y conserva una pausa voluntaria',()=>{
+  const {audio,p}=setup();p.start(items);audio.end();p.next();assert.equal(p.index,1);assert.equal(p.repetition,1);assert.equal(p.phase,'phrase');
+  p.pause();p.next();assert.equal(p.index,2);assert.equal(p.status,'paused');assert.equal(audio.paused,true);
+  p.next();p.next();p.next();assert.equal(p.index,0);assert.equal(p.cycle,2);
+});
+test('Detener libera el audio; un ended tardío no reinicia la reproducción',()=>{
+  const {audio,p}=setup();p.start(items);audio.end();p.stop();audio.end();
+  assert.equal(p.status,'idle');assert.equal(audio.src,'');assert.equal(p.cycle,1);assert.equal(p.repetition,1);
+  p.start(items);assert.equal(p.phase,'phrase');assert.equal(audio.src,'1.ogg');
+});
+test('Los ajustes usan los audios lentos existentes y mantienen una transición más larga',()=>{
+  const {audio,p}=setup();p.start(items,{speed:'slow',pause:4,transition:2});assert.equal(audio.src,'1-slow.ogg');assert.equal(audio.playbackRate,1);
+  audio.end();assert.equal(audio.src,'pause:4');p.configure({speed:'fast',pause:1,transition:3});audio.end();assert.equal(audio.src,'1.ogg');assert.equal(audio.playbackRate,1.15);
+  for(const value of [null,{}, {speed:'wrong',pause:-1,transition:Infinity},{speed:'slow',pause:10,transition:2},{pause:2.5,transition:8}])assert.deepEqual(cleanSettings(value),core.cleanAudioSettings(value));
+});
+test('Cambiar el nivel o el día sustituye toda la selección sin duplicar reproductores',()=>{
+  const {audio,p}=setup();p.start(items);p.next();p.replace(items.slice().reverse());assert.equal(p.index,0);assert.equal(audio.src,'5.ogg');assert.equal(p.cycle,1);
+  p.pause();p.replace(items);assert.equal(p.status,'paused');assert.equal(audio.src,'1.ogg');p.stop();p.replace(items);assert.equal(p.status,'idle');
+});
+test('Errores y bloqueos de reproducción se muestran sin bucles de reintentos',async()=>{
+  const {audio,p}=setup();audio.reject={name:'NotAllowedError'};p.start(items);await Promise.resolve();
+  assert.equal(p.status,'error');assert.match(p.error,/Reanudar/);audio.reject=null;p.resume();await Promise.resolve();assert.equal(p.status,'playing');
+  audio.events.error();assert.equal(p.status,'error');assert.equal(audio.paused,true);
+});
+test('Una reproducción rechazada después de detener no cambia el estado',async()=>{
+  const {audio,p}=setup();audio.reject={name:'AbortError'};p.start(items);p.stop();await Promise.resolve();assert.equal(p.status,'idle');
+});
+test('Los controles de auriculares y del sistema respetan pausa, reanudar y siguiente',()=>{
+  const audio=new Audio(),handlers={};const media={setActionHandler:(key,value)=>{handlers[key]=value;}};
+  const p=new Player({audio,pauseSource:String,mediaSession:media,metadata:class{constructor(value){Object.assign(this,value);}}});
+  p.start(items);assert.equal(media.metadata.title,'Frase 1');handlers.pause();assert.equal(media.playbackState,'paused');handlers.play();handlers.nexttrack();assert.equal(p.index,1);handlers.stop();assert.equal(media.playbackState,'none');assert.equal(handlers.play,null);
+});
+test('Una interrupción externa pausa la secuencia sin reiniciarla',()=>{
+  const {audio,p}=setup();p.start(items);audio.currentTime=.5;audio.pause();assert.equal(p.status,'paused');p.resume();assert.equal(p.repetition,1);assert.equal(audio.currentTime,.5);
+});
+test('Las pausas son WAV PCM válidos de la duración solicitada',()=>{
+  const wav=Buffer.from(silence(3).split(',')[1],'base64');assert.equal(wav.toString('ascii',0,4),'RIFF');assert.equal(wav.toString('ascii',8,12),'WAVE');assert.equal(wav.readUInt32LE(24),8000);assert.equal(wav.readUInt16LE(34),16);assert.equal(wav.readUInt32LE(40),3*8000*2);assert(wav.subarray(44).every(byte=>byte===0));
+});

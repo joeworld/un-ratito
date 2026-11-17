@@ -28,11 +28,11 @@ def compare_transcript(phrase, transcript):
     if not heard:
         message='No se han reconocido palabras. Comprueba el micrófono, acércate un poco y vuelve a intentarlo.'
     elif len(matches)==len(target) and a==b:
-        message='El reconocedor ha identificado todas las palabras de la frase. Ahora compara tu ritmo y entonación con el modelo.'
+        message='El reconocedor ha identificado todas las palabras de la frase. Ahora compara tu ritmo y entonación con el audio.'
     elif missing:
         message='Escucha de nuevo este grupo y repítelo con calma: «'+' '.join(missing[:8])+'». Puede ser una diferencia al hablar o un error del reconocedor.'
     else:
-        message='Se han reconocido las palabras principales y también palabras adicionales. Escucha tu grabación y compárala con el modelo.'
+        message='Se han reconocido las palabras principales y también palabras adicionales. Escucha tu grabación y compárala con el audio.'
     return {'words':words,'matched':len(matches),'total':len(target),'message':message,'exact':a==b and bool(a)}
 
 
@@ -80,6 +80,6 @@ class Recognizer:
         rhythm=None
         if len(words)>=6 and pauses:
             left,right=pauses[0]
-            rhythm=f'Hay una pausa larga entre «{left["word"]}» y «{right["word"]}». Escucha si el modelo une esas palabras o separa dos ideas.'
+            rhythm=f'Hay una pausa larga entre «{left["word"]}» y «{right["word"]}». Escucha si el audio une esas palabras o separa dos ideas.'
         return {'transcript':transcript,'comparison':comparison,'duration':round(duration,1),'rhythm':rhythm,
                 'notice':'Comprobación orientativa de palabras reconocidas. No evalúa todos los sonidos ni certifica tu acento.'}
