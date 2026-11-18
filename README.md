@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.5.0 incorpora **Mis notas**: un banco personal de frases y apuntes, con edición, búsqueda, borradores, papelera y escucha local. Conserva la lista de Solo audio interactiva, los Ajustes, Guardadas, Shadowing, PDF y Word y el diccionario.
+La versión 0.5.1 añade **Corregir con IA** en Mis notas: revisa una frase seleccionada o tu nota, compara la propuesta y decide si quieres aplicarla. Incluye explicaciones breves y una opción para deshacer; el resto del aprendizaje sigue funcionando sin conexión.
 
-Descarga **Un-ratito-0.5.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.5.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -155,7 +155,15 @@ En **Mis notas → Nueva nota**, escribe o pega una expresión, un ejemplo o alg
 - Los saltos de línea introducen descansos y puedes escribir marcas como `[pausa 2s]` para indicar un silencio, entre 0,2 y 30 segundos. No se leen esas marcas en voz alta.
 - **Mover a la papelera** aparta una nota sin borrarla definitivamente. **Papelera → Recuperar** la devuelve a tu banco.
 
-No se necesita IA ni internet: el texto y el audio permanecen en este ordenador. Los archivos están en `shadowing/notes/`, junto a la carpeta de progreso; la papelera está en `shadowing/notes-trash/`. El navegador local y la aplicación comparten las notas, pero conservan borradores separados. Si editas la misma nota en dos ventanas, se detecta el conflicto y puedes conservar tu versión como una nota nueva. Los borradores se guardan después de una breve pausa al escribir; espera a que aparezca «Borrador guardado» antes de cerrar.
+Crear, editar, buscar y escuchar notas no necesita IA ni internet. Las notas y el audio se guardan en este ordenador. Los archivos están en `shadowing/notes/`, junto a la carpeta de progreso; la papelera está en `shadowing/notes-trash/`. El navegador local y la aplicación comparten las notas, pero conservan borradores separados. Si editas la misma nota en dos ventanas, se detecta el conflicto y puedes conservar tu versión como una nota nueva. Los borradores se guardan después de una breve pausa al escribir; espera a que aparezca «Borrador guardado» antes de cerrar.
+
+### Corregir una nota
+
+En **Nueva nota** o **Editar nota**, pulsa **Corregir con IA**. Si has seleccionado una frase, solo se revisa ese fragmento; si no, se revisa la nota entera (hasta 6.000 caracteres por consulta). Claude propone correcciones de gramática, ortografía y naturalidad en español de España, conservando el sentido, el registro, los párrafos y las pausas.
+
+La propuesta se muestra junto con una explicación breve y el original desplegable. **Usar corrección** la aplica al borrador; **Deshacer corrección** permite recuperar el texto anterior antes de seguir editando. **Guardar nota** conserva el resultado. Si cambias el texto mientras esperas, la propuesta no puede reemplazar esos cambios: vuelve a consultar tu nueva versión.
+
+Esta ayuda es opcional: utiliza la conexión de Anthropic configurada en **Ayuda**, necesita internet y consume saldo. Solo se envía el texto elegido, sin el título, el origen ni otras notas; no se realizan búsquedas en internet. Las propuestas pueden equivocarse: revísalas antes de aplicarlas. Sin conexión, puedes seguir escribiendo, guardando y escuchando como siempre.
 
 ## Shadowing: historias y documentos propios
 

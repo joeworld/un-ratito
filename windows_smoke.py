@@ -175,6 +175,14 @@ SCRIPT = r"""
     document.querySelector('#loop-toggle').click();document.querySelector('[data-view="today"]').click();
     check(!document.querySelector('#audio-mini').hidden&&document.querySelector('.mini-title').textContent.includes('MIS NOTAS'),'notas-reproductor-compartido');
     document.querySelector('[data-action="open-audio"]').click();document.querySelector('[data-note="edit"]').click();
+    writeNote('#note-text','Antes. Este frase. Después.');
+    document.querySelector('#note-text').setSelectionRange(7,18);
+    document.querySelector('[data-note="correct"]').click();await until('[data-note="correction-apply"]');
+    check(document.querySelector('#note-text').value==='Antes. Este frase. Después.','notas-correccion-voluntaria');
+    document.querySelector('[data-note="correction-apply"]').click();
+    check(document.querySelector('#note-text').value==='Antes. Esta frase. Después.','notas-corregir-seleccion');
+    document.querySelector('[data-note="correction-undo"]').click();
+    check(document.querySelector('#note-text').value==='Antes. Este frase. Después.','notas-deshacer-correccion');
     writeNote('#note-text','Estaba a punto de salir.');document.querySelector('#note-form').requestSubmit();await until('[data-note="edit"]');
     check(document.querySelector('[data-note-part]').textContent==='Estaba a punto de salir.','notas-editar');
     document.querySelector('[data-note="remove"]').click();await until('[data-note="trash"]');document.querySelector('[data-note="trash"]').click();
@@ -241,6 +249,17 @@ def attach(app, report_path):
             path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
             app.window.destroy()
         else:
+            if (isinstance(message, dict) and message.get('type') == 'shadowing'
+                    and message.get('action') == 'study-correct' and app.shadowing):
+                # Solo en --smoke-test: comprobar el puente sin red ni saldo real.
+                assistant = app.shadowing.library.assistant
+                assistant.session_key = 'sk-ant-ci-placeholder'
+                def correction(body):
+                    text = json.loads(body['messages'][0]['content'])['text']
+                    assert text == 'Este frase.'
+                    return {'stop_reason': 'end_turn', 'content': [{'type': 'text', 'text':
+                        json.dumps({'text': 'Esta frase.', 'changes': ['«Esta» concuerda con «frase».']})}]}
+                assistant.transport = correction
             handle(message)
     app.handle = receive
     def loaded():

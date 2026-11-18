@@ -55,13 +55,52 @@
     }
     renderEditor(){
       const d=this.draft;
-      this.main.querySelector('#notes-content').innerHTML=`<button class="text-button notes-back" data-note="back">← Mis notas</button><form id="note-form" class="note-form"><label for="note-title">Título <span>opcional</span></label><input id="note-title" name="title" maxlength="160" value="${escape(d.title)}" placeholder="Una idea para recordarlo"><label for="note-text">Tu nota</label><textarea id="note-text" name="text" maxlength="20000" rows="10" required placeholder="Una expresión, un ejemplo, algo que has aprendido…" aria-describedby="note-hint">${escape(d.text)}</textarea><div class="note-editor-meta"><p id="note-hint">Separa las ideas en párrafos para escucharlas con más claridad.</p><span id="note-count">${d.text.length.toLocaleString('es-ES')} / 20.000</span></div><details class="note-pauses"><summary>Añadir una pausa al escuchar</summary><p>Escribe <code>[pausa 2s]</code> donde quieras dejar dos segundos de silencio. Puedes usar entre 0,2 y 30 segundos.</p></details><label for="note-source">Dónde lo aprendiste <span>opcional</span></label><input id="note-source" name="source" maxlength="160" value="${escape(d.source)}" placeholder="Un libro, una conversación, otra aplicación…"><div class="note-save-actions"><button type="submit" class="primary" ${this.busy?'disabled':''}>${this.busy?'Guardando…':'Guardar nota'}</button><button type="button" class="text-button" data-note="discard" ${this.busy?'disabled':''}>Descartar borrador</button></div><p id="note-draft-status" class="tiny-note" role="status">${escape(this.draftStatus||'')}</p>${this.conflict?'<button type="button" class="secondary" data-note="copy">Guardar como nota nueva</button>':''}</form>`;
+      this.main.querySelector('#notes-content').innerHTML=`<button class="text-button notes-back" data-note="back">← Mis notas</button><form id="note-form" class="note-form"><label for="note-title">Título <span>opcional</span></label><input id="note-title" name="title" maxlength="160" value="${escape(d.title)}" placeholder="Una idea para recordarlo"><label for="note-text">Tu nota</label><textarea id="note-text" name="text" maxlength="20000" rows="10" required placeholder="Una expresión, un ejemplo, algo que has aprendido…" aria-describedby="note-hint">${escape(d.text)}</textarea><div class="note-editor-meta"><p id="note-hint">Separa las ideas en párrafos para escucharlas con más claridad.</p><span id="note-count">${d.text.length.toLocaleString('es-ES')} / 20.000</span></div><details class="note-pauses"><summary>Añadir una pausa al escuchar</summary><p>Escribe <code>[pausa 2s]</code> donde quieras dejar dos segundos de silencio. Puedes usar entre 0,2 y 30 segundos.</p></details><div id="note-correction"></div><label for="note-source">Dónde lo aprendiste <span>opcional</span></label><input id="note-source" name="source" maxlength="160" value="${escape(d.source)}" placeholder="Un libro, una conversación, otra aplicación…"><div class="note-save-actions"><button type="submit" class="primary" ${this.busy?'disabled':''}>${this.busy?'Guardando…':'Guardar nota'}</button><button type="button" class="text-button" data-note="discard" ${this.busy?'disabled':''}>Descartar borrador</button></div><p id="note-draft-status" class="tiny-note" role="status">${escape(this.draftStatus||'')}</p>${this.conflict?'<button type="button" class="secondary" data-note="copy">Guardar como nota nueva</button>':''}</form>`;
+      this.renderCorrection();
       this.main.querySelectorAll('#note-form input,#note-form textarea').forEach(field=>{field.disabled=this.busy;});
+    }
+    renderCorrection(){
+      if(!this.isVisible()||this.screen!=='editor')return;
+      const target=this.main.querySelector('#note-correction');if(!target)return;
+      const c=this.correction,valid=c&&c.draft===this.draft,stale=valid&&this.draft.text!==c.before;
+      const undo=this.correctionUndo,canUndo=undo&&undo.draft===this.draft&&this.draft.text===undo.after;
+      target.innerHTML=`<div class="note-correction-tools"><button type="button" class="secondary" data-note="correct" ${this.busy||c?.pending?'disabled':''}>${c?.pending?'Revisando…':'Corregir con IA'}</button>${canUndo?'<button type="button" class="text-button" data-note="correction-undo">Deshacer corrección</button>':''}</div><p class="tiny-note">Selecciona una frase para revisar solo esa parte. Se envía a Claude la selección o, si no hay selección, la nota entera. Necesita conexión y saldo.</p>${valid&&c.pending?'<p class="tiny-note" role="status">Preparando una propuesta. Puedes seguir escribiendo.</p>':''}${valid&&c.error?`<p class="correction-message" role="alert">${escape(c.error)}</p>${c.connection?'<button type="button" class="text-button" data-study-context="">Revisar conexión</button>':''}`:''}${valid&&c.result?`<section class="note-proposal" aria-labelledby="note-proposal-title">${stale?'<p class="correction-message" role="status">Has cambiado el texto desde la consulta. Vuelve a corregirlo para revisar tu última versión.</p>':''}<h3 id="note-proposal-title">${c.result.text===c.original?'Sin cambios propuestos.':'Una forma de decirlo'}</h3>${c.result.text!==c.original?`<p class="note-corrected">${escape(c.result.text)}</p>${c.result.changes.length?`<ul>${c.result.changes.map(change=>`<li>${escape(change)}</li>`).join('')}</ul>`:''}<details><summary>Ver el original</summary><p class="note-original">${escape(c.original)}</p></details><div class="note-proposal-actions"><button type="button" class="primary" data-note="correction-apply" ${stale||this.busy?'disabled':''}>Usar corrección</button><button type="button" class="text-button" data-note="correction-dismiss">Descartar propuesta</button></div>`:'<p class="tiny-note">No se proponen cambios.</p><button type="button" class="text-button" data-note="correction-dismiss">Cerrar</button>'}</section>`:''}`;
+    }
+    async correct(){
+      if(this.busy||this.correction?.pending||!this.draft)return;
+      const field=this.main.querySelector('#note-text'),before=this.draft.text;
+      const selected=field&&field.selectionEnd>field.selectionStart;
+      const start=selected?field.selectionStart:0,end=selected?field.selectionEnd:before.length;
+      const original=before.slice(start,end),c={draft:this.draft,before,start,end,original,pending:false};
+      this.correction=c;
+      if(!original.trim()||original.length>6000){c.error='Selecciona una frase o un fragmento de hasta 6.000 caracteres para corregirlo.';this.renderCorrection();return;}
+      c.pending=true;this.renderCorrection();
+      try{
+        const result=await this.request('study-correct',{text:original});
+        if(this.correction!==c||this.draft!==c.draft)return;
+        if(before.length-original.length+result.text.length>20000)throw new Error('La propuesta supera el tamaño de una nota. Prueba con una selección más corta.');
+        c.result=result;
+      }catch(error){if(this.correction===c&&this.draft===c.draft){c.error=error.message;c.connection=true;}}
+      finally{c.pending=false;if(this.correction===c)this.renderCorrection();}
+    }
+    applyCorrection(){
+      const c=this.correction;
+      if(this.busy||!c?.result||this.draft!==c.draft||this.draft.text!==c.before)return;
+      const after=c.before.slice(0,c.start)+c.result.text+c.before.slice(c.end);
+      this.correctionUndo={draft:this.draft,before:c.before,after};this.draft.text=after;this.correction=null;
+      this.renderEditor();this.queueDraft();this.announce('Corrección aplicada al borrador. Guarda la nota cuando esté a tu gusto.');
+    }
+    undoCorrection(){
+      const u=this.correctionUndo;
+      if(this.busy||!u||this.draft!==u.draft||this.draft.text!==u.after)return;
+      this.draft.text=u.before;this.correctionUndo=null;this.correction=null;
+      this.renderEditor();this.queueDraft();this.announce('Texto anterior recuperado.');
     }
     beginEdit(doc=null){
       if(this.draft){
         if(doc&&doc.id!==this.draft.id)this.announce('Primero termina o descarta el borrador que tienes abierto.');
       }else{
+        this.correction=null;this.correctionUndo=null;
         this.draft=doc?{id:doc.id,revision:doc.revision,title:doc.title,text:doc.text,source:doc.source}:{id:null,revision:null,title:'',text:'',source:''};
         this.queueDraft();
       }
@@ -76,6 +115,7 @@
       }
       if(this.screen!=='editor'||!event.target.closest('#note-form')||!this.draft||this.busy)return;
       this.draft[event.target.name]=event.target.value;
+      if(event.target.name==='text'){this.correctionUndo=null;this.renderCorrection();}
       this.main.querySelector('#note-count').textContent=`${this.draft.text.length.toLocaleString('es-ES')} / 20.000`;
       this.draftStatus='Guardando borrador…';this.showDraftStatus();
       clearTimeout(this.draftTimer);this.draftTimer=setTimeout(()=>this.queueDraft(),350);
@@ -101,7 +141,7 @@
         // Borrar el borrador solo después de guardar el texto correctamente.
         await this.queueDraft(null);
         if(this.isCurrent())this.loop.stop();
-        this.doc=doc;this.draft=null;this.screen='reader';this.announce('Nota guardada.');
+        this.doc=doc;this.draft=null;this.correction=null;this.correctionUndo=null;this.screen='reader';this.announce('Nota guardada.');
         this.list();
       }catch(error){this.error=error.message;this.conflict=['conflict','missing'].includes(error.code);}
       this.busy=false;if(this.isVisible())this.render();
@@ -173,6 +213,10 @@
         return;
       }
       const action=button.dataset.note;if(!action||this.busy)return;
+      if(action==='correct')return this.correct();
+      if(action==='correction-apply')return this.applyCorrection();
+      if(action==='correction-undo')return this.undoCorrection();
+      if(action==='correction-dismiss'){this.correction=null;this.renderCorrection();return;}
       if(action==='retry')return this.load();
       if(action==='new')return this.beginEdit();
       if(action==='edit')return this.beginEdit(this.doc);
@@ -180,7 +224,7 @@
       if(action==='remove')return this.remove();
       if(action==='discard'){
         this.busy=true;
-        this.queueDraft(null).then(()=>{this.draft=null;this.conflict=false;this.screen='shelf';},error=>{this.error=error.message;}).finally(()=>{this.busy=false;if(this.isVisible())this.render();});return;
+        this.queueDraft(null).then(()=>{this.draft=null;this.correction=null;this.correctionUndo=null;this.conflict=false;this.screen='shelf';},error=>{this.error=error.message;}).finally(()=>{this.busy=false;if(this.isVisible())this.render();});return;
       }
       if(['back','shelf','trash'].includes(action)){
         this.leave();this.openRevision++;this.screen='shelf';this.trash=action==='trash';this.query='';this.page=1;this.error='';this.render();this.list();this.main.scrollTop=0;return;

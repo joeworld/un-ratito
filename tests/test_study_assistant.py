@@ -98,6 +98,41 @@ class StudyTest(unittest.TestCase):
             with self.assertRaises(StudyError):self.library.assistant.pauses('a'*20001)
             network.assert_not_called()
 
+    def test_note_correction_only_sends_selected_text_and_never_saves_it(self):
+        note=self.library.dispatch({'action':'note-save','title':'Título privado','source':'Origen privado','text':'Yo he aprendido muchas cosa.'})
+        bodies=[]
+        self.library.assistant.transport=lambda body:(bodies.append(body) or self.response({'text':'He aprendido muchas cosas.','changes':['«Cosas» va en plural después de «muchas».']}))
+        result=self.library.dispatch({'action':'study-correct','text':'Yo he aprendido muchas cosa.'})
+        self.assertEqual(result['text'],'He aprendido muchas cosas.')
+        self.assertEqual(json.loads(bodies[0]['messages'][0]['content']),{'text':'Yo he aprendido muchas cosa.'})
+        self.assertNotIn('tools',bodies[0])
+        self.assertEqual(self.library.get(note['id']),note)
+
+    def test_correction_preserves_manual_pauses_and_line_breaks(self):
+        text='Este frase es natural. [pausa 1,5s]\n\nMe gusta.'
+        corrected='Esta frase es natural. [pausa 1,5s]\n\nMe gusta.'
+        self.library.assistant.transport=lambda body:self.response({'text':corrected,'changes':['«Esta» concuerda con «frase».']})
+        self.assertEqual(self.library.assistant.correct(text)['text'],corrected)
+        for bad in [corrected.replace('[pausa 1,5s]',''),corrected.replace('1,5s','2s'),corrected.replace('\n\n',' '),None,'', 'x'*9001]:
+            self.library.assistant.transport=lambda body:self.response({'text':bad,'changes':[]})
+            with self.assertRaises(StudyError):self.library.assistant.correct(text)
+        for changes in [None, [3], ['x'*301], ['cambio']*5]:
+            self.library.assistant.transport=lambda body:self.response({'text':corrected,'changes':changes})
+            with self.assertRaises(StudyError):self.library.assistant.correct(text)
+
+    def test_correction_limit_offline_incomplete_and_no_changes(self):
+        with patch.object(self.library.assistant,'call') as call:
+            for text in ['',None,'x'*6001,'Hola\x00']:
+                with self.assertRaises(StudyError):self.library.assistant.correct(text)
+            call.assert_not_called()
+        def offline(body):raise urllib.error.URLError('offline')
+        self.library.assistant.transport=offline
+        with self.assertRaisesRegex(StudyError,'conectar'):self.library.assistant.correct('Hola.')
+        self.library.assistant.transport=lambda body:{'stop_reason':'max_tokens','content':[]}
+        with self.assertRaisesRegex(StudyError,'incompleta'):self.library.assistant.correct('Hola.')
+        self.library.assistant.transport=lambda body:self.response({'text':'Hola.','changes':['No cambia.']})
+        self.assertEqual(self.library.assistant.correct('Hola.'),{'text':'Hola.','changes':[]})
+
     def test_key_uses_secure_store_or_session_and_errors_never_echo_secrets(self):
         assistant=Assistant()
         with patch('study_assistant.secure_store') as store:

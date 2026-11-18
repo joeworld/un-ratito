@@ -619,6 +619,7 @@ class Library:
             return Notes(self).dispatch(message)
         if isinstance(action, str) and action.startswith('study-'):
             try:
+                if action == 'study-correct': return self.assistant.correct(message.get('text'))
                 if action == 'study-pauses':
                     edited_segments(message.get('text'))
                     return self.assistant.pauses(message.get('text'))

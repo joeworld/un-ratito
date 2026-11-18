@@ -69,7 +69,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.5.0'
+          $version = '0.5.1'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -124,6 +124,8 @@ jobs:
           Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
 
           Novedades de esta versión:
+
+          - **Corregir con IA en Mis notas:** revisa una frase seleccionada o la nota completa con Claude, lee la propuesta y sus explicaciones y aplícala cuando quieras. Puedes deshacerla antes de seguir editando. Requiere conexión y saldo de Anthropic; escribir y escuchar notas sigue funcionando sin internet.
 
           - **Mis notas:** escribe o pega frases y apuntes de otros libros, conversaciones o aplicaciones. Puedes editarlos, buscarlos y escucharlos con la voz local, enteros o por partes. Incluye borradores y papelera para recuperar notas. Todo funciona sin conexión.
 
