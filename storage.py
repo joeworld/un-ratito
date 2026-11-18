@@ -50,7 +50,26 @@ def clean_state(value):
             return []
         return sorted({x for x in values if type(x) is int and 1 <= x <= 1100})
 
-    result = {'version': 2, 'startDate': date, 'saved': ids('saved'), 'learned': ids('learned'),
+    anchor = source.get('dailyAnchor')
+    try:
+        if (not isinstance(anchor, dict) or not isinstance(anchor.get('date'), str)
+                or len(anchor['date']) != 10 or type(anchor.get('offset')) is not int
+                or not 0 <= anchor['offset'] <= 1_000_000_000):
+            raise ValueError('rotación')
+        datetime.date.fromisoformat(anchor['date'])
+        anchor = {'date': anchor['date'], 'offset': anchor['offset']}
+    except (TypeError, ValueError):
+        anchor = {'date': date, 'offset': 0}
+    playback = source.get('dailyPlayback')
+    playback = playback if isinstance(playback, dict) else {}
+    repetitions = playback.get('repetitions')
+    count = source.get('dailyCount')
+    result = {'version': 3,
+              'dailyCount': max(1, min(30, count)) if type(count) is int else 5,
+              'dailyAnchor': anchor,
+              'dailyPlayback': {'repetitions': max(1, min(5, repetitions)) if type(repetitions) is int else 3,
+                                'loop': playback.get('loop') is not False},
+              'textSize': 'large' if source.get('textSize') == 'large' else 'normal', 'startDate': date, 'saved': ids('saved'), 'learned': ids('learned'),
               'words': clean_words(source.get('words')),
               'pinned': source.get('pinned', True) is not False,
               'level': source.get('level', '') if source.get('level', '') in ('', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2') else '',

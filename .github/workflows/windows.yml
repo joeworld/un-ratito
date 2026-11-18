@@ -67,7 +67,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.3.3'
+          $version = '0.4.0'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -123,6 +123,10 @@ jobs:
 
           Novedades de esta versión:
 
+          - **Ajustes:** elige de 1 a 30 frases al día, el nivel, la vista y el tamaño del texto. Configura las escuchas por frase, la velocidad, las pausas y el ciclo de Solo audio. Se guardan entre sesiones; las instalaciones anteriores conservan sus preferencias.
+
+          - **Escuchar guardadas:** reproduce todas tus frases favoritas con los mismos controles y ajustes de Hoy, sin el límite diario.
+
           - **Comprobación de Windows:** reintenta la limpieza si WebView2 tarda en liberar su caché temporal. Un bloqueo persistente de esa caché se registra como aviso, conservando el resultado real de las pruebas. Los demás errores siguen haciendo fallar la compilación.
 
           - **Sugerir pausas:** Claude propone descansos para el tramo que estás editando, sin cambiar palabras ni tus pausas. Puedes escuchar, ajustar o deshacer antes de guardar. Es opcional y requiere conexión y saldo de Anthropic.
@@ -135,7 +139,7 @@ jobs:
           - **Ayuda opcional para estudiar:** explicaciones con ejemplos y fuentes, y organización de documentos con Anthropic. Requiere tu propia clave, conexión y saldo; el aprendizaje local sigue funcionando sin internet.
           - Explicaciones más cómodas de leer, con subtítulos, listas, ejemplos destacados y citas desplegables.
 
-          Se conservan las 1.100 frases, el modo de escucha de las cinco diarias, el diccionario, el micrófono local y las vistas **compacta y ampliada**. Incluye los modelos de reconocimiento y pronunciación; no se descargan al estudiar.
+          Se conservan las 1.100 frases, el modo de escucha diaria, el diccionario, el micrófono local y las vistas **compacta y ampliada**. Incluye los modelos de reconocimiento y pronunciación; no se descargan al estudiar.
 
           El inglés solo aparece cuando pulsas «Ver significado en inglés». El progreso se guarda por usuario en `%LOCALAPPDATA%\un-ratito\estado.json`; la desinstalación lo conserva.
 

@@ -21,13 +21,23 @@
     return {speed:['slow','natural','fast'].includes(source.speed)?source.speed:'natural',pause,
       transition:Math.max(pause+1,seconds(source.transition,2,30,5))};
   }
+  function cleanDailyCount(value){return Number.isInteger(value)?Math.max(1,Math.min(30,value)):5;}
+  function cleanDailyPlayback(value){
+    const source=value&&typeof value==='object'?value:{};
+    return {repetitions:Number.isInteger(source.repetitions)?Math.max(1,Math.min(5,source.repetitions)):3,loop:source.loop!==false};
+  }
   function cleanWords(value){
     return Array.isArray(value)?[...new Set(value.filter(w=>typeof w==='string').map(w=>w.normalize('NFC').toLocaleLowerCase('es').trim().replace(/\s+/g,' ')).filter(w=>w.length<=100&&/^[\p{L}\p{M}]+(?:[ '’\-][\p{L}\p{M}]+)*$/u.test(w)))].slice(0,2000):[];
   }
   function cleanState(value, today = dateKey()) {
     const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const ids = list => Array.isArray(list) ? [...new Set(list.filter(id => Number.isInteger(id) && id >= 1 && id <= 1100))] : [];
-    return {version: 2, startDate: Number.isFinite(ordinal(source.startDate)) ? source.startDate : today,
+    const startDate=Number.isFinite(ordinal(source.startDate))?source.startDate:today;
+    const anchor=source.dailyAnchor;
+    const validAnchor=anchor&&Number.isFinite(ordinal(anchor.date))&&Number.isInteger(anchor.offset)&&anchor.offset>=0&&anchor.offset<=1e9;
+    return {version: 3, startDate, dailyCount:cleanDailyCount(source.dailyCount),
+      dailyAnchor:validAnchor?{date:anchor.date,offset:anchor.offset}:{date:startDate,offset:0},
+      dailyPlayback:cleanDailyPlayback(source.dailyPlayback),textSize:source.textSize==='large'?'large':'normal',
       saved: ids(source.saved), learned: ids(source.learned), words: cleanWords(source.words),
       level: ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(source.level) ? source.level : '',
       showEnglish: source.showEnglish === true,
@@ -53,12 +63,22 @@
     }
     return sequence;
   }
-  function daily(sequence, startDate, today = dateKey()) {
+  function daily(sequence, startDate, today = dateKey(), count = 5, startOffset = 0) {
     if (!sequence.length) return [];
     const difference = ordinal(today) - ordinal(startDate);
     const day = Number.isFinite(difference) ? Math.max(0, difference) : 0;
-    const offset = (day * 5) % sequence.length;
-    return Array.from({length: Math.min(5, sequence.length)}, (_, i) => sequence[(offset + i) % sequence.length]);
+    const size=cleanDailyCount(count);
+    const offset = ((Number.isInteger(startOffset)&&startOffset>=0?startOffset:0) + day * size) % sequence.length;
+    return Array.from({length: Math.min(size, sequence.length)}, (_, i) => sequence[(offset + i) % sequence.length]);
+  }
+  function changeDailyCount(value, count, today = dateKey()) {
+    const state=cleanState(value,today),next=cleanDailyCount(count);
+    if(next!==state.dailyCount){
+      const day=Math.max(0,ordinal(today)-ordinal(state.dailyAnchor.date));
+      state.dailyAnchor={date:today,offset:state.dailyAnchor.offset+(Number.isFinite(day)?day:0)*state.dailyCount};
+      state.dailyCount=next;
+    }
+    return state;
   }
   function filter(entries, {query = '', category = '', saved = null, level = ''} = {}) {
     const words = normalize(query).split(/\s+/).filter(Boolean);
@@ -83,7 +103,7 @@
     const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
   }
-  const api = {cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
+  const api = {cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Ratito = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -84,6 +84,61 @@ SCRIPT = r"""
     document.querySelector('[data-view="audio"]').click();
     check(document.querySelector('#audio-position').textContent==='Frase 1 de 5','volver-a-diarias');
     document.querySelector('#loop-stop').click();
+    document.querySelector('[data-view="settings"]').click();
+    check(!!document.querySelector('#setting-count'),'abrir-ajustes');
+    const setPreference=(id,value)=>{const field=document.querySelector(id);if(field.type==='checkbox')field.checked=value;else field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));};
+    setPreference('#setting-count','12');setPreference('#setting-repetitions','2');
+    setPreference('#setting-loop',false);setPreference('#setting-text','large');
+    setPreference('#setting-count','31');
+    check(document.querySelector('#setting-count').getAttribute('aria-invalid')==='true','limite-de-frases');
+    setPreference('#setting-count','12');
+    document.querySelector('[data-view="today"]').click();
+    check(document.querySelectorAll('.daily-list [data-phrase]').length===12,'doce-frases');
+    check(document.documentElement.dataset.textSize==='large','texto-grande');
+    document.querySelector('[data-view="audio"]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 1 de 12','audio-cantidad-configurable');
+    check(document.querySelector('#audio-repetitions').textContent.includes('de 2'),'audio-repeticiones-configurables');
+    document.querySelector('#loop-toggle').click();
+    for(let index=0;index<12;index++)document.querySelector('#loop-next').click();
+    check(document.querySelector('#audio-loop-status').textContent==='Has terminado la selección de hoy.','audio-sin-bucle');
+    document.querySelector('#loop-stop').click();
+    document.querySelector('[data-view="settings"]').click();
+    check(document.querySelector('#setting-count').value==='12','volver-a-ajustes');
+    document.querySelector('[data-view="saved"]').click();
+    check(!document.querySelector('[data-action="start-saved"]'),'guardadas-vacias');
+    document.querySelector('[data-view="today"]').click();
+    const favorites=[...document.querySelectorAll('[data-phrase]')].slice(0,2).map(button=>button.dataset.phrase);
+    for(const id of favorites){document.querySelector(`[data-phrase="${id}"]`).click();document.querySelector('#toggle-save').click();document.querySelector('#detail').close();}
+    document.querySelector('[data-view="saved"]').click();
+    document.querySelector('#search').value='sin coincidencias';document.querySelector('#search').dispatchEvent(new Event('input',{bubbles:true}));
+    document.querySelector('[data-action="start-saved"]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 1 de 2','audio-todas-las-guardadas');
+    check(document.querySelector('#audio-repetitions').textContent.includes('de 2'),'guardadas-mismas-repeticiones');
+    check(document.querySelector('.audio-side h2').textContent==='TUS FRASES GUARDADAS','origen-guardadas');
+    document.querySelector('#loop-toggle').click();
+    document.querySelector('[data-view="shadowing"]').click();
+    document.querySelector('[data-shadow="shelf"]').click();document.querySelectorAll('[data-story]')[1].click();
+    check(!document.querySelector('#audio-mini').hidden,'guardadas-al-abrir-lectura');
+    document.querySelector('#audio-mini [data-loop="next"]').click();
+    document.querySelector('[data-action="open-audio"]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 2 de 2','guardadas-control-desde-shadowing');
+    const savedPhrase=document.querySelector('#audio-phrase').textContent;
+    document.querySelector('[data-view="settings"]').click();
+    setPreference('#setting-count','1');setPreference('#setting-level','A1');
+    document.querySelector('[data-action="open-audio"]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 2 de 2'&&document.querySelector('#audio-phrase').textContent===savedPhrase,'guardadas-independientes-del-dia');
+    document.querySelector('#loop-next').click();
+    check(document.querySelector('#audio-loop-status').textContent==='Has escuchado todas tus frases guardadas.','guardadas-fin-del-ciclo');
+    document.querySelector('#loop-toggle').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 1 de 2','guardadas-volver-a-escuchar');
+    document.querySelector('[data-view="audio"]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 1 de 1'&&document.querySelector('.audio-side h2').textContent==='LAS FRASES DE HOY','guardadas-volver-a-hoy');
+    document.querySelector('#loop-stop').click();
+    document.querySelector('[data-view="settings"]').click();setPreference('#setting-count','12');setPreference('#setting-level','');
+    document.querySelector('[data-view="saved"]').click();document.querySelector('[data-action="start-saved"]').click();document.querySelector('#loop-toggle').click();
+    for(let index=0;index<2;index++){document.querySelector('[data-action="audio-detail"]').click();document.querySelector('#toggle-save').click();document.querySelector('#detail').close();}
+    check(!document.querySelector('#audio-phrase')&&document.querySelector('.empty h2').textContent==='Aún no hay frases guardadas.','guardadas-quitar-durante-escucha');
+    document.querySelector('[data-view="settings"]').click();
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
     window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report,page:{url:location.href,ready:document.readyState,text:document.body?.innerText.slice(0,1200),scripts:[...document.scripts].map(s=>s.src)}}});
@@ -136,7 +191,8 @@ def attach(app, report_path):
                 saved = app.store.read()
                 report['saved_preferences'] = saved['viewMode'] == 'expanded' and saved['audioSettings']['pause'] == 4 and saved['audioSettings']['transition'] == 8
                 report['saved_words'] = saved['words'] == ['sobremesa']
-                report['ok'] = report['saved_state'] and report['saved_preferences'] and report['saved_words']
+                report['saved_settings'] = saved['dailyCount'] == 12 and saved['dailyPlayback'] == {'repetitions': 2, 'loop': False} and saved['textSize'] == 'large'
+                report['ok'] = report['saved_state'] and report['saved_preferences'] and report['saved_words'] and report['saved_settings']
             path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
             app.window.destroy()
         else:

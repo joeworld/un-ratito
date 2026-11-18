@@ -72,6 +72,25 @@ class StorageTest(unittest.TestCase):
         self.assertEqual(data['saved'],[3])
         self.assertEqual(clean_state({'words':None})['words'],[])
 
+    def test_global_settings_roundtrip_and_migration(self):
+        old = {'version': 2, 'startDate': '2026-11-01', 'saved': [42], 'learned': [17]}
+        self.store.write(old)
+        state = self.store.read()
+        self.assertEqual(state['dailyCount'], 5)
+        self.assertEqual(state['dailyAnchor'], {'date': '2026-11-01', 'offset': 0})
+        self.assertEqual(state['dailyPlayback'], {'repetitions': 3, 'loop': True})
+        state.update(dailyCount=12, dailyAnchor={'date': '2026-11-18', 'offset': 85},
+                     dailyPlayback={'repetitions': 2, 'loop': False}, textSize='large')
+        self.store.write(state)
+        self.assertEqual(self.store.read(), state)
+        self.assertEqual(state['saved'], [42])
+        self.assertEqual(state['learned'], [17])
+        invalid = clean_state({'startDate':'2026-11-01','dailyCount':True,'dailyAnchor':{'date':'2026-02-30','offset':85},'dailyPlayback':{'repetitions':True,'loop':'no'},'textSize':'huge'})
+        self.assertEqual(invalid['dailyCount'], 5)
+        self.assertEqual(invalid['dailyAnchor'], {'date': '2026-11-01', 'offset': 0})
+        self.assertEqual(invalid['dailyPlayback'], {'repetitions': 3, 'loop': True})
+        self.assertEqual(invalid['textSize'], 'normal')
+
     def test_write_error_propagates(self):
         blocker = Path(self.temporary.name) / 'blocked'
         blocker.write_text('file')

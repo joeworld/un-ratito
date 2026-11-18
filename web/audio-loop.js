@@ -1,4 +1,4 @@
-/* Cinco frases, tres escuchas cada una. Una única pista activa, también en las pausas. */
+/* Una única pista activa, con escuchas y pausas ajustables. */
 (function(root){
   'use strict';
   function cleanSettings(value){
@@ -44,7 +44,7 @@
       if(this.mediaSession){
         try{
           this.mediaSession.playbackState=this.status==='playing'?'playing':this.status==='idle'?'none':'paused';
-          if(this.active&&this.metadata&&this.items.length)this.mediaSession.metadata=new this.metadata({title:this.items[this.index].phrase,artist:'Un ratito',album:this.program.title||'Las cinco de hoy'});
+          if(this.active&&this.metadata&&this.items.length)this.mediaSession.metadata=new this.metadata({title:this.items[this.index].phrase,artist:'Un ratito',album:this.program.title||'Las frases de hoy'});
         }catch(_){}
       }
     }
@@ -66,10 +66,10 @@
       if(!this.items.length){this.emit();return;}
       this.status='playing';this.controls();this.load();
     }
-    replace(items){
+    replace(items,program={}){
       const previous=this.status;
       if(previous==='idle'){this.items=[...items];this.emit();return;}
-      this.start(items);
+      this.start(items,this.settings,program);
       if(previous!=='playing')this.pause();
     }
     setProgram(program={}){

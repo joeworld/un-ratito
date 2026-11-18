@@ -42,3 +42,13 @@ test('Las pausas sugeridas son un borrador y no reemplazan cambios hechos durant
   const second=Section.prototype.suggestPauses.call(section);resolve({text:'Mi [pausa 1s] cambio manual.',count:1});await second;
   assert.equal(chunk.beforeSuggestion,'Mi cambio manual.');assert.equal(chunk.text,'Mi [pausa 1s] cambio manual.');
 });
+
+test('Abrir una historia conserva el audio de frases y detiene solo la lectura anterior',async()=>{
+  let current=false,stopped=0,persisted=0;
+  const section={stories:[{id:'one'},{id:'two'}],openRevision:0,isVisible:()=>false,isCurrent:()=>current,
+    loop:{snapshot:()=>({}),stop:()=>stopped++},persistPosition:()=>persisted++,state:{positions:{}}};
+  await Section.prototype.open.call(section,'one');
+  assert.equal(section.doc.id,'one');assert.equal(stopped,0);assert.equal(persisted,0);
+  current=true;await Section.prototype.open.call(section,'two');
+  assert.equal(section.doc.id,'two');assert.equal(stopped,1);assert.equal(persisted,1);
+});

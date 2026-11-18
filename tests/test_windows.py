@@ -33,7 +33,7 @@ class BridgeTest(unittest.TestCase):
     def test_progress_survives_initialize_and_update(self):
         self.send(type='initialize')
         self.assertEqual(self.messages[-1]['state']['saved'], [1, 500])
-        self.send(type='state', state={'saved': [1100], 'words':['sobremesa'], 'learned': [500], 'level': 'C2', 'pinned': True, 'showEnglish': True, 'viewMode':'expanded', 'audioSettings':{'speed':'slow','pause':4,'transition':8}})
+        self.send(type='state', state={'saved': [1100], 'words':['sobremesa'], 'learned': [500], 'level': 'C2', 'pinned': True, 'showEnglish': True, 'viewMode':'expanded', 'audioSettings':{'speed':'slow','pause':4,'transition':8},'dailyCount':12,'dailyAnchor':{'date':'2026-11-18','offset':85},'dailyPlayback':{'repetitions':2,'loop':False},'textSize':'large'})
         state = self.store.read()
         self.assertEqual(state['saved'], [1100])
         self.assertEqual(state['words'], ['sobremesa'])
@@ -44,6 +44,10 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(state['viewMode'], 'expanded')
         self.assertEqual(state['audioSettings'], {'speed':'slow','pause':4,'transition':8})
         self.assertTrue(self.messages[-1]['success'])
+        self.assertEqual(state['dailyCount'], 12)
+        self.assertEqual(state['dailyPlayback'], {'repetitions':2,'loop':False})
+        self.assertEqual(state['dailyAnchor'], {'date':'2026-11-18','offset':85})
+        self.assertEqual(state['textSize'], 'large')
 
     def test_pin_and_window_do_not_overwrite_progress(self):
         self.send(type='pin', pinned=True)

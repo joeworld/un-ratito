@@ -92,7 +92,7 @@
       try{
         const doc=this.stories.find(s=>s.id===id)||await this.request('get',{id});
         if(revision!==this.openRevision)return;
-        if(this.doc?.id!==id){this.persistPosition(this.loop.snapshot());this.loop.stop();this.lastSaved='';this.lastHighlight=-1;}
+        if(this.doc?.id!==id){if(this.isCurrent()){this.persistPosition(this.loop.snapshot());this.loop.stop();}this.lastSaved='';this.lastHighlight=-1;}
         this.doc=doc;this.screen='reader';this.error='';this.textPage=Math.floor((this.state.positions[id]?.index||0)/80);this.follow=true;
         if(this.isVisible()){this.render();this.main.scrollTop=0;}
       }catch(error){this.error=error.message;if(this.isVisible())this.render();}

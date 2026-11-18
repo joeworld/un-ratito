@@ -76,7 +76,7 @@ test('paginación cubre toda la colección y sus límites',()=>{
 });
 test('migra el progreso original, conserva nuevos IDs y valida preferencias',()=>{
   const state=core.cleanState({version:1,startDate:'2026-02-31',saved:[1,1,2,'3',null,501,1100,1101,-1],learned:'bad'},'2026-11-17');
-  assert.deepEqual(state,{version:2,startDate:'2026-11-17',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
+  assert.deepEqual(state,{version:3,startDate:'2026-11-17',dailyCount:5,dailyAnchor:{date:'2026-11-17',offset:0},dailyPlayback:{repetitions:3,loop:true},textSize:'normal',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).level,'C2');
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).showEnglish,false);
   assert.equal(core.cleanState({level:'C3'}).level,'');
@@ -92,4 +92,40 @@ test('Las palabras favoritas se normalizan sin alterar las frases guardadas',()=
   const value=core.cleanState({words:[' CAFÉ ','cafe\u0301','echar   humo','<script>',3,''],saved:[7]});
   assert.deepEqual(value.words,['café','echar humo']);assert.deepEqual(value.saved,[7]);
   assert.deepEqual(core.cleanState({words:null}).words,[]);
+});
+
+
+test('La cantidad diaria respeta los límites, evita duplicados y recorre el nivel completo',()=>{
+  for(const level of ['',...data.levels])for(const count of [1,3,7,12,30]){
+    const sequence=core.rotation(data,level),seen=new Set();
+    for(let day=0;day<Math.ceil(sequence.length/count);day++){
+      const items=core.daily(sequence,'2026-01-01',core.dateKey(new Date(2026,0,1+day,12)),count);
+      assert.equal(items.length,Math.min(count,sequence.length));
+      assert.equal(new Set(items.map(e=>e.id)).size,items.length);
+      items.forEach(e=>seen.add(e.id));
+    }
+    assert.equal(seen.size,sequence.length);
+  }
+  assert.deepEqual(core.daily([1,2],'2026-01-01','2026-01-01',30),[1,2]);
+  for(const invalid of [null,'12',NaN,Infinity,3.5,true])assert.equal(core.cleanDailyCount(invalid),5);
+  assert.equal(core.cleanDailyCount(100),30);assert.equal(core.cleanDailyCount(0),1);
+});
+test('Cambiar la cantidad conserva las frases de hoy y continúa sin saltos al día siguiente',()=>{
+  const sequence=core.rotation(data),today='2026-11-18';
+  let state=core.cleanState({startDate:'2026-11-01',saved:[42],learned:[17]});
+  const selection=(s,date=today)=>core.daily(sequence,s.dailyAnchor.date,date,s.dailyCount,s.dailyAnchor.offset);
+  const original=selection(state);
+  state=core.changeDailyCount(state,12,today);
+  assert.deepEqual(selection(state).slice(0,5),original);
+  assert.deepEqual(selection(state,'2026-11-19'),sequence.slice(97,109));
+  state=core.changeDailyCount(state,3,today);assert.deepEqual(selection(state),original.slice(0,3));
+  state=core.changeDailyCount(state,5,today);assert.deepEqual(selection(state),original);
+  assert.deepEqual(state.saved,[42]);assert.deepEqual(state.learned,[17]);
+  assert.deepEqual(core.cleanState(JSON.parse(JSON.stringify(state))),state);
+});
+test('Las preferencias antiguas conservan los valores predeterminados y rechazan datos inválidos',()=>{
+  const state=core.cleanState({startDate:'2026-11-01',dailyCount:'30',dailyAnchor:{date:'bad',offset:20},dailyPlayback:{repetitions:true,loop:'no'},textSize:'huge'});
+  assert.equal(state.dailyCount,5);assert.deepEqual(state.dailyAnchor,{date:'2026-11-01',offset:0});
+  assert.deepEqual(state.dailyPlayback,{repetitions:3,loop:true});assert.equal(state.textSize,'normal');
+  assert.deepEqual(core.cleanDailyPlayback({repetitions:99,loop:false}),{repetitions:5,loop:false});
 });

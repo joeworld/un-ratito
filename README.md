@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.3.3 corrige un fallo intermitente de la comprobación de Windows al cerrar su caché temporal. Incluye edición de lecturas con pausas, un diccionario con palabras favoritas y una sección de ayuda para aprender con Claude. Conserva Shadowing, PDF y Word, y la narración local.
+La versión 0.4.0 incorpora Ajustes: cantidad diaria de frases, nivel, escucha, tamaño del texto y vista. Guardadas permite escuchar todas tus frases favoritas con el mismo reproductor de Hoy. Conserva Shadowing, PDF y Word, el diccionario y la narración local.
 
-Descarga **Un-ratito-0.3.3-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.4.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -64,25 +64,38 @@ La chincheta de la barra superior mantiene la nota sobre las demás ventanas. Ar
 
 ## Aprender
 
-- **Hoy:** cinco expresiones diarias del nivel elegido. «Todos» mezcla la colección. Pulsa una para explorarla.
-- **Solo audio:** las cinco de hoy, tres veces cada una y en bucle.
+- **Hoy:** de 1 a 30 expresiones diarias del nivel elegido (5 por defecto). «Todos» mezcla la colección. Pulsa una para explorarla.
+- **Solo audio:** la selección de hoy, con repeticiones, pausas y bucle configurables.
 - **Biblioteca:** 1100 frases, búsqueda en español e inglés, filtro por nivel y tema y páginas de 20.
 - **Practicar:** inventa una respuesta a una situación y compárala con un modelo; o escucha una frase sin verla, escríbela y compruébala.
 - **Guardadas:** tus favoritas para volver a ellas. «Ya la entiendo» es una marca personal reversible.
 
 Cada frase tiene tres apartados: **Entender**, con explicación sencilla, significado en inglés y conversación; **Pronunciar**, con fonética y práctica oral; y **Usarla**, con estructura, matiz y, cuando procede, una alternativa. El inglés está **oculto por defecto**: pulsa «Ver significado en inglés» únicamente cuando lo necesites. Puedes ocultarlo de nuevo; al abrir otra frase vuelve a estar oculto, aunque antes hubieras activado la antigua preferencia global.
 
-Las cinco frases se mantienen durante todo el día según la fecha local y cambian al día siguiente, aunque la ventana siga abierta. Cada nivel recorre su colección antes de volver al principio. Al completar un nivel cuyo número de frases no es múltiplo de cinco, la siguiente selección continúa desde el inicio. Con «Todos», el ciclo dura 220 días; C1 y C2 tienen ciclos de 60 días cada uno. Cambiar de nivel no elimina el progreso.
+La selección se mantiene durante el día según la fecha local y cambia al día siguiente, aunque la ventana siga abierta. Cada nivel recorre su colección antes de volver al principio. La cantidad elegida determina cuánto avanza cada día. Al aumentar la cantidad se conservan las frases que ya tenías hoy y se añaden las siguientes; reducirla conserva las primeras. Cambiar de nivel no elimina el progreso.
+
+## Ajustes
+
+Abre **Ajustes** desde el botón de la cabecera de cualquier sección. Los cambios se guardan automáticamente, sin conexión, y se conservan al cerrar la aplicación.
+
+- **Tu día a día:** entre 1 y 30 frases, y nivel A1–C2 o todos los niveles.
+- **Tu espacio:** vista compacta o ampliada, y texto de estudio habitual o más grande. Afecta a frases, lecturas y explicaciones.
+- **Escucha de frases:** velocidad, 1–5 escuchas por frase, pausa entre repeticiones (1–10 s), pausa entre frases (hasta 30 s y siempre más larga) y repetición del ciclo. Los controles de Solo audio comparten estas preferencias. Shadowing conserva sus ajustes independientes.
+- **Ayuda y privacidad:** acceso a la ayuda opcional y a la información de la aplicación. Las traducciones siguen apareciendo solo al pedirlas.
+
+Las instalaciones anteriores conservan su progreso, nivel, vista y ajustes de audio. Siguen mostrando cinco frases, tres escuchas y un ciclo continuo hasta que elijas otra cosa. El navegador y la aplicación de escritorio mantienen sus preferencias por separado.
 
 ## Solo audio
 
-Pulsa **Solo audio** desde Hoy o la navegación: comienza a reproducir las cinco frases del día y nivel elegido. Cada frase suena **tres veces**; hay una pausa entre repeticiones y otra más larga antes de la siguiente. Al terminar las cinco, vuelve a la primera sin límite de vueltas.
+Pulsa **Solo audio** desde Hoy o la navegación para escuchar la selección del día y nivel elegido. Por defecto, cada frase suena **tres veces** y el ciclo vuelve a empezar. En **Ajustes → Escucha de frases** puedes elegir de una a cinco escuchas, la velocidad, las pausas y si quieres detenerte al completar la selección.
 
-**Pausar/Reanudar** conserva el punto de la frase o de la pausa. **Siguiente** pasa a otra frase y reinicia sus tres repeticiones; si habías pausado, sigue en pausa. **Detener** termina la sesión. La pantalla indica frase, repetición y vuelta; un reproductor pequeño permite controlar la escucha al consultar otras secciones.
+Desde **Guardadas → Escuchar guardadas** puedes reproducir todas tus frases favoritas, sin el límite diario ni los filtros de nivel, búsqueda o tema. Se utiliza el mismo reproductor de Hoy y sus ajustes de velocidad, pausas, repeticiones y ciclo continuo. El minirreproductor permite seguir escuchándolas mientras recorres otras secciones.
+
+**Pausar/Reanudar** conserva el punto de la frase o de la pausa. **Siguiente** pasa a otra frase y reinicia sus repeticiones; si habías pausado, sigue en pausa. **Detener** termina la sesión. La pantalla indica frase, repetición y vuelta; un reproductor pequeño permite controlar la escucha al consultar otras secciones.
 
 En **Ajustar la escucha** puedes elegir **Despacio**, **Natural** o **Un poco más rápido (1,15×)**, una pausa de 1–10 segundos entre repeticiones y otra de hasta 30 segundos entre frases, siempre más larga. Por defecto son 2 y 5 segundos. Se reutilizan los audios ya incluidos: Despacio usa la grabación lenta existente. La selección del archivo lento y la duración de las pausas se aplican a partir de la siguiente repetición o pausa. Los ajustes se guardan, pero abrir la aplicación nunca inicia sonido por sorpresa.
 
-Cambiar de nivel o de día actualiza las cinco frases y comienza un ciclo nuevo, conservando si habías pausado. Escuchar una frase por separado, reproducir tu grabación o abrir el micrófono pone Solo audio en pausa para que no se mezclen sonidos. Puedes reanudarlo después.
+Cambiar de nivel o de día actualiza la selección diaria y comienza un ciclo nuevo, conservando si habías pausado. Escuchar una frase por separado, reproducir tu grabación o abrir el micrófono pone Solo audio en pausa para que no se mezclen sonidos. Puedes reanudarlo después.
 
 La reproducción continúa al cambiar de sección, pestaña o aplicación, o al minimizar la ventana. Las pausas usan segmentos de audio silencioso y el evento `ended`, sin temporizadores encadenados; se aprovechan los controles multimedia del sistema mediante Media Session cuando están disponibles. Mantén la aplicación abierta y el ordenador despierto. La suspensión del dispositivo, el cierre de la pestaña y las restricciones de batería de algunos móviles pueden interrumpirla; no se promete reproducción en esas condiciones. Véanse [los controles multimedia del navegador](https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API) y [las restricciones de temporizadores en segundo plano de Chromium](https://developer.chrome.com/blog/timer-throttling-in-chrome-88).
 

@@ -53,7 +53,7 @@ class NativeBridgeTest(unittest.TestCase):
     def test_progress_is_persisted_without_losing_window_preferences(self):
         self.app.state['pinned'] = False
         self.app.state['window'] = {'width':420, 'height':730}
-        self.send({'type':'state', 'state':{'startDate':'2026-11-17', 'saved':[7,10], 'learned':[7], 'viewMode':'expanded', 'audioSettings':{'speed':'slow','pause':4,'transition':8}}})
+        self.send({'type':'state', 'state':{'startDate':'2026-11-17', 'saved':[7,10], 'learned':[7], 'viewMode':'expanded', 'audioSettings':{'speed':'slow','pause':4,'transition':8},'dailyCount':12,'dailyAnchor':{'date':'2026-11-18','offset':85},'dailyPlayback':{'repetitions':2,'loop':False},'textSize':'large'}})
         saved = StateStore(self.path).read()
         self.assertEqual(saved['saved'],[7,10])
         self.assertEqual(saved['learned'],[7])
@@ -62,6 +62,10 @@ class NativeBridgeTest(unittest.TestCase):
         self.assertFalse(saved['pinned'])
         self.assertEqual(saved['window']['width'],420)
         self.assertIn('true', self.app.webview.evaluate_javascript.call_args.args[0])
+        self.assertEqual(saved['dailyCount'], 12)
+        self.assertEqual(saved['dailyPlayback'], {'repetitions':2,'loop':False})
+        self.assertEqual(saved['dailyAnchor'], {'date':'2026-11-18','offset':85})
+        self.assertEqual(saved['textSize'], 'large')
 
     def test_invalid_messages_cannot_reset_progress(self):
         self.app.state['saved']=[7]

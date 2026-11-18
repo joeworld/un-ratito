@@ -112,3 +112,28 @@ test('Las pausas del texto se respetan en escucha y se amplían para practicar',
   audio.end();assert.equal(audio.src,'pause:4');audio.end();audio.end();assert.equal(audio.src,'pause:5');
   p.start(text,{}, {repetitions:1,loop:false,transition:2});audio.end();assert.equal(audio.src,'pause:2');
 });
+
+
+test('La selección configurable respeta repeticiones, final y sustitución del día sin volver a cinco',()=>{
+  const {audio,p}=setup(),selection=Array.from({length:12},(_,i)=>({...items[0],id:i+1}));
+  const program={repetitions:2,loop:false};
+  p.start(selection,{},program);
+  for(let i=0;i<12;i++)for(let j=0;j<2;j++){assert.equal(p.index,i);audio.end();audio.end();}
+  assert.equal(p.status,'ended');assert.equal(p.snapshot().total,12);
+  p.replace(selection.slice(0,7),program);
+  assert.equal(p.status,'paused');assert.equal(p.program.repetitions,2);assert.equal(p.program.loop,false);assert.equal(p.items.length,7);
+  p.resume();p.pause();p.replace(selection.slice(0,1),{repetitions:1,loop:true});
+  assert.equal(p.status,'paused');p.resume();audio.end();audio.end();assert.equal(p.cycle,2);
+});
+
+test('Guardadas usa el mismo ciclo y conserva la frase al actualizar la lista',()=>{
+  const {audio,p}=setup(),favorites=[items[1],items[4]],program={repetitions:2,loop:true,title:'Tus frases guardadas'};
+  p.start(favorites,{speed:'slow',pause:3,transition:6},program);
+  for(let cycle=1;cycle<=2;cycle++)for(let index=0;index<2;index++)for(let repetition=1;repetition<=2;repetition++){
+    assert.equal(p.snapshot().entry.id,favorites[index].id);assert.equal(p.cycle,cycle);
+    audio.end();assert.equal(audio.src,repetition===2?'pause:6':'pause:3');audio.end();
+  }
+  p.next();p.pause();p.replace([items[0],...favorites],{...program,index:2});
+  assert.equal(p.snapshot().entry.id,5);assert.equal(p.status,'paused');assert.equal(p.program.title,'Tus frases guardadas');
+  p.replace([],program);assert.equal(p.status,'idle');assert.equal(audio.src,'');
+});
