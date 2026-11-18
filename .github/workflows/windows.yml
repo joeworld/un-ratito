@@ -71,7 +71,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.6.0'
+          $version = '0.6.1'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

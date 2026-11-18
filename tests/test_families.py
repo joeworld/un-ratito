@@ -1,4 +1,3 @@
-import copy
 import json
 from pathlib import Path
 import tempfile
@@ -29,7 +28,7 @@ class FamilyTests(unittest.TestCase):
             self.calls.append(body)
             return {'stop_reason':'end_turn','content':[{'type':'text','text':json.dumps({'variants':self.result})}]}
         self.library.assistant.transport=transport
-        catalog=json.loads(Path('catalogo.json').read_text())
+        catalog=json.loads(Path('catalogo.json').read_text(encoding='utf-8'))
         self.parent=next(e['id'] for e in catalog['entries'] if e['phrase']=='Hay que ponerse las pilas.')
         self.message={'action':'family-generate','parent':self.parent,'settings':{'conjugations':2,'subjunctives':2,'person':'varied'}}
 
