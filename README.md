@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.4.1 permite seleccionar cualquier frase de la lista de Solo audio, tanto en Hoy como en Guardadas. Incluye Ajustes: cantidad diaria de frases, nivel, escucha, tamaño del texto y vista. Guardadas permite escuchar todas tus frases favoritas con el mismo reproductor de Hoy. Conserva Shadowing, PDF y Word, el diccionario y la narración local.
+La versión 0.5.0 incorpora **Mis notas**: un banco personal de frases y apuntes, con edición, búsqueda, borradores, papelera y escucha local. Conserva la lista de Solo audio interactiva, los Ajustes, Guardadas, Shadowing, PDF y Word y el diccionario.
 
-Descarga **Un-ratito-0.4.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.5.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -145,6 +145,17 @@ En la aplicación de escritorio, **Grabar mi voz** activa el micrófono. **Termi
 Las tomas son temporales: se borran del disco al terminar el análisis o al cancelar/cerrar. La reproducción posterior utiliza una copia en memoria que desaparece al cambiar de panel o cerrar. No hay reconocimiento ni síntesis en la nube. En una vista de navegador, se conservan el audio y los ejercicios escritos; el micrófono local pertenece a la ventana de escritorio.
 
 Si no se oye el audio, revisa la salida de sonido del sistema. Si no se abre el micrófono, revisa la entrada predeterminada y los permisos del sistema. El motor de reconocimiento se carga con la primera toma, por lo que ese primer análisis puede tardar un poco más.
+
+## Mis notas: tu banco de repaso
+
+En **Mis notas → Nueva nota**, escribe o pega una expresión, un ejemplo o algo que hayas aprendido fuera de Un ratito. El título y el origen son opcionales. Se admiten hasta 20.000 caracteres por nota y 500 notas activas; la lista tiene búsqueda por título, contenido y origen y páginas de 20 notas.
+
+- **Guardar nota** permite leerla y editarla después. El borrador se guarda mientras escribes y al cambiar de sección; puedes retomarlo al abrir de nuevo la aplicación.
+- **Escuchar** utiliza la misma voz local y el mismo reproductor que Hoy y Shadowing. Lee la nota completa por párrafos, sin las repeticiones de las frases diarias. Pulsa cualquier párrafo para escucharlo de nuevo; puedes pausar, reanudar, detener, avanzar y cambiar la velocidad. El minirreproductor permite seguir escuchando al cambiar de sección.
+- Los saltos de línea introducen descansos y puedes escribir marcas como `[pausa 2s]` para indicar un silencio, entre 0,2 y 30 segundos. No se leen esas marcas en voz alta.
+- **Mover a la papelera** aparta una nota sin borrarla definitivamente. **Papelera → Recuperar** la devuelve a tu banco.
+
+No se necesita IA ni internet: el texto y el audio permanecen en este ordenador. Los archivos están en `shadowing/notes/`, junto a la carpeta de progreso; la papelera está en `shadowing/notes-trash/`. El navegador local y la aplicación comparten las notas, pero conservan borradores separados. Si editas la misma nota en dos ventanas, se detecta el conflicto y puedes conservar tu versión como una nota nueva. Los borradores se guardan después de una breve pausa al escribir; espera a que aparezca «Borrador guardado» antes de cerrar.
 
 ## Shadowing: historias y documentos propios
 

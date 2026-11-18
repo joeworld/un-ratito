@@ -241,10 +241,15 @@ class Library:
         return {'word': True, 'pdf': bool(importlib.util.find_spec('pypdf')),
                 'voice': bool(importlib.util.find_spec('piper') and (ROOT / 'models/davefx/voice.onnx').is_file())}
 
+    def document_path(self, identifier):
+        if not isinstance(identifier, str) or not identifier.startswith('pdf-'):
+            raise ShadowError('Abre Mis notas para modificar tus apuntes.')
+        return self.path(identifier)
+
     def path(self, identifier):
-        if not isinstance(identifier, str) or not re.fullmatch(r'pdf-[a-f0-9]{24}', identifier):
+        if not isinstance(identifier, str) or not re.fullmatch(r'(?:pdf|note)-[a-f0-9]{24}', identifier):
             raise ShadowError('No se ha encontrado el documento.')
-        return self.directory / 'documents' / f'{identifier}.json'
+        return self.directory / ('notes' if identifier.startswith('note-') else 'documents') / f'{identifier}.json'
 
     def state(self):
         path = self.directory / 'state.json'
@@ -267,7 +272,7 @@ class Library:
             doc['narration'] = narration_groups(doc['segments'])
             return doc
         except (OSError, ValueError) as error:
-            raise ShadowError('No se ha podido abrir este documento. Puedes volver a importar el PDF.') from error
+            raise ShadowError('No se ha podido abrir esta nota. Comprueba que sigue en Mis notas.' if isinstance(identifier,str) and identifier.startswith('note-') else 'No se ha podido abrir este documento. Puedes volver a importar el PDF.') from error
 
     def list(self):
         documents = []
@@ -447,7 +452,7 @@ class Library:
         return True
 
     def delete(self, identifier):
-        self.path(identifier)
+        self.document_path(identifier)
         with self.voice_lock, self.locked():
             path = self.path(identifier)
             state = self.state()
@@ -516,7 +521,7 @@ class Library:
 
     def edit(self, message):
         identifier = message.get('id')
-        self.path(identifier)
+        self.document_path(identifier)
         title, changes = message.get('title'), message.get('changes')
         if not isinstance(title, str) or not title.strip() or len(title) > 160:
             raise ShadowError('Pon un título de hasta 160 caracteres.')
@@ -570,6 +575,7 @@ class Library:
             return {'document': doc, 'position': position}
 
     def organize(self, identifier):
+        self.document_path(identifier)
         path = self.path(identifier)
         doc = self.get(identifier)
         suggestion = self.assistant.organize(doc)
@@ -590,6 +596,7 @@ class Library:
             return latest
 
     def restore(self, identifier):
+        self.document_path(identifier)
         with self.locked():
             doc = self.get(identifier)
             original = doc.pop('originalStructure', None)
@@ -607,6 +614,9 @@ class Library:
         if not isinstance(message, dict):
             raise ShadowError('La solicitud no es válida.')
         action = message.get('action')
+        if isinstance(action, str) and action.startswith(('note-', 'notes-')):
+            from notes import Notes
+            return Notes(self).dispatch(message)
         if isinstance(action, str) and action.startswith('study-'):
             try:
                 if action == 'study-pauses':

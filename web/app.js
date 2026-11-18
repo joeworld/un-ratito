@@ -65,7 +65,7 @@
     return `<div class="view-actions"><button class="settings-launch" data-view="settings" aria-label="Abrir ajustes" title="Ajustes"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--paper)"/><circle cx="15" cy="17" r="3" fill="var(--paper)"/></svg><span>Ajustes</span></button><button class="view-toggle" data-action="toggle-view" aria-label="${expanded?'Cambiar a vista compacta':'Cambiar a vista ampliada'}"><span aria-hidden="true">↔</span> ${expanded?'Compacta':'Ampliar'}</button></div>`;
   }
   function applyView(){document.documentElement.dataset.view=state.viewMode;document.documentElement.dataset.textSize=state.textSize;}
-  let shadow=null,audioContext='daily';
+  let shadow=null,notes=null,audioContext='daily';
   const loop=new window.RatitoAudio.Player({audio:new Audio(),onChange:updateAudioUI,beforePlay:stopMedia,
     mediaSession:navigator.mediaSession,metadata:window.MediaMetadata,
     onProgress:snapshot=>{if(audioContext==='shadow')shadow?.persistPosition(snapshot);}});
@@ -74,6 +74,11 @@
     isVisible:()=>view==='shadowing',isCurrent:()=>audioContext==='shadow',
     activate:()=>{audioContext='shadow';stopMedia();}});
   const studyHelp=new window.RatitoStudy((action,values)=>{if(!shadow.isNative)shadow.remote=location.protocol==='http:';return shadow.request(action,values);},isNative);
+  notes=new window.RatitoNotes.Section({main,loop,isNative,viewControl,announce,request:studyHelp.request,
+    isVisible:()=>view==='notes',isCurrent:()=>audioContext==='notes',getSpeed:()=>state.audioSettings.speed,
+    activate:()=>{if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);audioContext='notes';stopMedia();},
+    audioSource:(doc,entry,speed)=>shadow.source(doc.id,entry.id,speed,entry.end,doc.revision),
+    refreshMini:()=>updateMini(loop.snapshot())});
   const vocabulary=new window.RatitoVocabularySection({main,getWords:()=>state.words,setWords:words=>{state.words=core.cleanWords(words);save();},viewControl,announce});
   const learningPanel=document.createElement('div');learningPanel.className='learning-panel';
   const learningHelp=new window.RatitoStudy(studyHelp.request,isNative,learningPanel);let learningOpened=false;
@@ -101,6 +106,7 @@
   }
   function updateAudioUI(snapshot){
     if(audioContext==='shadow'){shadow?.update(snapshot);updateMini(snapshot);return;}
+    if(audioContext==='notes'){notes?.update(snapshot);updateMini(snapshot);return;}
     const items=audioItems(),entry=snapshot.status==='idle'?items[0]:(snapshot.entry||items[0]),index=snapshot.status==='idle'?0:snapshot.index;
     if(view==='audio'&&$('#audio-phrase')&&entry){
       $('#audio-position').textContent=`Frase ${index+1} de ${items.length}`;
@@ -119,12 +125,12 @@
     updateMini(snapshot);
   }
   function updateMini(snapshot){
-    const isShadow=audioContext==='shadow',entry=snapshot.entry;
+    const isShadow=audioContext==='shadow',isNote=audioContext==='notes',entry=snapshot.entry;
     const mini=$('#audio-mini');
-    mini.hidden=!loop.active||snapshot.status==='ended'||(isShadow?view==='shadowing'&&shadow.screen==='reader':view==='audio');
+    mini.hidden=!loop.active||snapshot.status==='ended'||(isShadow?view==='shadowing'&&shadow.screen==='reader':isNote?view==='notes'&&notes.screen==='reader':view==='audio');
     if(!mini.hidden&&entry){
       if(!mini.firstElementChild)mini.innerHTML='<button class="mini-title" data-action="open-audio"><span></span><strong></strong></button><button data-loop="toggle"></button><button data-loop="next" aria-label="Siguiente frase" title="Siguiente frase">→</button><button data-loop="stop" aria-label="Detener" title="Detener">■</button>';
-      mini.querySelector('.mini-title span').textContent=`${isShadow?'SHADOWING':audioContext==='saved'?'GUARDADAS':'SOLO AUDIO'} · ${snapshot.index+1}/${snapshot.total} · ${snapshot.repetition}/${snapshot.repetitions}`;
+      mini.querySelector('.mini-title span').textContent=`${isShadow?'SHADOWING':isNote?'MIS NOTAS':audioContext==='saved'?'GUARDADAS':'SOLO AUDIO'} · ${snapshot.index+1}/${snapshot.total} · ${snapshot.repetition}/${snapshot.repetitions}`;
       mini.querySelector('.mini-title strong').textContent=entry.phrase;
       const toggle=mini.querySelector('[data-loop="toggle"]');
       toggle.textContent=snapshot.status==='playing'?'Ⅱ':'▶';toggle.setAttribute('aria-label',audioButton(snapshot));toggle.title=audioButton(snapshot);
@@ -137,7 +143,10 @@
     if(start&&!loop.active)loop.start(audioItems(),state.audioSettings,phraseProgram());
   }
   function audioCommand(command,fromMini=false){
-    if(audioContext==='shadow'||(!fromMini&&view==='shadowing'&&shadow.screen==='reader'))return shadow.command(command);
+    if(!fromMini&&view==='notes'&&notes.screen==='reader')return notes.command(command);
+    if(!fromMini&&view==='shadowing'&&shadow.screen==='reader')return shadow.command(command);
+    if(audioContext==='notes')return notes.command(command);
+    if(audioContext==='shadow')return shadow.command(command);
     if(command==='stop')loop.stop();
     else if(command==='next')loop.next();
     else if(loop.status==='playing')loop.pause();
@@ -201,11 +210,11 @@
   }
   function render(){
     const scroll=main.scrollTop;
-    if(view==='today')renderHome();else if(view==='audio')renderAudio();else if(view==='practice')renderPractice();else if(view==='shadowing')shadow.render();else if(view==='dictionary')vocabulary.render();else if(view==='learn')renderLearning();else if(view==='settings')main.innerHTML=window.RatitoSettings.render(state,isNative);else renderLibrary();
+    if(view==='today')renderHome();else if(view==='audio')renderAudio();else if(view==='practice')renderPractice();else if(view==='shadowing')shadow.render();else if(view==='notes')notes.render();else if(view==='dictionary')vocabulary.render();else if(view==='learn')renderLearning();else if(view==='settings')main.innerHTML=window.RatitoSettings.render(state,isNative);else renderLibrary();
     document.querySelectorAll('[data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
     $('#saved-count').textContent=state.saved.length||'';main.scrollTop=scroll;updateAudioUI(loop.snapshot());
   }
-  function changeView(next){if(next==='settings'&&view!=='settings')settingsReturn=view;if(shadow.screen==='editor')shadow.captureEdit();if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
+  function changeView(next){notes.leave();if(next==='settings'&&view!=='settings')settingsReturn=view;if(shadow.screen==='editor')shadow.captureEdit();if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
   function detailPanel(entry){
     if(detailTab==='understand')return `<p class="meaning">${escape(entry.meaning)}</p><button class="english-reveal" id="reveal-english" aria-expanded="${englishRevealed}" aria-controls="phrase-english">${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span></button><div id="phrase-english" class="english-translation" ${englishRevealed?'':'hidden'}><span class="section-label">SIGNIFICADO EN INGLÉS</span><p lang="en">${escape(entry.english)}</p></div><button class="text-button study-launch" data-study-context="${escape(entry.phrase)}">Tengo una duda sobre esta frase ↗</button><section class="usage-section"><h3>Cuándo y cómo usarla</h3><p>${escape(entry.usage)}</p></section><section class="conversation" aria-label="Ejemplo de conversación"><h3>En una conversación</h3>${entry.dialogue.map(line=>`<p>${escape(line)}</p>`).join('')}</section>`;
     if(detailTab==='use')return `<section class="usage-section"><span class="section-label">EN QUÉ FIJARTE</span><h3 class="focus-title">${escape(entry.focus)}</h3><p>${escape(entry.nuance||entry.usage)}</p></section>${entry.alternative?`<section class="alternative"><h3>Otra forma de decirlo</h3><p class="alternative-phrase">${escape(entry.alternative)}</p><p class="tiny-note">Elige la versión que encaje con la confianza y la situación.</p></section>`:''}<section class="transfer-exercise"><h3>Llévala a tu vida</h3><p>Piensa en una situación parecida de tu casa, tu trabajo o tus amigos. Di la frase adaptándola a esa situación.</p><button class="secondary full-width" data-detail-tab="pronounce">Ensayarla en voz alta →</button></section>`;
@@ -317,7 +326,7 @@
       case 'toggle-view':if(shadow.screen==='editor')shadow.captureEdit();state.viewMode=state.viewMode==='expanded'?'compact':'expanded';applyView();save();render();document.querySelector('[data-action="toggle-view"]')?.focus({preventScroll:true});return;
       case 'start-daily':openAudio();if(loop.status==='paused')loop.resume();return;
       case 'start-saved':openAudio(true,'saved');if(loop.status==='paused'||loop.status==='ended')loop.resume();return;
-      case 'open-audio':if(audioContext==='shadow'){view='shadowing';shadow.screen=shadow.previewing?'editor':'reader';render();return;}return openAudio(false,audioContext);
+      case 'open-audio':if(audioContext==='notes'){view='notes';notes.screen='reader';render();return;}if(audioContext==='shadow'){view='shadowing';shadow.screen=shadow.previewing?'editor':'reader';render();return;}return openAudio(false,audioContext);
       case 'audio-detail':return openPhrase((loop.snapshot().entry||audioItems()[0]).id,audioItems().map(entry=>entry.id));
       case 'stop-audio':return stopAudio();
       case 'next-phrase':return nextPhrase(1);
@@ -353,7 +362,7 @@
       if(audioContext!=='shadow')loop.configure(state.audioSettings);
     }else if(key.startsWith('daily.')){
       state.dailyPlayback=core.cleanDailyPlayback({...state.dailyPlayback,[key.slice(6)]:value});
-      if(audioContext!=='shadow'){loop.setProgram(phraseProgram());loop.emit();}
+      if(['daily','saved'].includes(audioContext)){loop.setProgram(phraseProgram());loop.emit();}
     }else return;
     save();
     const transition=document.querySelector('[data-preference="audio.transition"]');
@@ -395,7 +404,7 @@
   function checkDay(){const current=core.dateKey();if(current===date)return;date=current;refreshAudio();if(view==='today')render();announce(`Un nuevo día. Ya tienes ${daily().length} ${daily().length===1?'frase nueva':'frases nuevas'}.`);}
   setInterval(checkDay,15000);window.addEventListener('focus',checkDay);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
-  window.addEventListener('beforeunload',()=>{if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);loop.stop();stopMedia();});
+  window.addEventListener('beforeunload',()=>{notes.leave();if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);loop.stop();stopMedia();});
   document.addEventListener('play',event=>{if(event.target.closest?.('#record-result')){loop.pause();stopAudio();}},true);
   if(!isNative)$('#storage-description').textContent='Esta vista guarda tu progreso en este navegador, por separado de la aplicación de escritorio. El audio funciona sin internet; la grabación y su análisis están en la ventana de escritorio.';
   if(window.NATIVE_CAPABILITIES?.pin){

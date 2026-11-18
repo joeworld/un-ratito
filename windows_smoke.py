@@ -158,6 +158,32 @@ SCRIPT = r"""
     for(let index=0;index<2;index++){document.querySelector('[data-action="audio-detail"]').click();document.querySelector('#toggle-save').click();document.querySelector('#detail').close();}
     check(!document.querySelector('#audio-phrase')&&document.querySelector('.empty h2').textContent==='Aún no hay frases guardadas.','guardadas-quitar-durante-escucha');
     document.querySelector('[data-view="settings"]').click();
+    // Mis notas atraviesa el puente nativo, persiste y usa el mismo audio local.
+    const until=async(selector)=>{for(let i=0;i<100;i++){const node=document.querySelector(selector);if(node)return node;await new Promise(resolve=>setTimeout(resolve,100));}throw new Error('No apareció '+selector);};
+    const writeNote=(id,value)=>{const node=document.querySelector(id);node.value=value;node.dispatchEvent(new Event('input',{bubbles:true}));};
+    document.querySelector('[data-view="notes"]').click();
+    (await until('[data-note="new"]')).click();
+    writeNote('#note-title','Una nota de prueba');writeNote('#note-text','Me viene de perlas.\n\nNos ponemos al día.');writeNote('#note-source','Una conversación');
+    document.querySelector('[data-view="today"]').click();document.querySelector('[data-view="notes"]').click();
+    check(document.querySelector('#note-text').value.includes('Nos ponemos al día.'),'notas-borrador-al-navegar');
+    document.querySelector('#note-form').requestSubmit();
+    await until('[data-note="edit"]');
+    check(document.querySelectorAll('[data-note-part]').length===2,'notas-guardar-y-leer');
+    document.querySelector('#loop-toggle').click();
+    for(let i=0;i<150&&document.querySelector('#note-audio-status').textContent!=='Escuchando';i++)await new Promise(resolve=>setTimeout(resolve,100));
+    check(document.querySelector('#note-audio-status').textContent==='Escuchando','notas-voz-local');
+    document.querySelector('#loop-toggle').click();document.querySelector('[data-view="today"]').click();
+    check(!document.querySelector('#audio-mini').hidden&&document.querySelector('.mini-title').textContent.includes('MIS NOTAS'),'notas-reproductor-compartido');
+    document.querySelector('[data-action="open-audio"]').click();document.querySelector('[data-note="edit"]').click();
+    writeNote('#note-text','Estaba a punto de salir.');document.querySelector('#note-form').requestSubmit();await until('[data-note="edit"]');
+    check(document.querySelector('[data-note-part]').textContent==='Estaba a punto de salir.','notas-editar');
+    document.querySelector('[data-note="remove"]').click();await until('[data-note="trash"]');document.querySelector('[data-note="trash"]').click();
+    (await until('[data-note-restore]')).click();
+    for(let i=0;i<100&&document.querySelector('[data-note-restore]');i++)await new Promise(resolve=>setTimeout(resolve,100));
+    document.querySelector('[data-note="shelf"]').click();await until('[data-note-open]');
+    writeNote('#notes-search','conversacion');
+    check((await until('[data-note-open]')).textContent.includes('Estaba a punto de salir.'),'notas-recuperar');
+    document.querySelector('[data-view="settings"]').click();
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
     window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report,page:{url:location.href,ready:document.readyState,text:document.body?.innerText.slice(0,1200),scripts:[...document.scripts].map(s=>s.src)}}});

@@ -210,10 +210,10 @@
         gap:turns?p.pause:0,transition:p.mode==='listen'?p.narrationPause:turns?Math.max(p.pause,p.transition):p.transition,
         source:(entry,speed)=>this.source(id,entry.id,speed,entry.end)};
     }
-    async source(id,index,speed,end){
+    async source(id,index,speed,end,revision){
       const doc=this.stories.find(s=>s.id===id);
       if(doc)return end===undefined?doc.segments[index].audio[speed]:doc.narration.find(group=>group.id===index&&group.end===end).audio[speed];
-      const key=`${id}:${index}:${end??'phrase'}:${speed}`;
+      const key=`${id}:${index}:${end??'phrase'}:${speed}${revision===undefined?'':':'+revision}`;
       if(!this.cache.has(key)){
         const promise=this.request('audio',{id,index,speed,end}).then(data=>{
           const raw=atob(data.split(',')[1]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));

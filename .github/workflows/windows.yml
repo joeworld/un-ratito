@@ -33,6 +33,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p test_windows.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_notes.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p test_shadowing.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p test_study_assistant.py
@@ -67,7 +69,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.4.1'
+          $version = '0.5.0'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -122,6 +124,8 @@ jobs:
           Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
 
           Novedades de esta versión:
+
+          - **Mis notas:** escribe o pega frases y apuntes de otros libros, conversaciones o aplicaciones. Puedes editarlos, buscarlos y escucharlos con la voz local, enteros o por partes. Incluye borradores y papelera para recuperar notas. Todo funciona sin conexión.
 
           - **Lista de escucha interactiva:** pulsa cualquier frase de Hoy o Guardadas para volver a ella. Reinicia sus repeticiones y conserva la pausa. «Entender esta frase» abre su explicación. Compatible con ratón, teclado y pantalla táctil.
 
