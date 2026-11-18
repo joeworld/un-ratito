@@ -26,6 +26,15 @@
     const source=value&&typeof value==='object'?value:{};
     return {repetitions:Number.isInteger(source.repetitions)?Math.max(1,Math.min(5,source.repetitions)):3,loop:source.loop!==false};
   }
+  function cleanFamilySettings(value){
+    const source=value&&typeof value==='object'?value:{};
+    const count=key=>Number.isInteger(source[key])?Math.max(0,Math.min(5,source[key])):2;
+    return {conjugations:count('conjugations'),subjunctives:count('subjunctives'),person:['varied','yo','tú','él/ella','nosotros','vosotros','ellos/ellas'].includes(source.person)?source.person:'varied',autoSave:source.autoSave===true};
+  }
+  function savedFamily(entries,saved,variants){
+    const grouped=new Map();for(const variant of variants.filter(v=>v.saved)){if(!grouped.has(variant.parent))grouped.set(variant.parent,[]);grouped.get(variant.parent).push(variant);}
+    return entries.flatMap(entry=>[...(saved.includes(entry.id)?[entry]:[]),...(grouped.get(entry.id)||[])]);
+  }
   function cleanWords(value){
     return Array.isArray(value)?[...new Set(value.filter(w=>typeof w==='string').map(w=>w.normalize('NFC').toLocaleLowerCase('es').trim().replace(/\s+/g,' ')).filter(w=>w.length<=100&&/^[\p{L}\p{M}]+(?:[ '’\-][\p{L}\p{M}]+)*$/u.test(w)))].slice(0,2000):[];
   }
@@ -37,7 +46,7 @@
     const validAnchor=anchor&&Number.isFinite(ordinal(anchor.date))&&Number.isInteger(anchor.offset)&&anchor.offset>=0&&anchor.offset<=1e9;
     return {version: 3, startDate, dailyCount:cleanDailyCount(source.dailyCount),
       dailyAnchor:validAnchor?{date:anchor.date,offset:anchor.offset}:{date:startDate,offset:0},
-      dailyPlayback:cleanDailyPlayback(source.dailyPlayback),textSize:source.textSize==='large'?'large':'normal',
+      familySettings:cleanFamilySettings(source.familySettings),dailyPlayback:cleanDailyPlayback(source.dailyPlayback),textSize:source.textSize==='large'?'large':'normal',
       saved: ids(source.saved), learned: ids(source.learned), words: cleanWords(source.words),
       level: ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(source.level) ? source.level : '',
       showEnglish: source.showEnglish === true,
@@ -103,7 +112,7 @@
     const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
   }
-  const api = {cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
+  const api = {cleanFamilySettings, savedFamily, cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Ratito = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

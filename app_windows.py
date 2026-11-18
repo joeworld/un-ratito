@@ -57,7 +57,7 @@ class Desktop:
         elif kind == 'state' and isinstance(message.get('state'), dict):
             content = clean_state(message['state'])
             with self.lock:
-                for key in ('startDate', 'saved', 'words', 'learned', 'level', 'viewMode', 'audioSettings', 'dailyCount', 'dailyAnchor', 'dailyPlayback', 'textSize'):
+                for key in ('startDate', 'saved', 'words', 'learned', 'level', 'viewMode', 'audioSettings', 'dailyCount', 'dailyAnchor', 'dailyPlayback', 'textSize', 'familySettings'):
                     self.state[key] = content[key]
                 self.state['showEnglish'] = False
                 success = self.persist()

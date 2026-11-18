@@ -614,6 +614,9 @@ class Library:
         if not isinstance(message, dict):
             raise ShadowError('La solicitud no es válida.')
         action = message.get('action')
+        if isinstance(action, str) and action.startswith('family-'):
+            from families import Families
+            return Families(self).dispatch(message)
         if isinstance(action, str) and action.startswith(('note-', 'notes-')):
             from notes import Notes
             return Notes(self).dispatch(message)

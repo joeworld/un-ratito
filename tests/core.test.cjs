@@ -76,7 +76,7 @@ test('paginación cubre toda la colección y sus límites',()=>{
 });
 test('migra el progreso original, conserva nuevos IDs y valida preferencias',()=>{
   const state=core.cleanState({version:1,startDate:'2026-02-31',saved:[1,1,2,'3',null,501,1100,1101,-1],learned:'bad'},'2026-11-17');
-  assert.deepEqual(state,{version:3,startDate:'2026-11-17',dailyCount:5,dailyAnchor:{date:'2026-11-17',offset:0},dailyPlayback:{repetitions:3,loop:true},textSize:'normal',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
+  assert.deepEqual(state,{familySettings:{conjugations:2,subjunctives:2,person:'varied',autoSave:false},version:3,startDate:'2026-11-17',dailyCount:5,dailyAnchor:{date:'2026-11-17',offset:0},dailyPlayback:{repetitions:3,loop:true},textSize:'normal',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).level,'C2');
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).showEnglish,false);
   assert.equal(core.cleanState({level:'C3'}).level,'');
@@ -128,4 +128,13 @@ test('Las preferencias antiguas conservan los valores predeterminados y rechazan
   assert.equal(state.dailyCount,5);assert.deepEqual(state.dailyAnchor,{date:'2026-11-01',offset:0});
   assert.deepEqual(state.dailyPlayback,{repetitions:3,loop:true});assert.equal(state.textSize,'normal');
   assert.deepEqual(core.cleanDailyPlayback({repetitions:99,loop:false}),{repetitions:5,loop:false});
+});
+
+test('family settings persist and mixed favourites stay grouped by their original phrase',()=>{
+  const settings={conjugations:0,subjunctives:3,person:'vosotros',autoSave:true};
+  assert.deepEqual(core.cleanState({familySettings:settings}).familySettings,settings);
+  assert.deepEqual(core.cleanFamilySettings({conjugations:true,subjunctives:99,person:'bad'}),{conjugations:2,subjunctives:5,person:'varied',autoSave:false});
+  const entries=[{id:1},{id:2},{id:3}],variants=[{id:'variant-a',parent:1,saved:true},{id:'variant-b',parent:2,saved:false},{id:'variant-c',parent:2,saved:true}];
+  assert.deepEqual(core.savedFamily(entries,[1,3],variants).map(e=>e.id),[1,'variant-a','variant-c',3]);
+  assert.deepEqual(core.cleanState({saved:['variant-a',1]}).saved,[1]);
 });

@@ -215,7 +215,7 @@
       if(doc)return end===undefined?doc.segments[index].audio[speed]:doc.narration.find(group=>group.id===index&&group.end===end).audio[speed];
       const key=`${id}:${index}:${end??'phrase'}:${speed}${revision===undefined?'':':'+revision}`;
       if(!this.cache.has(key)){
-        const promise=this.request('audio',{id,index,speed,end}).then(data=>{
+        const promise=this.request(id.startsWith('variant-')?'family-audio':'audio',{id,index,speed,end}).then(data=>{
           const raw=atob(data.split(',')[1]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
           return URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
         }).catch(error=>{this.cache.delete(key);throw error;});

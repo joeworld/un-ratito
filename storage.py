@@ -34,6 +34,16 @@ def clean_words(value):
     return words
 
 
+def clean_family_settings(value):
+    source = value if isinstance(value, dict) else {}
+    def count(key):
+        value = source.get(key)
+        return max(0, min(5, value)) if type(value) is int else 2
+    return {'conjugations': count('conjugations'), 'subjunctives': count('subjunctives'),
+            'person': source.get('person') if source.get('person') in ('varied','yo','tú','él/ella','nosotros','vosotros','ellos/ellas') else 'varied',
+            'autoSave': source.get('autoSave') is True}
+
+
 def clean_state(value):
     source = value if isinstance(value, dict) else {}
     date = source.get('startDate')
@@ -64,7 +74,7 @@ def clean_state(value):
     playback = playback if isinstance(playback, dict) else {}
     repetitions = playback.get('repetitions')
     count = source.get('dailyCount')
-    result = {'version': 3,
+    result = {'version': 3, 'familySettings': clean_family_settings(source.get('familySettings')),
               'dailyCount': max(1, min(30, count)) if type(count) is int else 5,
               'dailyAnchor': anchor,
               'dailyPlayback': {'repetitions': max(1, min(5, repetitions)) if type(repetitions) is int else 3,

@@ -192,6 +192,30 @@ SCRIPT = r"""
     writeNote('#notes-search','conversacion');
     check((await until('[data-note-open]')).textContent.includes('Estaba a punto de salir.'),'notas-recuperar');
     document.querySelector('[data-view="settings"]').click();
+    setPreference('#family-setting-conjugations','1');setPreference('#family-setting-subjunctives','1');setPreference('#family-setting-person','vosotros');
+    document.querySelector('[data-view="library"]').click();writeNote('#search','Hay que ponerse las pilas');
+    document.querySelector('[data-phrase]').click();document.querySelector('[data-family-open]').click();
+    check(document.querySelector('#family-summary').textContent==='1 conjugación · 1 frase con subjuntivo','familia-ajustes-compartidos');
+    document.querySelector('[data-family-generate]').click();await until('[data-family-select]');
+    check(document.querySelectorAll('[data-family-select]').length===2,'familia-generar-cantidades');
+    check(!document.querySelector('[data-family-remove]'),'familia-revisar-antes-de-guardar');
+    document.querySelector('[data-family-save]').click();await until('[data-family-remove]');
+    check(document.querySelector('#saved-count').textContent==='2','familia-guardar');
+    document.querySelector('[data-family-close]').click();document.querySelector('#toggle-save').click();document.querySelector('#detail').close();
+    document.querySelector('[data-view="saved"]').click();
+    check(document.querySelectorAll('[data-phrase]').length===3,'familia-guardadas-mezcladas');
+    document.querySelector('[data-action="start-saved"]').click();queueClick(1);
+    for(let i=0;i<150&&document.querySelector('#audio-loop-status').textContent!=='Escuchando';i++)await new Promise(resolve=>setTimeout(resolve,100));
+    check(document.querySelector('#audio-loop-status').textContent==='Escuchando'&&document.querySelector('#audio-phrase').textContent==='Os pusisteis las pilas.','familia-voz-local-en-lista');
+    document.querySelector('#loop-toggle').click();queueClick(2);
+    check(document.querySelector('#loop-toggle').textContent==='Reanudar','familia-elegir-en-pausa');
+    document.querySelector('[data-action="audio-detail"]').click();
+    check(document.querySelector('.variant-origin').textContent.includes('Hay que ponerse las pilas.'),'familia-volver-al-origen');
+    document.querySelector('#toggle-save').click();
+    for(let i=0;i<100&&document.querySelector('#toggle-save').getAttribute('aria-pressed')==='true';i++)await new Promise(resolve=>setTimeout(resolve,50));
+    check(document.querySelector('#toggle-save').getAttribute('aria-pressed')==='false','familia-quitar-guardada');
+    document.querySelector('#detail').close();document.querySelector('#loop-stop').click();
+    document.querySelector('[data-view="settings"]').click();
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
     window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report,page:{url:location.href,ready:document.readyState,text:document.body?.innerText.slice(0,1200),scripts:[...document.scripts].map(s=>s.src)}}});
@@ -244,7 +268,8 @@ def attach(app, report_path):
                 saved = app.store.read()
                 report['saved_preferences'] = saved['viewMode'] == 'expanded' and saved['audioSettings']['pause'] == 4 and saved['audioSettings']['transition'] == 8
                 report['saved_words'] = saved['words'] == ['sobremesa']
-                report['saved_settings'] = saved['dailyCount'] == 12 and saved['dailyPlayback'] == {'repetitions': 2, 'loop': False} and saved['textSize'] == 'large'
+                report['saved_families'] = saved['familySettings'] == {'conjugations': 1, 'subjunctives': 1, 'person': 'vosotros', 'autoSave': False}
+                report['saved_settings'] = report['saved_families'] and saved['dailyCount'] == 12 and saved['dailyPlayback'] == {'repetitions': 2, 'loop': False} and saved['textSize'] == 'large'
                 report['ok'] = report['saved_state'] and report['saved_preferences'] and report['saved_words'] and report['saved_settings']
             path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
             app.window.destroy()
@@ -260,6 +285,18 @@ def attach(app, report_path):
                     return {'stop_reason': 'end_turn', 'content': [{'type': 'text', 'text':
                         json.dumps({'text': 'Esta frase.', 'changes': ['«Esta» concuerda con «frase».']})}]}
                 assistant.transport = correction
+            if (isinstance(message, dict) and message.get('type') == 'shadowing'
+                    and message.get('action') == 'family-generate' and app.shadowing):
+                assistant = app.shadowing.library.assistant
+                assistant.session_key = 'sk-ant-ci-placeholder'
+                def family(body):
+                    settings = json.loads(body['messages'][0]['content'])['settings']
+                    assert settings == {'conjugations': 1, 'subjunctives': 1, 'person': 'vosotros'}
+                    rows = [{'phrase': text, 'kind': kind, 'form': form, 'meaning': 'Esforzarse.', 'usage': 'Al animar al equipo.', 'level': 'B1'} for text,kind,form in [
+                        ('Os pusisteis las pilas.', 'conjugation', 'Vosotros · pretérito indefinido'),
+                        ('Espero que os pongáis las pilas.', 'subjunctive', 'Vosotros · presente de subjuntivo')]]
+                    return {'stop_reason': 'end_turn', 'content': [{'type': 'text', 'text': json.dumps({'variants': rows})}]}
+                assistant.transport = family
             handle(message)
     app.handle = receive
     def loaded():

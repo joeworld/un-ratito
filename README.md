@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.5.1 añade **Corregir con IA** en Mis notas: revisa una frase seleccionada o tu nota, compara la propuesta y decide si quieres aplicarla. Incluye explicaciones breves y una opción para deshacer; el resto del aprendizaje sigue funcionando sin conexión.
+La versión 0.6.0 añade **Familias de frases**: crea conjugaciones y frases con subjuntivo a partir de una expresión, escúchalas y añádelas a Guardadas. Puedes elegir cantidades, personas y guardado automático en Ajustes.
 
-Descarga **Un-ratito-0.5.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.6.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -300,3 +300,14 @@ py -3.12 -m venv .venv
 ```
 
 El instalador queda en `release/`. El modelo de síntesis Piper no se incluye en Windows porque todos los audios ya están preparados. Las licencias de Python y sus dependencias se conservan en `_internal/third_party/python-packages` dentro de la instalación; se incluyen también la licencia del diccionario y la ficha de la voz. Referencias técnicas: [pywebview](https://pywebview.flowrl.com/), [sounddevice](https://python-sounddevice.readthedocs.io/) y [distribución oficial de WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution).
+
+
+## Familias de frases
+
+Abre una expresión de Hoy, Biblioteca o Guardadas y pulsa **Familia de esta frase**. En **Qué quieres practicar** (o **Ajustes → Familias de frases**) elige de 0 a 5 conjugaciones y de 0 a 5 frases con subjuntivo, con al menos una variante en total. Puedes variar las personas o centrarte en yo, tú, él/ella, nosotros, vosotros o ellos/ellas. Por defecto se proponen dos de cada tipo.
+
+Pulsa **Crear variantes con IA**, escucha cada propuesta y selecciona las que quieras añadir a Guardadas. El subjuntivo aparece en oraciones completas, con su contexto; cada variante indica la persona y el tiempo. Si activas **Guardar todas al generar**, se añaden directamente. Las propuestas son orientativas: revísalas antes de aprenderlas.
+
+**Escuchar guardadas** mezcla tus expresiones originales y sus variantes con los mismos controles, pausas y repeticiones. Abre una variante para consultar su uso, escucharla despacio, quitarla de Guardadas o volver a su expresión original. Las variantes retiradas siguen en su familia y puedes recuperarlas sin otra consulta.
+
+Solo la generación usa Anthropic: envía la expresión, su significado, hasta 40 variantes previas y tus opciones; requiere una clave configurada, conexión y saldo. Escuchar, guardar y recuperar las propuestas funciona sin internet con la voz local existente. Las familias se conservan en `shadowing/families.json`, junto a tus documentos; copia también este archivo si llevas el progreso a otro ordenador. El límite local es de 2.000 variantes. La biblioteca de familias es compartida por las ventanas de este ordenador; las preferencias de navegador y escritorio siguen siendo independientes.
