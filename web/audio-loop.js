@@ -64,7 +64,7 @@
       this.setProgram(program);this.index=Math.max(0,Math.min(this.items.length-1,Number.isInteger(program.index)?program.index:0));
       this.offset=Number.isFinite(program.offset)?Math.max(0,Math.min(300,program.offset)):0;
       if(!this.items.length){this.emit();return;}
-      this.status='playing';this.controls();this.load();
+      this.status=program.autoplay===false?'paused':'playing';this.controls();this.load();
     }
     replace(items,program={}){
       const previous=this.status;

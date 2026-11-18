@@ -137,3 +137,14 @@ test('Guardadas usa el mismo ciclo y conserva la frase al actualizar la lista',(
   assert.equal(p.snapshot().entry.id,5);assert.equal(p.status,'paused');assert.equal(p.program.title,'Tus frases guardadas');
   p.replace([],program);assert.equal(p.status,'idle');assert.equal(audio.src,'');
 });
+
+test('Elegir una frase reinicia su audio y sus repeticiones, manteniendo la pausa',()=>{
+  const {audio,p}=setup();p.start(items);audio.end();audio.end();
+  assert.equal(p.repetition,2);
+  p.seek(4,p.status==='playing');assert.equal(p.index,4);assert.equal(p.repetition,1);assert.equal(p.phase,'phrase');assert.equal(p.status,'playing');assert.equal(audio.currentTime,0);
+  audio.end();p.pause();p.seek(1,p.status==='playing');
+  assert.equal(p.index,1);assert.equal(p.phase,'phrase');assert.equal(p.status,'paused');assert.equal(audio.paused,true);assert.equal(audio.src,'2.ogg');
+  p.stop();p.start(items,{speed:'slow'},{index:3,repetitions:2,loop:false,autoplay:false});
+  assert.equal(p.status,'paused');assert.equal(p.index,3);assert.equal(audio.src,'4-slow.ogg');assert.equal(audio.paused,true);
+  p.resume();assert.equal(audio.paused,false);assert.equal(p.program.repetitions,2);assert.equal(p.program.loop,false);
+});

@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Instalar en Windows
 
-La versión 0.4.0 incorpora Ajustes: cantidad diaria de frases, nivel, escucha, tamaño del texto y vista. Guardadas permite escuchar todas tus frases favoritas con el mismo reproductor de Hoy. Conserva Shadowing, PDF y Word, el diccionario y la narración local.
+La versión 0.4.1 permite seleccionar cualquier frase de la lista de Solo audio, tanto en Hoy como en Guardadas. Incluye Ajustes: cantidad diaria de frases, nivel, escucha, tamaño del texto y vista. Guardadas permite escuchar todas tus frases favoritas con el mismo reproductor de Hoy. Conserva Shadowing, PDF y Word, el diccionario y la narración local.
 
-Descarga **Un-ratito-0.4.0-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.4.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -90,6 +90,8 @@ Las instalaciones anteriores conservan su progreso, nivel, vista y ajustes de au
 Pulsa **Solo audio** desde Hoy o la navegación para escuchar la selección del día y nivel elegido. Por defecto, cada frase suena **tres veces** y el ciclo vuelve a empezar. En **Ajustes → Escucha de frases** puedes elegir de una a cinco escuchas, la velocidad, las pausas y si quieres detenerte al completar la selección.
 
 Desde **Guardadas → Escuchar guardadas** puedes reproducir todas tus frases favoritas, sin el límite diario ni los filtros de nivel, búsqueda o tema. Se utiliza el mismo reproductor de Hoy y sus ajustes de velocidad, pausas, repeticiones y ciclo continuo. El minirreproductor permite seguir escuchándolas mientras recorres otras secciones.
+
+Pulsa una frase de la lista para seleccionarla y volver a su primera repetición. Si el audio está sonando, continúa desde esa frase; si está pausado o detenido, queda en pausa. **Entender esta frase** abre la explicación de la seleccionada. También puedes recorrer la lista con Tab y elegir con Enter o espacio.
 
 **Pausar/Reanudar** conserva el punto de la frase o de la pausa. **Siguiente** pasa a otra frase y reinicia sus repeticiones; si habías pausado, sigue en pausa. **Detener** termina la sesión. La pantalla indica frase, repetición y vuelta; un reproductor pequeño permite controlar la escucha al consultar otras secciones.
 

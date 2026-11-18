@@ -96,7 +96,7 @@
   function renderAudio(){
     const items=audioItems(),saved=audioContext==='saved';
     if(!items.length){main.innerHTML=`<section class="audio-page"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><div class="empty"><h2>Aún no hay frases guardadas.</h2><p>Guarda alguna frase para escucharla aquí.</p><button class="primary" data-view="saved">Ir a Guardadas</button></div></section>`;return;}
-    main.innerHTML=`<section class="audio-page"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><p class="collection-count">${items.length} ${items.length===1?'frase':'frases'}. ${state.dailyPlayback.repetitions===1?'Una escucha':state.dailyPlayback.repetitions+' escuchas'}. A tu ritmo.</p>${saved?'<button class="text-button audio-source-back" data-view="saved">← Tus frases guardadas</button>':levelControl()}<div class="audio-layout"><div class="listening-room"><div class="audio-kicker"><span id="audio-position"></span><span id="audio-cycle"></span></div><h2 id="audio-phrase" tabindex="-1"></h2><p id="audio-topic" class="audio-topic"></p><div id="audio-repetitions" class="repeat-dots" aria-label="Repeticiones"></div><p id="audio-loop-status" class="loop-status" role="status"></p>${window.RatitoAudio.controls()}<div id="cycle-progress" class="cycle-progress" aria-label="Progreso del ciclo"></div><button class="audio-explore text-button" data-action="audio-detail">Entender esta frase</button></div><aside class="audio-side"><h2 class="section-label">${saved?'TUS FRASES GUARDADAS':'LAS FRASES DE HOY'}</h2><ol class="audio-queue">${items.map((entry,index)=>`<li data-queue-index="${index}"><span class="queue-number">${String(index+1).padStart(2,'0')}</span><span>${escape(entry.phrase)}</span></li>`).join('')}</ol><details class="audio-settings"><summary>Ajustar la escucha</summary>${window.RatitoSettings.audioFields(state,'loop')}</details><details class="background-help"><summary>Escuchar en segundo plano</summary><p>Puedes cambiar de ventana o minimizar Un ratito. Mantén la aplicación abierta y el ordenador despierto. En el móvil, la reproducción con la pantalla bloqueada depende del navegador y del ahorro de batería.</p></details></aside></div></section>`;
+    main.innerHTML=`<section class="audio-page"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><p class="collection-count">${items.length} ${items.length===1?'frase':'frases'}. ${state.dailyPlayback.repetitions===1?'Una escucha':state.dailyPlayback.repetitions+' escuchas'}. A tu ritmo.</p>${saved?'<button class="text-button audio-source-back" data-view="saved">← Tus frases guardadas</button>':levelControl()}<div class="audio-layout"><div class="listening-room"><div class="audio-kicker"><span id="audio-position"></span><span id="audio-cycle"></span></div><h2 id="audio-phrase" tabindex="-1"></h2><p id="audio-topic" class="audio-topic"></p><div id="audio-repetitions" class="repeat-dots" aria-label="Repeticiones"></div><p id="audio-loop-status" class="loop-status" role="status"></p>${window.RatitoAudio.controls()}<div id="cycle-progress" class="cycle-progress" aria-label="Progreso del ciclo"></div><button class="audio-explore text-button" data-action="audio-detail">Entender esta frase</button></div><aside class="audio-side"><h2 class="section-label">${saved?'TUS FRASES GUARDADAS':'LAS FRASES DE HOY'}</h2><ol class="audio-queue">${items.map((entry,index)=>`<li><button class="queue-phrase" data-queue-index="${index}" aria-label="Ir a la frase ${index+1}: ${escape(entry.phrase)}"><span class="queue-number" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span>${escape(entry.phrase)}</span></button></li>`).join('')}</ol><details class="audio-settings"><summary>Ajustar la escucha</summary>${window.RatitoSettings.audioFields(state,'loop')}</details><details class="background-help"><summary>Escuchar en segundo plano</summary><p>Puedes cambiar de ventana o minimizar Un ratito. Mantén la aplicación abierta y el ordenador despierto. En el móvil, la reproducción con la pantalla bloqueada depende del navegador y del ahorro de batería.</p></details></aside></div></section>`;
     updateAudioUI(loop.snapshot());
   }
   function updateAudioUI(snapshot){
@@ -143,6 +143,13 @@
     else if(loop.status==='playing')loop.pause();
     else if(loop.active)loop.resume();
     else loop.start(audioItems(),state.audioSettings,phraseProgram());
+  }
+  function selectAudio(index){
+    const items=audioItems();
+    if(view!=='audio'||audioContext==='shadow'||!Number.isInteger(index)||index<0||index>=items.length)return;
+    stopMedia();
+    if(!loop.active)loop.start(items,state.audioSettings,{...phraseProgram(),index,autoplay:false});
+    else loop.seek(index,loop.status==='playing');
   }
   function refreshAudio(){if(audioContext==='daily'){loop.replace(daily(),phraseProgram());if(view==='audio')renderAudio();}}
   function refreshSavedAudio(){
@@ -277,6 +284,7 @@
       if(native({type:'pin',pinned})){button.setAttribute('aria-pressed',String(pinned));button.textContent=pinned?'Fijada encima':'Fijar encima';}
       return;
     }
+    if(button.dataset.queueIndex!==undefined)return selectAudio(Number(button.dataset.queueIndex));
     if(button.dataset.loop)return audioCommand(button.dataset.loop,Boolean(button.closest('#audio-mini')));
     if(button.dataset.view)return changeView(button.dataset.view);
     if(button.dataset.close)return $(`#${button.dataset.close}`).close();

@@ -43,6 +43,14 @@ SCRIPT = r"""
     document.querySelector('[data-action="start-daily"]').click();
     document.querySelector('#loop-toggle').click();
     check(document.querySelector('#loop-toggle').getAttribute('aria-label')==='Reanudar Solo audio','audio-pausa');
+    const queueClick=index=>document.querySelector(`button[data-queue-index="${index}"]`).click();
+    queueClick(4);
+    check(document.querySelector('#audio-position').textContent==='Frase 5 de 5'&&document.querySelector('#loop-toggle').textContent==='Reanudar','elegir-frase-en-pausa');
+    check(document.querySelector('[data-queue-index="4"]').getAttribute('aria-current')==='true','frase-elegida-marcada');
+    document.querySelector('#loop-toggle').click();queueClick(2);
+    check(document.querySelector('#audio-position').textContent==='Frase 3 de 5'&&document.querySelector('#loop-toggle').textContent==='Pausar','elegir-frase-reproduciendo');
+    document.querySelector('#loop-toggle').click();queueClick(0);
+
     document.querySelector('#loop-next').click();
     check(document.querySelector('#audio-position').textContent==='Frase 2 de 5','audio-siguiente');
     const pause=document.querySelector('#loop-pause'),transition=document.querySelector('#loop-transition');
@@ -50,6 +58,10 @@ SCRIPT = r"""
     transition.value='8';transition.dispatchEvent(new Event('input',{bubbles:true}));
     document.querySelector('#loop-stop').click();
     check(document.querySelector('#loop-next').disabled,'audio-detenido');
+    queueClick(3);
+    check(document.querySelector('#audio-position').textContent==='Frase 4 de 5'&&document.querySelector('#loop-toggle').textContent==='Reanudar','elegir-frase-despues-de-detener');
+    document.querySelector('#loop-stop').click();
+
     document.querySelector('[data-view="shadowing"]').click();
     for(let attempt=0;attempt<100&&(!document.querySelector('[data-shadow="import"]')||document.querySelector('[data-shadow="import"]').disabled);attempt++)await new Promise(resolve=>setTimeout(resolve,100));
     check(document.querySelectorAll('[data-story]').length===3,'tres-lecturas');
@@ -115,6 +127,13 @@ SCRIPT = r"""
     check(document.querySelector('#audio-position').textContent==='Frase 1 de 2','audio-todas-las-guardadas');
     check(document.querySelector('#audio-repetitions').textContent.includes('de 2'),'guardadas-mismas-repeticiones');
     check(document.querySelector('.audio-side h2').textContent==='TUS FRASES GUARDADAS','origen-guardadas');
+    queueClick(1);
+    check(document.querySelector('#audio-position').textContent==='Frase 2 de 2','elegir-frase-guardada');
+    const chosenPhrase=document.querySelector('#audio-phrase').textContent;
+    document.querySelector('[data-action="audio-detail"]').click();
+    check(document.querySelector('#detail-title').textContent===chosenPhrase,'entender-frase-elegida');
+    document.querySelector('#detail').close();queueClick(0);
+
     document.querySelector('#loop-toggle').click();
     document.querySelector('[data-view="shadowing"]').click();
     document.querySelector('[data-shadow="shelf"]').click();document.querySelectorAll('[data-story]')[1].click();

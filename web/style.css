@@ -207,3 +207,6 @@ main{min-height:0;min-width:0}.top-actions{display:flex;align-items:center;gap:1
 .listen-saved{margin-bottom:8px}.saved-listen-note{margin-bottom:20px}.audio-source-back{padding-left:0;margin:0 0 20px}.cycle-progress{flex-wrap:wrap}.cycle-progress span{min-width:3px}
 
 .cycle-progress progress{width:100%;height:4px;accent-color:var(--green);border:0}.cycle-progress progress::-webkit-progress-bar{background:var(--line)}.cycle-progress progress::-webkit-progress-value{background:var(--green)}
+
+/* La lista de escucha también permite volver a cualquier frase. */
+.audio-queue li{display:block;padding:0}.queue-phrase{display:flex;align-items:baseline;gap:12px;width:100%;min-height:44px;padding:10px 8px;text-align:left;font:inherit;line-height:inherit;color:inherit;border-radius:4px;transition:background-color .15s ease}.queue-phrase:hover{background:#eeefd9;color:var(--green)}.audio-queue .queue-phrase[aria-current]{background:#e9edd7;box-shadow:inset 2px 0 var(--green)}.queue-phrase:focus-visible{outline:2px solid var(--green);outline-offset:2px}.queue-phrase>span:last-child{min-width:0;overflow-wrap:anywhere}

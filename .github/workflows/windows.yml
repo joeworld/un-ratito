@@ -67,7 +67,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.4.0'
+          $version = '0.4.1'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -122,6 +122,8 @@ jobs:
           Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
 
           Novedades de esta versión:
+
+          - **Lista de escucha interactiva:** pulsa cualquier frase de Hoy o Guardadas para volver a ella. Reinicia sus repeticiones y conserva la pausa. «Entender esta frase» abre su explicación. Compatible con ratón, teclado y pantalla táctil.
 
           - **Ajustes:** elige de 1 a 30 frases al día, el nivel, la vista y el tamaño del texto. Configura las escuchas por frase, la velocidad, las pausas y el ciclo de Solo audio. Se guardan entre sesiones; las instalaciones anteriores conservan sus preferencias.
 
