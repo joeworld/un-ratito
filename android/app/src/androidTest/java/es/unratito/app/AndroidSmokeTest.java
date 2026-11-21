@@ -84,5 +84,8 @@ public class AndroidSmokeTest {
             assertTrue(recognizer.acceptWaveForm(new byte[32000],32000)||!recognizer.getPartialResult().isEmpty());
         }
         JSONObject result=Json.parse(app.backend().callAttr("comparison","Hay que ponerse las pilas.","hay que ponerse las pilas",new byte[32000]).toString());assertEquals(5,result.getJSONObject("comparison").getInt("matched"));
+        JSONObject signed=Json.parse(app.backend().callAttr("comparison","hola","hola",new byte[]{-1,-128,127,0}).toString());
+        byte[] wav=android.util.Base64.decode(signed.getString("recording").split(",")[1],android.util.Base64.DEFAULT);
+        assertEquals(-1,wav[wav.length-4]);assertEquals(-128,wav[wav.length-3]);
     }
 }

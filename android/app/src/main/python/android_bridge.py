@@ -88,7 +88,7 @@ class Backend:
         self.library.save({'id':identifier,'position':{'index':index,'offset':offset,'complete':complete}})
 
     def comparison(self, phrase, transcript, pcm):
-        data=bytes(pcm)
+        data=bytes(n & 255 for n in pcm)
         with io.BytesIO() as stream:
             with wave.open(stream,'wb') as wav:
                 wav.setparams((1,2,16000,0,'NONE','not compressed'));wav.writeframes(data)

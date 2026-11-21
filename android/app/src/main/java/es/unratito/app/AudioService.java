@@ -28,6 +28,7 @@ public class AudioService extends Service {
     private boolean loading,prepared,hasFocus;
     private long gapDeadline,gapRemaining;
     private double offset;
+    private final Runnable shutdown=this::stopSelf;
     private final Runnable finishGap=()->{if(status.equals("playing")&&phase.equals("gap"))advance();};
     private final Runnable tick=new Runnable(){public void run(){if(!status.equals("idle")){emit(false);progress(false);handler.postDelayed(this,5000);}}};
     private final BroadcastReceiver noisy=new BroadcastReceiver(){public void onReceive(Context c,Intent i){pause();}};
@@ -70,6 +71,7 @@ public class AudioService extends Service {
     public void command(JSONObject message){
         switch(message.optString("action")){
             case "start":
+                handler.removeCallbacks(shutdown);
                 progress(false);releasePlayer();if(wake.isHeld())wake.release();queueId=message.optString("queueId");items=message.optJSONArray("items");if(items==null||items.length()==0||items.length()>20000){stop();return;}
                 settings=Json.child(message,"settings");program=Json.child(message,"program");index=Math.max(0,Math.min(items.length()-1,program.optInt("index",0)));repetition=1;cycle=1;phase="phrase";
                 offset=Math.max(0,Math.min(300,program.optDouble("offset",0)));status=program.optBoolean("autoplay",true)?"playing":"paused";
@@ -161,7 +163,7 @@ public class AudioService extends Service {
         int target=(index+1)%items.length();if(target==0)cycle++;seek(target,status.equals("playing"));
     }
     private void finish(){progress(true);releasePlayer();status="ended";if(wake.isHeld())wake.release();emit(false);}
-    private void stop(){progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();}
+    private void stop(){progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);stopForeground(STOP_FOREGROUND_REMOVE);handler.postDelayed(shutdown,500);}
     private void fail(String message){releasePlayer();status="error";error=message;if(wake.isHeld())wake.release();emit(false);}
     private void progress(boolean complete){
         String id=Json.child(program,"nativeSource").optString("id");if(id.isEmpty()||!active())return;
