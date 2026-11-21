@@ -151,7 +151,8 @@
       try{
         const doc=await this.request('note-get',{id});
         if(revision!==this.openRevision||!this.isVisible())return;
-        if(this.isCurrent()&&(this.doc?.id!==id||this.doc?.revision!==doc.revision))this.loop.stop();
+        const restoring=window.RatitoDesktop?.android&&!this.doc&&this.loop.program.nativeSource?.id===id;
+        if(this.isCurrent()&&!restoring&&(this.doc?.id!==id||this.doc?.revision!==doc.revision))this.loop.stop();
         this.doc=doc;this.screen='reader';this.render();this.main.scrollTop=0;
         if(play)this.start();
       }catch(error){if(revision===this.openRevision){this.error=error.message;this.notice();}}

@@ -111,6 +111,12 @@ public class RatitoApp extends Application {
         }
         if(!getSharedPreferences("private",MODE_PRIVATE).edit().putString("anthropic",stored).commit())throw new IOException("Storage");
     }
+    public boolean openSource(String value) {
+        android.net.Uri uri=android.net.Uri.parse(value);
+        if(!"https".equals(uri.getScheme())||uri.getHost()==null)return false;
+        try{startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,uri).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));return true;}
+        catch(android.content.ActivityNotFoundException error){return false;}
+    }
     public File audioPath(String url) throws IOException {
         if(!url.startsWith(ORIGIN+"/audio/"))throw new IOException("Invalid source");
         File root=new File(getFilesDir(),"shadowing/audio").getCanonicalFile();

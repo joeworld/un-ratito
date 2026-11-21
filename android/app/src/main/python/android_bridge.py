@@ -14,10 +14,24 @@ class SecureStore:
     def delete_password(self, service, account): self.native.writeSecret('')
 
 
+class AndroidAssistant(study_assistant.Assistant):
+    def __init__(self, native):
+        super().__init__()
+        self.native = native
+
+    def open_source(self, url):
+        if not isinstance(url, str) or url not in self.sources or not url.startswith('https://'):
+            raise study_assistant.StudyError('Vuelve a consultar la fuente antes de abrirla.')
+        if not self.native.openSource(url):
+            raise study_assistant.StudyError('No se ha podido abrir el enlace. Comprueba que tienes un navegador instalado.')
+        return True
+
+
 class AndroidLibrary(shadowing.Library):
     def __init__(self, directory, native):
         super().__init__(directory)
         self.native = native
+        self.assistant = AndroidAssistant(native)
 
     def available(self): return {'word': True, 'pdf': True, 'voice': True}
 

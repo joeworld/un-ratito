@@ -357,7 +357,12 @@
       case 'toggle-view':if(shadow.screen==='editor')shadow.captureEdit();state.viewMode=state.viewMode==='expanded'?'compact':'expanded';applyView();save();render();document.querySelector('[data-action="toggle-view"]')?.focus({preventScroll:true});return;
       case 'start-daily':openAudio();if(loop.status==='paused')loop.resume();return;
       case 'start-saved':openAudio(true,'saved');if(loop.status==='paused'||loop.status==='ended')loop.resume();return;
-      case 'open-audio':if(audioContext==='notes'){view='notes';notes.screen='reader';render();return;}if(audioContext==='shadow'){view='shadowing';shadow.screen=shadow.previewing?'editor':'reader';render();return;}return openAudio(false,audioContext);
+      case 'open-audio':
+        if(window.RatitoDesktop?.android&&loop.program.nativeSource?.id){
+          const section=audioContext==='notes'?notes:shadow;view=audioContext==='notes'?'notes':'shadowing';
+          if(!section.doc){render();await section.open(loop.program.nativeSource.id);return;}
+        }
+        if(audioContext==='notes'){view='notes';notes.screen='reader';render();return;}if(audioContext==='shadow'){view='shadowing';shadow.screen=shadow.previewing?'editor':'reader';render();return;}return openAudio(false,audioContext);
       case 'audio-detail':return openPhrase((loop.snapshot().entry||audioItems()[0]).id,audioItems().map(entry=>entry.id));
       case 'stop-audio':return stopAudio();
       case 'next-phrase':return nextPhrase(1);
@@ -440,6 +445,7 @@
   window.addEventListener('beforeunload',()=>{notes.leave();if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);if(!window.RatitoDesktop?.android)loop.stop();stopMedia();});
   document.addEventListener('play',event=>{if(event.target.closest?.('#record-result')){loop.pause();stopAudio();}},true);
   if(!isNative)$('#storage-description').textContent='Esta vista guarda tu progreso en este navegador, por separado de la aplicación de escritorio. El audio funciona sin internet; la grabación y su análisis están en la ventana de escritorio.';
+  if(window.RatitoDesktop?.android)$('#storage-description').textContent='Tu progreso y tu biblioteca se guardan en este dispositivo. El aprendizaje y la práctica oral funcionan sin conexión. Actualizar conserva los datos; desinstalar la aplicación los borra.';
   if(window.NATIVE_CAPABILITIES?.pin){
     $('#desktop-tools').hidden=false;
     $('#pin-note').setAttribute('aria-pressed',String(window.NATIVE_STATE.pinned));
