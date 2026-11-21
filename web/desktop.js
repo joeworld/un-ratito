@@ -6,7 +6,7 @@
   if(!windows&&!android){window.RatitoDesktop={windows:false,ready:Promise.resolve()};return;}
   let resolveReady,rejectReady;
   const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
-  const timer=setTimeout(()=>rejectReady(new Error('El escritorio no responde.')),20000);
+  const timer=setTimeout(()=>rejectReady(new Error('La aplicación no responde. Cierra Un ratito y vuelve a abrirlo.')),20000);
   function send(message){
     if(android){window.RatitoAndroid.postMessage(JSON.stringify({bridge:'un-ratito',...message}));return;}
     if(!window.chrome?.webview)throw new Error('WebView2 no está disponible.');
