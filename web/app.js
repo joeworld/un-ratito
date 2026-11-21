@@ -12,7 +12,7 @@
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const categories=new Map(data.categories.map(c=>[c.id,c]));
   const entries=new Map(data.entries.map(e=>[e.id,e]));
-  const isNative=Boolean((window.RatitoDesktop?.windows || window.webkit?.messageHandlers?.desktop) && window.NATIVE_STATE);
+  const isNative=Boolean((window.RatitoDesktop?.native || window.webkit?.messageHandlers?.desktop) && window.NATIVE_STATE);
   const canRecord=Boolean(isNative && window.NATIVE_CAPABILITIES?.recording);
   let initialWarning='';
   function readState(){
@@ -35,7 +35,7 @@
   function native(message){
     if(!isNative) return false;
     try{
-      if(window.RatitoDesktop?.windows) window.RatitoDesktop.send(message);
+      if(window.RatitoDesktop?.native) window.RatitoDesktop.send(message);
       else window.webkit.messageHandlers.desktop.postMessage(JSON.stringify(message));
       return true;
     }
@@ -98,7 +98,7 @@
   const savedPhrases=()=>core.savedFamily(data.entries,state.saved,variants);
   const phraseSource=(entry,speed)=>entry.variant?shadow.source(entry.id,0,speed):entry.audio[speed];
   const audioItems=()=>audioContext==='saved'?savedPhrases():daily();
-  const phraseProgram=()=>({...state.dailyPlayback,source:phraseSource,title:audioContext==='saved'?'Tus frases guardadas':'Las frases de hoy'});
+  const phraseProgram=()=>({...state.dailyPlayback,context:audioContext,source:phraseSource,title:audioContext==='saved'?'Tus frases guardadas':'Las frases de hoy'});
   function audioLabel(snapshot){
     if(snapshot.status==='idle')return audioContext==='saved'?'Escucha tus frases guardadas':'Escucha las frases de hoy';
     if(snapshot.status==='ended')return audioContext==='saved'?'Has escuchado todas tus frases guardadas.':'Has terminado la selección de hoy.';
@@ -115,6 +115,7 @@
     updateAudioUI(loop.snapshot());
   }
   function updateAudioUI(snapshot){
+    if(window.RatitoDesktop?.android&&snapshot.context)audioContext=snapshot.context;
     if(audioContext==='shadow'){shadow?.update(snapshot);updateMini(snapshot);return;}
     if(audioContext==='notes'){notes?.update(snapshot);updateMini(snapshot);return;}
     const items=audioItems(),entry=snapshot.status==='idle'?items[0]:(snapshot.entry||items[0]),index=snapshot.status==='idle'?0:snapshot.index;
@@ -290,7 +291,7 @@
     if(!canRecord)return;loop.pause();stopAudio();document.querySelectorAll('audio').forEach(item=>item.pause());cancelRecording();$('#record-result').innerHTML='';
     recordRequest=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;recordStage='starting';
     $('#start-recording').disabled=true;$('#record-status').textContent='Abriendo el micrófono…';
-    if(!native({type:'record-start',id:activeEntry().id,request:recordRequest})){
+    if(!native({type:'record-start',id:activeEntry().id,phrase:activeEntry().phrase,request:recordRequest})){
       cancelRecording();$('#record-status').textContent='No se pudo abrir el micrófono.';
     }
   }
@@ -436,7 +437,7 @@
   function checkDay(){const current=core.dateKey();if(current===date)return;date=current;refreshAudio();if(view==='today')render();announce(`Un nuevo día. Ya tienes ${daily().length} ${daily().length===1?'frase nueva':'frases nuevas'}.`);}
   setInterval(checkDay,15000);window.addEventListener('focus',checkDay);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
-  window.addEventListener('beforeunload',()=>{notes.leave();if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);loop.stop();stopMedia();});
+  window.addEventListener('beforeunload',()=>{notes.leave();if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);if(!window.RatitoDesktop?.android)loop.stop();stopMedia();});
   document.addEventListener('play',event=>{if(event.target.closest?.('#record-result')){loop.pause();stopAudio();}},true);
   if(!isNative)$('#storage-description').textContent='Esta vista guarda tu progreso en este navegador, por separado de la aplicación de escritorio. El audio funciona sin internet; la grabación y su análisis están en la ventana de escritorio.';
   if(window.NATIVE_CAPABILITIES?.pin){

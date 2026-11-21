@@ -158,7 +158,7 @@
         const text=field.selectionStart!==field.selectionEnd?field.value.slice(field.selectionStart,field.selectionEnd):field.value;
         const items=await this.request('preview',{text});
         if(token!==this.previewToken||this.screen!=='editor')return;
-        this.previewing=true;this.activate();this.loop.start(items,this.state.preferences,{repetitions:1,loop:false,gap:0,transition:0,pausePolicy:'exact',title:'Prueba de lectura',source:(entry,speed)=>this.request('preview-audio',{text:entry.phrase,speed})});
+        this.previewing=true;this.activate();this.loop.start(items,this.state.preferences,{repetitions:1,loop:false,gap:0,transition:0,pausePolicy:'exact',title:'Prueba de lectura',context:'shadow',nativeSource:{kind:'preview'},source:(entry,speed)=>this.request('preview-audio',{text:entry.phrase,speed})});
       }catch(error){if(token===this.previewToken)this.editorMessage(error.message);}
       finally{if(button.isConnected){button.disabled=false;button.textContent='Escuchar este tramo';}}
     }
@@ -206,7 +206,7 @@
     items(){if(this.state.preferences.mode==='listen'&&this.doc.narration)return this.doc.narration;return this.doc.segments.map((segment,index)=>({id:index,phrase:segment.text,audio:segment.audio,pauseAfter:segment.pauseAfter}));}
     program(index=0,offset=0){
       const p=this.state.preferences,turns=p.mode==='shadow'&&!p.simultaneous,id=this.doc.id;
-      return {index,offset,pausePolicy:p.mode==='shadow'?'minimum':'exact',title:this.doc.title,repetitions:p.mode==='shadow'?p.repetitions:1,loop:p.loop,
+      return {index,offset,context:'shadow',nativeSource:{id},pausePolicy:p.mode==='shadow'?'minimum':'exact',title:this.doc.title,repetitions:p.mode==='shadow'?p.repetitions:1,loop:p.loop,
         gap:turns?p.pause:0,transition:p.mode==='listen'?p.narrationPause:turns?Math.max(p.pause,p.transition):p.transition,
         source:(entry,speed)=>this.source(id,entry.id,speed,entry.end)};
     }
@@ -216,6 +216,7 @@
       const key=`${id}:${index}:${end??'phrase'}:${speed}${revision===undefined?'':':'+revision}`;
       if(!this.cache.has(key)){
         const promise=this.request(id.startsWith('variant-')?'family-audio':'audio',{id,index,speed,end}).then(data=>{
+          if(window.RatitoDesktop?.android&&/^https:\/\/appassets\.androidplatform\.net\/audio\/[a-z0-9-]+\/[a-f0-9]{64}\.wav$/.test(data))return data;
           const raw=atob(data.split(',')[1]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
           return URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
         }).catch(error=>{this.cache.delete(key);throw error;});

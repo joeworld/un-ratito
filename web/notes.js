@@ -164,7 +164,7 @@
     start(index=0){
       if(!this.doc)return;
       const doc=this.doc;this.activate();
-      this.loop.start(doc.narration,{speed:this.getSpeed()},{index,title:doc.title,repetitions:1,loop:false,gap:0,transition:0,pausePolicy:'exact',source:(entry,speed)=>this.audioSource(doc,entry,speed)});
+      this.loop.start(doc.narration,{speed:this.getSpeed()},{index,context:'notes',nativeSource:{id:doc.id},title:doc.title,repetitions:1,loop:false,gap:0,transition:0,pausePolicy:'exact',source:(entry,speed)=>this.audioSource(doc,entry,speed)});
     }
     command(command){
       if(!this.doc)return;

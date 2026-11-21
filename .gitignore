@@ -21,3 +21,10 @@ respaldos/
 build/
 dist/
 release/
+
+# Android: datos de firma y resultados locales
+android/.gradle/
+android/.kotlin/
+android/local.properties
+*.jks
+*.keystore

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p build/android-checks
+sdkmanager emulator "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" >/dev/null
+printf 'no\n' | avdmanager create avd --force -n ratito-test -k "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" --device pixel_7 >/dev/null
+"$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 > build/android-checks/emulator.log 2>&1 &
+trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
+adb wait-for-device
+for attempt in $(seq 1 180); do
+  if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == '1' ]]; then break; fi
+  sleep 2
+done
+test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = '1'
+adb shell input keyevent 82
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb shell getconf PAGE_SIZE > build/android-checks/page-size.txt
+if [[ "$RATITO_IMAGE" == *ps16k* ]]; then grep -q 16384 build/android-checks/page-size.txt; fi
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell pm grant es.unratito.app android.permission.RECORD_AUDIO
+adb shell pm grant es.unratito.app android.permission.POST_NOTIFICATIONS || true
+adb shell svc wifi disable
+adb shell svc data disable
+adb logcat -c
+set +e
+adb shell am instrument -w -r -e class "$RATITO_TEST" es.unratito.app.test/androidx.test.runner.AndroidJUnitRunner | tee build/android-checks/tests.txt
+result=${PIPESTATUS[0]}
+adb logcat -d > build/android-checks/logcat.txt
+adb pull /sdcard/Android/data/es.unratito.app/files/ build/android-checks/screenshots >/dev/null 2>&1
+set -e
+test "$result" = 0
+grep -q '^OK (' build/android-checks/tests.txt

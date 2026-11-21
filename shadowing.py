@@ -393,6 +393,22 @@ class Library:
             return self.get(identifier)
         if len(list((self.directory / 'documents').glob('*.json'))) >= 100:
             raise ShadowError('Tu biblioteca ya contiene 100 documentos. Elimina alguno antes de añadir otro.')
+        parsed = self.extract_document(source, password, upload)
+        if 'error' in parsed:
+            raise ShadowError(parsed['error'], parsed.get('code', 'document'))
+        doc = {'id': identifier, 'kind': 'Word' if extension == '.docx' else 'PDF', **parsed['result']}
+        doc['title'] = doc.get('title') or Path(str(name)).stem[:160] or 'Mi documento'
+        doc['count'] = len(doc['segments'])
+        doc['narration'] = narration_groups(doc['segments'])
+        with self.upload_lock, self.locked():
+            if upload is not None and upload['cancelled'].is_set():
+                raise ShadowError('Importación cancelada.', 'cancelled')
+            if self.path(identifier).is_file(): return self.get(identifier)
+            atomic_json(self.path(identifier), doc)
+        return doc
+
+    def extract_document(self, source, password='', upload=None):
+        """Overridable platform boundary; desktop keeps its isolated worker."""
         output = source.parent / 'result.json'
         source.with_suffix('.password').write_text(str(password)[:128], encoding='utf-8')
         command = [sys.executable]
@@ -421,18 +437,7 @@ class Library:
             raise ShadowError('Este documento necesita demasiado tiempo o memoria. Divídelo en partes más pequeñas; tu archivo original se conserva.') from error
         finally:
             source.with_suffix('.password').unlink(missing_ok=True)
-        if 'error' in parsed:
-            raise ShadowError(parsed['error'], parsed.get('code', 'document'))
-        doc = {'id': identifier, 'kind': 'Word' if extension == '.docx' else 'PDF', **parsed['result']}
-        doc['title'] = doc.get('title') or Path(str(name)).stem[:160] or 'Mi documento'
-        doc['count'] = len(doc['segments'])
-        doc['narration'] = narration_groups(doc['segments'])
-        with self.upload_lock, self.locked():
-            if upload is not None and upload['cancelled'].is_set():
-                raise ShadowError('Importación cancelada.', 'cancelled')
-            if self.path(identifier).is_file(): return self.get(identifier)
-            atomic_json(self.path(identifier), doc)
-        return doc
+        return parsed
 
     def save(self, message):
         with self.locked():
