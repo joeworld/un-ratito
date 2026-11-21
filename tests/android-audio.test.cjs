@@ -40,3 +40,8 @@ test('An old queue cannot replace the selection of a newly started queue',()=>{
   player.receive({queueId:'old-session',index:7,status:'playing'});
   assert.equal(player.index,0);
 });
+test('Reattaching restores an existing native queue without restarting it',()=>{
+  const {player,messages}=fixture();const count=messages.length;
+  player.receive({attached:true,queueId:'restored',items:[{id:1,phrase:'Hola.'}],program:{repetitions:2},settings:{speed:'slow'},status:'playing',phase:'phrase',index:0,repetition:2,repetitions:2,cycle:3,error:'',offset:1.2,context:'saved'});
+  assert.equal(player.items.length,1);assert.equal(player.cycle,3);assert.equal(player.context,'saved');assert.equal(player.queueId,'restored');assert.equal(messages.length,count);
+});

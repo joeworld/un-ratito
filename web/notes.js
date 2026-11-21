@@ -173,7 +173,7 @@
     }
     update(snapshot){
       const current=this.isCurrent()&&this.loop.active;
-      if(current&&snapshot.status==='playing'&&!snapshot.loading){
+      if(current&&this.doc&&snapshot.status==='playing'&&!snapshot.loading){
         const next=this.loop.items[snapshot.index+1],key=next?`${this.doc.id}:${this.doc.revision}:${next.id}:${this.getSpeed()}`:'';
         if(next&&key!==this.prefetchKey){this.prefetchKey=key;this.audioSource(this.doc,next,this.getSpeed()==='slow'?'slow':'natural').catch(()=>{});}
       }
