@@ -28,6 +28,9 @@ for attempt in $(seq 1 180); do
   sleep 2
 done
 test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = '1'
+adb root > build/android-checks/adb-root.txt 2>&1
+timeout 30 adb wait-for-device
+test "$(adb shell id -u | tr -d '\r')" = 0
 adb shell input keyevent 82
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
