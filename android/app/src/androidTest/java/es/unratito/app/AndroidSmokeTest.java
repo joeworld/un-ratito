@@ -57,6 +57,11 @@ public class AndroidSmokeTest {
         ByteArrayOutputStream encrypted=new ByteArrayOutputStream();
         try(InputStream in=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("lectura-protegida.pdf")){byte[] b=new byte[4096];int n;while((n=in.read(b))>0)encrypted.write(b,0,n);}
         JSONObject protectedDoc=backend("import","data",android.util.Base64.encodeToString(encrypted.toByteArray(),android.util.Base64.NO_WRAP),"name","Protegida.pdf","password","prueba").getJSONObject("result");assertEquals(2,protectedDoc.getInt("count"));
+        js("RatitoAndroidPlayer.start([{...PHRASE_DATA.entries[0],id:1}],{speed:'natural'},{repetitions:1,loop:false,gap:0,transition:0,context:'shadow',nativeSource:{id:"+JSONObject.quote(doc.getString("id"))+"}})");
+        awaitJs("RatitoAndroidPlayer.status==='ended'",15);
+        js("RatitoAndroidPlayer.stop()");awaitJs("RatitoAndroidPlayer.status==='idle'",5);
+        app.storage.submit(()->{}).get(10,TimeUnit.SECONDS);
+        assertTrue(backend("list").getJSONObject("result").getJSONObject("state").getJSONObject("positions").getJSONObject(doc.getString("id")).getBoolean("complete"));
         backend("delete","id",protectedDoc.getString("id"));
         backend("delete","id",doc.getString("id"));backend("note-trash","id",id,"revision",note.getInt("revision"));
     }

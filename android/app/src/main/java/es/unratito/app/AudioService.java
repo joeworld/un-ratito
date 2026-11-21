@@ -167,8 +167,8 @@ public class AudioService extends Service {
     private void fail(String message){releasePlayer();status="error";error=message;if(wake.isHeld())wake.release();emit(false);}
     private void progress(boolean complete){
         String id=Json.child(program,"nativeSource").optString("id");if(id.isEmpty()||!active())return;
-        int segment=entry().optInt("id",0);double time=position();
-        try{app.workers.execute(()->{try{app.backend().callAttr("progress",id,segment,time,complete);}catch(Exception ignored){}});}catch(RejectedExecutionException ignored){}
+        int segment=entry().optInt("id",0);double time=position();boolean finished=complete||status.equals("ended");
+        try{app.storage.execute(()->{try{app.backend().callAttr("progress",id,segment,time,finished);}catch(Exception ignored){}});}catch(RejectedExecutionException ignored){}
     }
     private void emit(boolean attach){
         JSONObject result=Json.object("type","android-audio","queueId",queueId,"attached",attach,"status",status,"phase",phase,"index",index,"repetition",repetition,"repetitions",repetitions(),"cycle",cycle,"entry",entry(),"total",items.length(),"loading",loading,"error",error,"offset",position(),"context",program.optString("context","daily"));

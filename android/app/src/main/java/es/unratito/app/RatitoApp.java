@@ -23,6 +23,7 @@ public class RatitoApp extends Application {
     public final Handler main = new Handler(Looper.getMainLooper());
     public final ExecutorService workers = new ThreadPoolExecutor(2,2,0,TimeUnit.SECONDS,new ArrayBlockingQueue<>(12));
     public final ExecutorService speech = Executors.newSingleThreadExecutor();
+    public final ExecutorService storage = Executors.newSingleThreadExecutor();
     public volatile Consumer<String> receiver;
     private PyObject backend;
     private OfflineTts voice;
@@ -46,7 +47,8 @@ public class RatitoApp extends Application {
     public void emit(JSONObject value){emit(value.toString());}
     public void emit(String value){main.post(()->{if(receiver!=null)receiver.accept(value);});}
     public void request(String raw){
-        try { workers.execute(()->{
+        ExecutorService executor=Json.parse(raw).optString("type").equals("state")?storage:workers;
+        try { executor.execute(()->{
             try {emit(backend().callAttr("handle",raw).toString());}
             catch(Exception error){
                 try { JSONObject input=new JSONObject(raw);
