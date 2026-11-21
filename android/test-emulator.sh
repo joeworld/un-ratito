@@ -5,7 +5,7 @@ sdkmanager emulator "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64"
 printf 'no\n' | avdmanager create avd --force -n ratito-test -k "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" --device pixel_7 >/dev/null
 "$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 > build/android-checks/emulator.log 2>&1 &
 trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
-adb wait-for-device
+timeout 180 adb wait-for-device
 for attempt in $(seq 1 180); do
   if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == '1' ]]; then break; fi
   sleep 2
@@ -25,7 +25,7 @@ adb shell svc wifi disable
 adb shell svc data disable
 adb logcat -c
 set +e
-adb shell am instrument -w -r -e class "$RATITO_TEST" es.unratito.app.test/androidx.test.runner.AndroidJUnitRunner | tee build/android-checks/tests.txt
+timeout 300 adb shell am instrument -w -r -e class "$RATITO_TEST" es.unratito.app.test/androidx.test.runner.AndroidJUnitRunner | tee build/android-checks/tests.txt
 result=${PIPESTATUS[0]}
 adb logcat -d > build/android-checks/logcat.txt
 adb pull /sdcard/Android/data/es.unratito.app/files/ build/android-checks/screenshots >/dev/null 2>&1

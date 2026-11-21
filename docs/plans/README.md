@@ -1,6 +1,8 @@
 # Planes para Android e iOS
 
-**Estado:** propuesta de implementación; las versiones móviles todavía no están construidas.
+**Estado actual (22 de noviembre de 2026):** Android está implementado en `android/` y en validación. Consulta [la documentación de Android](../../android/README.md) para conocer la arquitectura, la compatibilidad y las pruebas actuales. iOS sigue siendo una propuesta.
+
+El contenido siguiente conserva el plan original del 17 de noviembre; sus decisiones y casillas no representan el estado de la implementación Android. Se ha elegido WebView con Chaquopy y un servicio de audio nativo, compartiendo también la biblioteca Python, en lugar de Capacitor.
 
 **Fecha:** 17 de noviembre de 2026.
 
