@@ -54,6 +54,10 @@ public class AndroidSmokeTest {
         assertEquals(1,backend("list").getJSONObject("result").getJSONObject("state").getJSONObject("positions").getJSONObject(doc.getString("id")).getInt("index"));
         js("document.querySelector('[data-view=notes]').click()");awaitJs("document.body.innerText.includes('Una tarde en Madrid')",10);
         File shot=new File(app.getExternalFilesDir(null),"android-notes.png");try(FileOutputStream out=new FileOutputStream(shot)){InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot().compress(Bitmap.CompressFormat.PNG,100,out);}
+        ByteArrayOutputStream encrypted=new ByteArrayOutputStream();
+        try(InputStream in=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("lectura-protegida.pdf")){byte[] b=new byte[4096];int n;while((n=in.read(b))>0)encrypted.write(b,0,n);}
+        JSONObject protectedDoc=backend("import","data",android.util.Base64.encodeToString(encrypted.toByteArray(),android.util.Base64.NO_WRAP),"name","Protegida.pdf","password","prueba").getJSONObject("result");assertEquals(2,protectedDoc.getInt("count"));
+        backend("delete","id",protectedDoc.getString("id"));
         backend("delete","id",doc.getString("id"));backend("note-trash","id",id,"revision",note.getInt("revision"));
     }
     @Test public void backgroundAudioUsesQueueRepetitionsAndPause()throws Exception{
