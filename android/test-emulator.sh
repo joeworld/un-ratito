@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p build/android-checks
+export ANDROID_AVD_HOME="$PWD/build/android-avd"
+export ANDROID_USER_HOME="$PWD/build/android-user"
+mkdir -p build/android-checks "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
 sdkmanager emulator "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" >/dev/null
-printf 'no\n' | avdmanager create avd --force -n ratito-test -k "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" --device pixel_7 >/dev/null
+printf 'no\n' | avdmanager create avd --force -n ratito-test -k "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" --device pixel_7 --path "$ANDROID_AVD_HOME/ratito-test.avd" > build/android-checks/avd.log 2>&1
+"$ANDROID_HOME/emulator/emulator" -list-avds | tee -a build/android-checks/avd.log | grep -Fx ratito-test
 "$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 > build/android-checks/emulator.log 2>&1 &
-trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
+emulator_pid=$!
+trap 'timeout 10 adb emu kill >/dev/null 2>&1 || true' EXIT
+sleep 2
+kill -0 "$emulator_pid" || { cat build/android-checks/emulator.log; exit 1; }
 timeout 180 adb wait-for-device
 for attempt in $(seq 1 180); do
   if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == '1' ]]; then break; fi
