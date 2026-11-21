@@ -12,6 +12,8 @@
     }
     send(action,values={}){window.RatitoDesktop.send({type:'audio',action,...values});}
     receive(value){
+      if(value.attached)this.queueId=value.queueId;
+      else if(value.queueId&&this.queueId&&value.queueId!==this.queueId)return;
       if(value.items){this.items=value.items;this.program=value.program;this.settings=value.settings;}
       for(const key of ['status','phase','index','repetition','cycle','error','loading','offset','context'])this[key]=value[key];
       this.program.repetitions=value.repetitions;this.ready=!value.loading;
@@ -22,8 +24,9 @@
       this.beforePlay();this.items=[...items];this.settings=window.RatitoAudio.cleanSettings(settings);
       this.program={repetitions:3,loop:true,...program};this.index=program.index||0;this.repetition=1;this.cycle=1;this.phase='phrase';this.error='';
       this.status=program.autoplay===false?'paused':'playing';this.loading=true;this.offset=program.offset||0;
+      this.queueId=`${Date.now()}-${Math.random().toString(36).slice(2)}`;
       this.context=program.context||'daily';this.onChange(this.snapshot());
-      this.send('start',{items:this.items,settings:this.settings,program:this.program});
+      this.send('start',{queueId:this.queueId,items:this.items,settings:this.settings,program:this.program});
     }
     configure(settings){this.settings=window.RatitoAudio.cleanSettings(settings);this.send('configure',{settings:this.settings});}
     setProgram(program={}){this.program={...program};this.send('program',{program:this.program});}

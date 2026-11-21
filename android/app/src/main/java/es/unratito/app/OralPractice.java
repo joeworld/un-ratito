@@ -51,5 +51,6 @@ final class OralPractice {
         finally{if(recorder!=null)recorder.release();}
     }
     void stop(String request,boolean cancel){Session session=current;if(session!=null&&session.input.optString("request").equals(request)){session.stop.set(true);session.cancel.set(cancel);}}
+    void cancelOnBackground(){Session session=current;if(session!=null)emit(session,"error","message","La grabación se ha detenido al salir. Puedes volver a intentarlo.");cancel();}
     void cancel(){Session session=current;if(session!=null){session.cancel.set(true);session.stop.set(true);}current=null;}
 }

@@ -25,6 +25,8 @@ def main():
         shutil.copy2(ROOT/(name+'.py'),python)
     for name in ('catalogo.json','contenido_c1.json','contenido_c2.json','metadatos_originales.json','historias.json'):
         shutil.copy2(ROOT/name,python)
+    shutil.copytree(ROOT/'third_party',assets/'third_party',dirs_exist_ok=True)
+    shutil.copy2(ROOT/'LICENSE',assets/'LICENSE.txt')
     models=assets/'models';models.mkdir(exist_ok=True)
     with tarfile.open(DOWNLOADS/'davefx.tar.bz2') as archive: archive.extractall(models,filter='data')
     with zipfile.ZipFile(DOWNLOADS/'vosk.zip') as archive: archive.extractall(models)

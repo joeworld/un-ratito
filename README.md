@@ -2,11 +2,15 @@
 
 Una nota de escritorio para aprender el español cotidiano de España. El aprendizaje principal funciona **sin internet, sin cuentas y sin enviar grabaciones fuera del ordenador**. La ayuda opcional de Anthropic requiere conexión y una clave propia; solo se utiliza cuando la solicitas.
 
+## Android
+
+La versión Android está en pruebas para móviles y tabletas ARM de 64 bits con Android 8 o posterior, incluido Android 17. Reutiliza las frases, el diccionario, las notas y la biblioteca del escritorio. Consulta [compatibilidad, construcción y pruebas](android/README.md).
+
 ## Instalar en Windows
 
 La versión 0.6.1 añade **Familias de frases**: crea conjugaciones y frases con subjuntivo a partir de una expresión, escúchalas y añádelas a Guardadas. Puedes elegir cantidades, personas y guardado automático en Ajustes.
 
-Descarga **Un-ratito-0.6.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/latest). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.6.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/tag/v0.6.1). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.

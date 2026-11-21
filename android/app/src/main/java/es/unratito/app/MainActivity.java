@@ -107,6 +107,6 @@ public class MainActivity extends ComponentActivity {
         }
     }
     @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==44&&chooser!=null){chooser.onReceiveValue(result==RESULT_OK&&data!=null&&data.getData()!=null?new Uri[]{data.getData()}:null);chooser=null;}}
-    @Override protected void onStop(){super.onStop();if(oral!=null)oral.cancel();}
+    @Override protected void onStop(){super.onStop();if(oral!=null)oral.cancelOnBackground();}
     @Override protected void onDestroy(){destroyed=true;if(app.receiver==receiver)app.receiver=null;if(chooser!=null)chooser.onReceiveValue(null);if(oral!=null)oral.cancel();if(web!=null)web.destroy();super.onDestroy();}
 }

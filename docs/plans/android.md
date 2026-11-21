@@ -1,6 +1,8 @@
 # Plan de Android
 
-**Estado:** pendiente de implementación. **Fecha:** 17 de noviembre de 2026.
+**Estado:** implementación Android en pruebas. **Actualización:** 22 de noviembre de 2026.
+
+La implementación y sus límites actuales están en [android/README.md](../../android/README.md). Se reutilizan la interfaz web y la biblioteca Python mediante Chaquopy; el contenedor usa WebView nativo y MediaPlayer/MediaSession. Esto sustituye las propuestas iniciales de Capacitor y Media3 que se conservan debajo como antecedente. El objetivo de compatibilidad es Android 8–17 en ARM de 64 bits, con WebView actualizado.
 
 Este plan depende de la [base común](README.md). La primera entrega será una aplicación local instalable mediante APK desde el repositorio; Google Play no es un requisito inicial.
 

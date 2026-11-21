@@ -24,7 +24,7 @@ public class AudioService extends Service {
     private JSONArray items=new JSONArray();
     private JSONObject settings=new JSONObject(),program=new JSONObject();
     private int index,repetition=1,cycle=1,serial;
-    private String status="idle",phase="phrase",error="";
+    private String status="idle",phase="phrase",error="",queueId="";
     private boolean loading,prepared,hasFocus;
     private long gapDeadline,gapRemaining;
     private double offset;
@@ -70,7 +70,7 @@ public class AudioService extends Service {
     public void command(JSONObject message){
         switch(message.optString("action")){
             case "start":
-                progress(false);releasePlayer();if(wake.isHeld())wake.release();items=message.optJSONArray("items");if(items==null||items.length()==0||items.length()>20000){stop();return;}
+                progress(false);releasePlayer();if(wake.isHeld())wake.release();queueId=message.optString("queueId");items=message.optJSONArray("items");if(items==null||items.length()==0||items.length()>20000){stop();return;}
                 settings=Json.child(message,"settings");program=Json.child(message,"program");index=Math.max(0,Math.min(items.length()-1,program.optInt("index",0)));repetition=1;cycle=1;phase="phrase";
                 offset=Math.max(0,Math.min(300,program.optDouble("offset",0)));status=program.optBoolean("autoplay",true)?"playing":"paused";
                 if(status.equals("playing")&&!gainFocus()){status="paused";}
@@ -169,7 +169,7 @@ public class AudioService extends Service {
         try{app.workers.execute(()->{try{app.backend().callAttr("progress",id,segment,time,complete);}catch(Exception ignored){}});}catch(RejectedExecutionException ignored){}
     }
     private void emit(boolean attach){
-        JSONObject result=Json.object("type","android-audio","status",status,"phase",phase,"index",index,"repetition",repetition,"repetitions",repetitions(),"cycle",cycle,"entry",entry(),"total",items.length(),"loading",loading,"error",error,"offset",position(),"context",program.optString("context","daily"));
+        JSONObject result=Json.object("type","android-audio","queueId",queueId,"attached",attach,"status",status,"phase",phase,"index",index,"repetition",repetition,"repetitions",repetitions(),"cycle",cycle,"entry",entry(),"total",items.length(),"loading",loading,"error",error,"offset",position(),"context",program.optString("context","daily"));
         if(attach)try{result.put("items",items).put("program",program).put("settings",settings);}catch(JSONException ignored){}
         app.emit(result);
         int state=status.equals("playing")?PlaybackState.STATE_PLAYING:status.equals("idle")?PlaybackState.STATE_STOPPED:PlaybackState.STATE_PAUSED;
