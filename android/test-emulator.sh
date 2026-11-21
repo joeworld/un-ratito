@@ -5,10 +5,21 @@ export ANDROID_USER_HOME="$PWD/build/android-user"
 mkdir -p build/android-checks "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
 sdkmanager emulator "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" >/dev/null
 printf 'no\n' | avdmanager create avd --force -n ratito-test -k "system-images;android-${RATITO_API};${RATITO_IMAGE};x86_64" --device pixel_7 --path "$ANDROID_AVD_HOME/ratito-test.avd" > build/android-checks/avd.log 2>&1
+python - <<'CONFIG'
+import os
+from pathlib import Path
+path=Path(os.environ['ANDROID_AVD_HOME'])/'ratito-test.avd/config.ini'
+lines=[line for line in path.read_text().splitlines() if not line.startswith('disk.dataPartition.size=')]
+path.write_text('\n'.join(lines)+'\ndisk.dataPartition.size=4G\n')
+CONFIG
 "$ANDROID_HOME/emulator/emulator" -list-avds | tee -a build/android-checks/avd.log | grep -Fx ratito-test
 "$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 > build/android-checks/emulator.log 2>&1 &
 emulator_pid=$!
-trap 'timeout 10 adb emu kill >/dev/null 2>&1 || true' EXIT
+cleanup() {
+  timeout 15 adb logcat -d > build/android-checks/logcat.txt 2>/dev/null || true
+  timeout 10 adb emu kill >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 sleep 2
 kill -0 "$emulator_pid" || { cat build/android-checks/emulator.log; exit 1; }
 timeout 180 adb wait-for-device
@@ -25,6 +36,7 @@ if ! adb shell getconf PAGE_SIZE > build/android-checks/page-size.txt; then
   adb shell cat /proc/self/smaps | awk '/KernelPageSize:/ && !size {size=$2*1024} END {if(size) print size; else exit 1}' > build/android-checks/page-size.txt
 fi
 if [[ "$RATITO_IMAGE" == *ps16k* ]]; then grep -q 16384 build/android-checks/page-size.txt; fi
+adb shell df -h /data > build/android-checks/storage.txt
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell pm grant es.unratito.app android.permission.RECORD_AUDIO
