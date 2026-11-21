@@ -21,7 +21,9 @@ adb shell input keyevent 82
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
-adb shell getconf PAGE_SIZE > build/android-checks/page-size.txt
+if ! adb shell getconf PAGE_SIZE > build/android-checks/page-size.txt; then
+  adb shell cat /proc/self/smaps | awk '/KernelPageSize:/ && !size {size=$2*1024} END {if(size) print size; else exit 1}' > build/android-checks/page-size.txt
+fi
 if [[ "$RATITO_IMAGE" == *ps16k* ]]; then grep -q 16384 build/android-checks/page-size.txt; fi
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
