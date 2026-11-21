@@ -87,25 +87,12 @@ jobs:
           packages: platform-tools
       - uses: gradle/actions/setup-gradle@v4
       - run: python android/prepare.py
-      - name: Build signed APK
-        env:
-          RATITO_KEYSTORE_BASE64: ${{ secrets.RATITO_ANDROID_KEYSTORE }}
-          RATITO_STORE_PASSWORD: ${{ secrets.RATITO_ANDROID_PASSWORD }}
-          RATITO_KEY_PASSWORD: ${{ secrets.RATITO_ANDROID_PASSWORD }}
+      - name: Build Android release candidate
         run: |
-          test -n "$RATITO_KEYSTORE_BASE64"
-          export RATITO_KEYSTORE="$RUNNER_TEMP/un-ratito.jks"
-          printf '%s' "$RATITO_KEYSTORE_BASE64" | base64 --decode > "$RATITO_KEYSTORE"
-          chmod 600 "$RATITO_KEYSTORE"
-          trap 'rm -f "$RATITO_KEYSTORE"' EXIT
           android/gradlew -p android -PratitoAbi=arm64-v8a assembleRelease
-          mkdir -p release
-          cp android/app/build/outputs/apk/release/app-release.apk release/Un-Ratito-0.1.0-Android-arm64.apk
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs release/*.apk > release/firma.txt
-          python android/check_apk.py release/*.apk
-          cd release
-          sha256sum *.apk > SHA256SUMS.txt
-      - name: Publish Android download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release/* --title 'Un Ratito para Android 0.1.0' --notes-file android/RELEASE.md --latest=false
+          python android/check_apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 7
