@@ -13,7 +13,9 @@ lines=[line for line in path.read_text().splitlines() if not line.startswith('di
 path.write_text('\n'.join(lines)+'\ndisk.dataPartition.size=4G\n')
 CONFIG
 "$ANDROID_HOME/emulator/emulator" -list-avds | tee -a build/android-checks/avd.log | grep -Fx ratito-test
-"$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 2048 -cores 2 > build/android-checks/emulator.log 2>&1 &
+memory=2048
+if [[ "$RATITO_IMAGE" == *ps16k* ]]; then memory=4096; fi
+"$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -memory "$memory" -cores 2 > build/android-checks/emulator.log 2>&1 &
 emulator_pid=$!
 cleanup() {
   timeout 15 adb logcat -d > build/android-checks/logcat.txt 2>/dev/null || true

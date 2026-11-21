@@ -34,7 +34,7 @@ python android/check_apk.py android/app/build/outputs/apk/release/app-release-un
 
 `prepare.py` descarga los modelos y el AAR con versiones y SHA-256 fijados. Solo copia código y recursos del repositorio: nunca copia `estado.json`, documentos personales, claves ni grabaciones. Sin `ratitoAbi`, la compilación de desarrollo incluye también `x86_64` para las pruebas.
 
-La configuración limita Gradle a 1,5 GB y dos trabajadores. No ejecutes varios emuladores a la vez en un ordenador con 16 GB de RAM. El flujo de GitHub construye primero y después inicia un único emulador por equipo, con 2 GB de RAM.
+La configuración limita Gradle a 1,5 GB y dos trabajadores. No ejecutes varios emuladores a la vez en un ordenador con 16 GB de RAM. El flujo de GitHub construye primero y después inicia un único emulador por equipo, con 2 GB para Android 8 y 4 GB para la imagen reciente de 16 KB.
 
 ## Comprobaciones
 
