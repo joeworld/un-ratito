@@ -12,6 +12,9 @@ path=Path(os.environ['ANDROID_AVD_HOME'])/'ratito-test.avd/config.ini'
 lines=[line for line in path.read_text().splitlines() if not line.startswith('disk.dataPartition.size=')]
 path.write_text('\n'.join(lines)+'\ndisk.dataPartition.size=4G\n')
 CONFIG
+cat "$ANDROID_AVD_HOME/ratito-test.ini" >> build/android-checks/avd.log
+cp "$ANDROID_AVD_HOME/ratito-test.avd/config.ini" build/android-checks/avd-config.ini
+grep -Fx "target=android-$RATITO_API" "$ANDROID_AVD_HOME/ratito-test.ini"
 "$ANDROID_HOME/emulator/emulator" -list-avds | tee -a build/android-checks/avd.log | grep -Fx ratito-test
 memory=2048
 if [[ "$RATITO_IMAGE" == *ps16k* ]]; then memory=4096; fi
@@ -48,7 +51,7 @@ adb shell pm grant es.unratito.app android.permission.RECORD_AUDIO
 adb shell pm grant es.unratito.app android.permission.POST_NOTIFICATIONS || true
 adb shell svc wifi disable
 adb shell svc data disable
-adb logcat -c
+adb logcat -c || true
 set +e
 timeout 300 adb shell am instrument -w -r -e class "$RATITO_TEST" es.unratito.app.test/androidx.test.runner.AndroidJUnitRunner | tee build/android-checks/tests.txt
 result=${PIPESTATUS[0]}
