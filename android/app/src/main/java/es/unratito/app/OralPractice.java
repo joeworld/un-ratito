@@ -48,7 +48,7 @@ final class OralPractice {
                 emit(session,"result","transcript",result.opt("transcript"),"comparison",result.opt("comparison"),"duration",result.opt("duration"),"recording",result.opt("recording"));
             }
         }catch(Exception e){emit(session,"error","message","No se ha podido escuchar la grabación. Comprueba el micrófono y vuelve a intentarlo.");}
-        finally{if(recorder!=null)recorder.release();}
+        finally{if(recorder!=null)recorder.release();if(current==session)current=null;}
     }
     void stop(String request,boolean cancel){Session session=current;if(session!=null&&session.input.optString("request").equals(request)){session.stop.set(true);session.cancel.set(cancel);}}
     void cancelOnBackground(){Session session=current;if(session!=null)emit(session,"error","message","La grabación se ha detenido al salir. Puedes volver a intentarlo.");cancel();}
