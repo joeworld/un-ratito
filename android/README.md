@@ -2,6 +2,8 @@
 
 La aplicación reutiliza `web/` y la biblioteca Python del escritorio. No necesita un servidor, un ordenador encendido ni una cuenta para estudiar.
 
+[Descargar APK 0.1.0](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.0), aproximadamente **255 MB** (243 MiB). Primera entrega para probar en un teléfono físico.
+
 ## Compatibilidad
 
 - Android 8.0 (API 26) o posterior, hasta Android 17 (API 37).
@@ -24,7 +26,7 @@ PDF y DOCX se seleccionan con el explorador de Android; no se pide acceso genera
 
 ## Construir
 
-Se necesita JDK 21, Python 3.12 y Android SDK con `platforms;android-37.0` y `build-tools;37.0.0`.
+Se necesita JDK 21, Python 3.12, Android Command-line Tools actuales (las versiones antiguas no interpretan correctamente los niveles 37.x) y Android SDK con `platforms;android-37.0` y `build-tools;37.0.0`.
 
 ```sh
 python android/prepare.py

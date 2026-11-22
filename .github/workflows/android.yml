@@ -112,5 +112,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --title 'Un Ratito para Android 0.1.0' --notes-file android/RELEASE.md
-          gh release upload "$GITHUB_REF_NAME" android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft > build/release-draft.txt; then
+            if [ "$(cat build/release-draft.txt)" != true ]; then
+              echo 'The signed release is already published; leaving its assets unchanged.'
+              exit 0
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" --draft --title 'Un Ratito para Android 0.1.0' --notes-file android/RELEASE.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" android/app/build/outputs/apk/release/app-release-unsigned.apk --clobber

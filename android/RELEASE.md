@@ -1,6 +1,6 @@
-Primera versión instalable de Un Ratito para Android.
+Primera versión instalable de Un Ratito para Android, publicada como versión preliminar para probar en tu teléfono.
 
-Descarga **Un-Ratito-0.1.0-Android-arm64.apk**, ábrelo en el móvil y permite instalar aplicaciones desde ese navegador o gestor de archivos si Android lo solicita.
+Descarga **Un-Ratito-0.1.0-Android-arm64.apk** (aproximadamente 255 MB), ábrelo en el móvil y permite instalar aplicaciones desde ese navegador o gestor de archivos si Android lo solicita.
 
 - Android 8 o posterior, incluido Android 17; móviles y tabletas ARM de 64 bits. Android System WebView debe estar actualizado.
 - Incluye frases, diccionario, tres lecturas, notas, PDF/Word, voz y práctica oral sin conexión.
