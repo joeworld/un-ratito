@@ -25,11 +25,11 @@ public class AudioService extends Service {
     private JSONObject settings=new JSONObject(),program=new JSONObject();
     private int index,repetition=1,cycle=1,serial;
     private String status="idle",phase="phrase",error="",queueId="";
-    private boolean loading,prepared,hasFocus;
-    private long gapDeadline,gapRemaining;
+    private boolean loading,prepared,hasFocus,resumeAfterFocusLoss;
+    private AudioCheckpoint checkpoint;
+    private long gapRemaining;
     private double offset;
     private final Runnable shutdown=this::stopSelf;
-    private final Runnable finishGap=()->{if(status.equals("playing")&&phase.equals("gap"))advance();};
     private final Runnable tick=new Runnable(){public void run(){if(!status.equals("idle")){emit(false);progress(false);handler.postDelayed(this,5000);}}};
     private final BroadcastReceiver noisy=new BroadcastReceiver(){public void onReceive(Context c,Intent i){pause();}};
 
@@ -40,12 +40,10 @@ public class AudioService extends Service {
         pending.add(message);context.startForegroundService(new Intent(context,AudioService.class));
     }
     @Override public void onCreate(){
-        super.onCreate();app=(RatitoApp)getApplication();app.playback=this;
+        super.onCreate();app=(RatitoApp)getApplication();app.playback=this;checkpoint=new AudioCheckpoint(this,app.storage);
         manager=(AudioManager)getSystemService(AUDIO_SERVICE);
         AudioAttributes attributes=new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
-        focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes).setWillPauseWhenDucked(true).setOnAudioFocusChangeListener(change->{
-            if(change!=AudioManager.AUDIOFOCUS_GAIN){hasFocus=false;pause();}
-        },handler).build();
+        focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes).setWillPauseWhenDucked(true).setOnAudioFocusChangeListener(this::audioFocusChanged,handler).build();
         wake=((PowerManager)getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"unratito:audio");wake.setReferenceCounted(false);
         session=new MediaSession(this,"Un Ratito");session.setCallback(new MediaSession.Callback(){
             @Override public void onPlay(){resume();} @Override public void onPause(){pause();}
@@ -60,9 +58,19 @@ public class AudioService extends Service {
         startForeground(71,notification());
     }
     @Override public int onStartCommand(Intent intent,int flags,int startId){
-        if(intent!=null&&intent.getAction()!=null)command(Json.object("action",intent.getAction()));
-        while(!pending.isEmpty())command(pending.removeFirst());
-        return START_NOT_STICKY;
+        if(!pending.isEmpty()){
+            while(!pending.isEmpty())command(pending.removeFirst());
+        }else if(!active()){
+            // Android can recreate a reclaimed service without recreating the WebView.
+            final int token=serial;
+            checkpoint.read(saved->handler.post(()->{
+                if(token!=serial||active())return;
+                if(saved==null){stop();return;}
+                restore(saved);
+                if(intent!=null&&intent.getAction()!=null)command(Json.object("action",intent.getAction()));
+            }));
+        }else if(intent!=null&&intent.getAction()!=null)command(Json.object("action",intent.getAction()));
+        return START_STICKY;
     }
     @Override public IBinder onBind(Intent intent){return null;}
     private int repetitions(){return Math.max(1,Math.min(5,program.optInt("repetitions",3)));}
@@ -71,33 +79,60 @@ public class AudioService extends Service {
     public void command(JSONObject message){
         switch(message.optString("action")){
             case "start":
-                handler.removeCallbacks(shutdown);
+                handler.removeCallbacks(shutdown);resumeAfterFocusLoss=false;
                 progress(false);releasePlayer();if(wake.isHeld())wake.release();queueId=message.optString("queueId");items=message.optJSONArray("items");if(items==null||items.length()==0||items.length()>20000){stop();return;}
                 settings=Json.child(message,"settings");program=Json.child(message,"program");index=Math.max(0,Math.min(items.length()-1,program.optInt("index",0)));repetition=1;cycle=1;phase="phrase";
                 offset=Math.max(0,Math.min(300,program.optDouble("offset",0)));status=program.optBoolean("autoplay",true)?"playing":"paused";
-                if(status.equals("playing")&&!gainFocus()){status="paused";}
+                if(status.equals("playing")&&!gainFocus()){status="paused";}else if(status.equals("paused"))abandonFocus();
+                checkpoint.queue(queueId,items,settings,program);
                 handler.removeCallbacks(tick);handler.postDelayed(tick,5000);load();break;
-            case "configure":settings=Json.child(message,"settings");speed();break;
-            case "program":program=Json.child(message,"program");repetition=Math.min(repetition,repetitions());emit(false);break;
+            case "configure":settings=Json.child(message,"settings");checkpoint.queue(queueId,items,settings,program);speed();break;
+            case "program":program=Json.child(message,"program");repetition=Math.min(repetition,repetitions());checkpoint.queue(queueId,items,settings,program);emit(false);break;
             case "pause":pause();break;case "resume":resume();break;case "stop":stop();break;
             case "next":next();break;case "previous":seek((index-1+items.length())%Math.max(1,items.length()),status.equals("playing"));break;
             case "seek":seek(message.optInt("index",0),message.optBoolean("autoplay",true));break;
             case "attach":emit(true);break;
         }
     }
-    private boolean gainFocus(){
-        if(hasFocus){if(!wake.isHeld())wake.acquire();return true;}
-        hasFocus=manager.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
-        if(hasFocus){startForeground(71,notification());wake.acquire();}return hasFocus;
+    private void restore(JSONObject saved){
+        items=saved.optJSONArray("items");queueId=saved.optString("queueId");settings=Json.child(saved,"settings");program=Json.child(saved,"program");
+        JSONObject position=Json.child(saved,"position");index=Math.max(0,Math.min(items.length()-1,position.optInt("index")));
+        repetition=Math.max(1,Math.min(repetitions(),position.optInt("repetition",1)));cycle=Math.max(1,position.optInt("cycle",1));
+        phase=position.optString("phase","phrase");offset=Math.max(0,position.optDouble("offset",0));gapRemaining=position.optLong("gapRemaining",0);
+        status=gainFocus()?"playing":"paused";
+        handler.removeCallbacks(tick);handler.postDelayed(tick,5000);load(true);emit(true);
     }
+    // A brief interruption (navigation, a call) may resume; a manual pause never does.
+    void audioFocusChanged(int change){
+        if(change==AudioManager.AUDIOFOCUS_GAIN){
+            hasFocus=true;
+            if(resumeAfterFocusLoss){resumeAfterFocusLoss=false;resume();}
+        }else if(change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT||change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK){
+            boolean wasPlaying=status.equals("playing")||resumeAfterFocusLoss;
+            hasFocus=false;pause(false);resumeAfterFocusLoss=wasPlaying;
+        }else if(change==AudioManager.AUDIOFOCUS_LOSS){hasFocus=false;pause();}
+    }
+    private boolean gainFocus(){
+        // Android 15+ requires a foreground service before requesting focus.
+        startForeground(71,notification());
+        if(!hasFocus)hasFocus=manager.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+        if(hasFocus&&!wake.isHeld())wake.acquire();return hasFocus;
+    }
+    private void abandonFocus(){resumeAfterFocusLoss=false;hasFocus=false;manager.abandonAudioFocusRequest(focus);if(wake.isHeld())wake.release();}
     private void releasePlayer(){
-        serial++;handler.removeCallbacks(finishGap);loading=false;prepared=false;
+        serial++;loading=false;prepared=false;
         if(player!=null){player.setOnCompletionListener(null);player.release();player=null;}
     }
-    private void load(){
+    private void load(){load(false);}
+    private void load(boolean restoring){
         releasePlayer();error="";if(status.equals("idle"))return;
-        if(phase.equals("gap")){gapRemaining=(long)(gapSeconds()*1000);scheduleGap();emit(false);return;}
+        if(phase.equals("gap")){
+            if(!restoring)gapRemaining=(long)(gapSeconds()*1000);
+            if(gapRemaining<=0){advance();return;}
+        }
         final int token=serial;loading=true;emit(false);
+        final boolean gap=phase.equals("gap");
+        if(gap){prepare("audio/listening-pause.wav",token);return;}
         JSONObject selected=entry(),source=Json.child(program,"nativeSource");String speed=settings.optString("speed").equals("slow")?"slow":"natural";
         app.speech.execute(()->{
             try{
@@ -118,16 +153,21 @@ public class AudioService extends Service {
                 try(AssetFileDescriptor asset=getAssets().openFd("web/"+path)){player.setDataSource(asset.getFileDescriptor(),asset.getStartOffset(),asset.getLength());}
             }
             player.setOnPreparedListener(mp->{
-                if(token!=serial)return;prepared=true;loading=false;
-                mp.seekTo((int)(offset*1000));offset=0;
-                if(status.equals("playing")){speed();mp.start();}emit(false);
+                if(token!=serial)return;
+                int target=phase.equals("gap")?Math.max(0,mp.getDuration()-(int)gapRemaining):(int)(offset*1000);
+                if(target>0){mp.setOnSeekCompleteListener(ready->ready(ready,token));mp.seekTo(target);}
+                else ready(mp,token);
             });
-            player.setOnCompletionListener(mp->{if(token==serial&&status.equals("playing")){phase="gap";load();}});
+            player.setOnCompletionListener(mp->{if(token==serial&&status.equals("playing")){if(phase.equals("gap"))advance();else{phase="gap";load();}}});
             player.setOnErrorListener((mp,what,extra)->{if(token==serial)fail("No se pudo reproducir. Pulsa Reintentar.");return true;});
             player.prepareAsync();
         }catch(Exception e){fail("No se pudo abrir el audio. Pulsa Reintentar.");}
     }
-    private void speed(){if(player!=null&&prepared){boolean playing=player.isPlaying();try{player.setPlaybackParams(new PlaybackParams().setSpeed(settings.optString("speed").equals("fast")?1.15f:1f).setPitch(1));if(!playing)player.pause();}catch(RuntimeException ignored){}}emit(false);}
+    private void ready(MediaPlayer mp,int token){
+        if(token!=serial)return;mp.setOnSeekCompleteListener(null);prepared=true;loading=false;offset=0;
+        if(status.equals("playing")){speed();mp.start();}emit(false);
+    }
+    private void speed(){if(player!=null&&prepared){boolean playing=player.isPlaying();try{player.setPlaybackParams(new PlaybackParams().setSpeed(!phase.equals("gap")&&settings.optString("speed").equals("fast")?1.15f:1f).setPitch(1));if(!playing)player.pause();}catch(RuntimeException ignored){}}emit(false);}
     private double gapSeconds(){
         boolean last=repetition==repetitions();String key=last?"transition":"gap";
         double seconds=program.has(key)&&!program.isNull(key)?program.optDouble(key,0):settings.optDouble(last?"transition":"pause",last?5:2);
@@ -135,7 +175,6 @@ public class AudioService extends Service {
         if(last&&custom>=.2&&custom<=30){String policy=program.optString("pausePolicy");if(policy.equals("exact"))seconds=custom;else if(policy.equals("minimum"))seconds=Math.max(seconds,custom);}
         return seconds;
     }
-    private void scheduleGap(){if(status.equals("playing")){gapDeadline=SystemClock.elapsedRealtime()+gapRemaining;handler.postDelayed(finishGap,gapRemaining);}}
     private void advance(){
         phase="phrase";offset=0;
         if(repetition<repetitions())repetition++;
@@ -143,34 +182,39 @@ public class AudioService extends Service {
         progress(false);load();
     }
     private double position(){return phase.equals("phrase")&&player!=null&&prepared?player.getCurrentPosition()/1000.0:offset;}
-    private void pause(){
+    private void pause(){pause(true);}
+    private void pause(boolean userInitiated){
+        if(userInitiated)abandonFocus();
         if(!status.equals("playing"))return;
-        status="paused";if(phase.equals("gap")){gapRemaining=Math.max(0,gapDeadline-SystemClock.elapsedRealtime());handler.removeCallbacks(finishGap);}
+        status="paused";
         if(player!=null&&prepared)player.pause();if(wake.isHeld())wake.release();progress(false);emit(false);
     }
     private void resume(){
         if(!active()||status.equals("playing"))return;
+        resumeAfterFocusLoss=false;
         if(!gainFocus()){emit(false);return;}
         if(status.equals("ended")){seek(0,true);return;}
         boolean retry=status.equals("error");status="playing";
-        if(retry)load();else if(phase.equals("gap"))scheduleGap();else if(prepared&&player!=null)player.start();emit(false);
+        if(retry)load();else if(prepared&&player!=null)player.start();emit(false);
     }
     private void seek(int target,boolean autoplay){
-        if(items.length()==0)return;progress(false);index=Math.max(0,Math.min(items.length()-1,target));repetition=1;phase="phrase";offset=0;status=autoplay&&gainFocus()?"playing":"paused";load();
+        if(items.length()==0)return;resumeAfterFocusLoss=false;if(!autoplay)abandonFocus();progress(false);index=Math.max(0,Math.min(items.length()-1,target));repetition=1;phase="phrase";offset=0;status=autoplay&&gainFocus()?"playing":"paused";load();
     }
     private void next(){
         if(!active())return;if(index==items.length()-1&&!program.optBoolean("loop",true)){finish();return;}
         int target=(index+1)%items.length();if(target==0)cycle++;seek(target,status.equals("playing"));
     }
-    private void finish(){progress(true);releasePlayer();status="ended";if(wake.isHeld())wake.release();emit(false);}
-    private void stop(){progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);stopForeground(STOP_FOREGROUND_REMOVE);handler.postDelayed(shutdown,500);}
-    private void fail(String message){releasePlayer();status="error";error=message;if(wake.isHeld())wake.release();emit(false);}
+    private void finish(){progress(true);releasePlayer();status="ended";abandonFocus();emit(false);}
+    private void stop(){abandonFocus();progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);stopForeground(STOP_FOREGROUND_REMOVE);handler.postDelayed(shutdown,500);}
+    private void fail(String message){releasePlayer();status="error";error=message;abandonFocus();emit(false);}
     private void progress(boolean complete){
         String id=Json.child(program,"nativeSource").optString("id");if(id.isEmpty()||!active())return;
         int segment=entry().optInt("id",0);double time=position();boolean finished=complete||status.equals("ended");
         try{app.storage.execute(()->{try{app.backend().callAttr("progress",id,segment,time,finished);}catch(Exception ignored){}});}catch(RejectedExecutionException ignored){}
     }
     private void emit(boolean attach){
+        long remaining=phase.equals("gap")&&prepared&&player!=null?Math.max(0,player.getDuration()-player.getCurrentPosition()):gapRemaining;
+        checkpoint.position(queueId,status.equals("playing"),Json.object("index",index,"repetition",repetition,"cycle",cycle,"phase",phase,"offset",position(),"gapRemaining",remaining));
         JSONObject result=Json.object("type","android-audio","queueId",queueId,"attached",attach,"status",status,"phase",phase,"index",index,"repetition",repetition,"repetitions",repetitions(),"cycle",cycle,"entry",entry(),"total",items.length(),"loading",loading,"error",error,"offset",position(),"context",program.optString("context","daily"));
         if(attach)try{result.put("items",items).put("program",program).put("settings",settings);}catch(JSONException ignored){}
         app.emit(result);

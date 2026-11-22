@@ -24,6 +24,9 @@ jobs:
           - api: '26'
             target: google_apis
             test: es.unratito.app.NativeCompatibilityTest
+          - api: '36'
+            target: google_apis
+            test: es.unratito.app.AudioBackgroundTest
           - api: '37.2'
             target: google_apis_ps16k
             test: es.unratito.app.AndroidSmokeTest
@@ -118,6 +121,6 @@ jobs:
               exit 0
             fi
           else
-            gh release create "$GITHUB_REF_NAME" --draft --title 'Un Ratito para Android 0.1.0' --notes-file android/RELEASE.md
+            gh release create "$GITHUB_REF_NAME" --draft --title "Un Ratito para Android ${GITHUB_REF_NAME#android-v}" --notes-file android/RELEASE.md
           fi
           gh release upload "$GITHUB_REF_NAME" android/app/build/outputs/apk/release/app-release-unsigned.apk --clobber

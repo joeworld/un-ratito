@@ -1,5 +1,5 @@
 """Stage shared code and verified mobile assets. Never copies user data or keys."""
-import concurrent.futures, hashlib, json, shutil, tarfile, urllib.request, zipfile
+import concurrent.futures, hashlib, json, shutil, tarfile, urllib.request, zipfile, wave
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 BUILD=ROOT/'build'
@@ -21,6 +21,11 @@ def main():
     assets=BUILD/'android-assets';python=BUILD/'android-python'
     assets.mkdir(exist_ok=True);python.mkdir(exist_ok=True)
     shutil.copytree(ROOT/'web',assets/'web',dirs_exist_ok=True)
+    # Intentional pauses use the same native audio clock as speech, including with
+    # the screen off. A 30-second PCM segment is seeked to the requested duration.
+    with wave.open(str(assets/'web/audio/listening-pause.wav'),'wb') as pause:
+        pause.setparams((1,2,16000,0,'NONE','not compressed'))
+        pause.writeframes(bytes(30*16000*2))
     for name in ('shadowing','storage','speech','notes','families','study_assistant','pronunciation'):
         shutil.copy2(ROOT/(name+'.py'),python)
     for name in ('catalogo.json','contenido_c1.json','contenido_c2.json','metadatos_originales.json','historias.json'):

@@ -2,7 +2,7 @@
 
 La aplicación reutiliza `web/` y la biblioteca Python del escritorio. No necesita un servidor, un ordenador encendido ni una cuenta para estudiar.
 
-[Descargar APK 0.1.0](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.0), aproximadamente **255 MB** (243 MiB). Primera entrega para probar en un teléfono físico.
+[Descargar APK 0.1.1](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.1), aproximadamente **255 MB** (243 MiB). Actualización de la escucha con la pantalla apagada.
 
 ## Compatibilidad
 
@@ -18,7 +18,11 @@ Los datos son independientes en cada dispositivo. Instalar una actualización co
 
 ## Audio y privacidad
 
-El reproductor compartido envía su lista y sus ajustes a un servicio de Android. Las repeticiones y las pausas siguen avanzando con la pantalla bloqueada, sin depender de JavaScript. La notificación permite pausar, reanudar, avanzar, retroceder y detener. Desconectar los auriculares o perder el foco de audio pausa la escucha.
+El reproductor compartido envía su lista y sus ajustes a un servicio de Android. Las repeticiones y las pausas utilizan el reloj de reproducción nativo, también con la pantalla bloqueada, sin depender de temporizadores de JavaScript. La notificación permite pausar, reanudar, avanzar, retroceder y detener. Una interrupción temporal pausa la escucha y la reanuda cuando Android devuelve el sonido. Una pausa manual, desconectar los auriculares o ceder el sonido de forma permanente a otra aplicación requiere reanudar manualmente.
+
+El servicio conserva un punto de recuperación privado de la lista activa. Si Android recupera el proceso y vuelve a crear el servicio, puede continuar en la misma frase, repetición y vuelta. Pausar, detener o terminar cancela esa recuperación automática; abrir la aplicación o reiniciar el dispositivo no inicia la escucha. Los puntos de recuperación caducan a las 24 horas.
+
+En **Ajustes → Con la pantalla apagada** hay un acceso a los ajustes de Android. Si el fabricante interrumpe el audio, permite la batería en segundo plano o elige «Sin restricciones» para Un Ratito. El nombre exacto varía entre versiones y fabricantes; no se solicita una excepción de batería automáticamente.
 
 La misma voz Davefx lee las notas y los documentos en el teléfono mediante sherpa-onnx. Vosk compara las palabras del micrófono sin enviar la grabación a internet. El permiso se solicita al pulsar el botón de práctica. La grabación se cancela al salir de la pantalla de la aplicación.
 
@@ -43,6 +47,7 @@ La configuración limita Gradle a 1,5 GB y dos trabajadores. No ejecutes varios 
 - `node --test tests/*.test.cjs`: contrato compartido y puente Android.
 - `android/check_apk.py`: alineación ELF de todas las bibliotecas, requisito para 16 KB.
 - GitHub Actions, Android 8: biblioteca Python, síntesis, Vosk y almacén seguro. Su imagen original incluye un WebView obsoleto, por eso las pruebas completas de interfaz se ejecutan en Android actual.
+- GitHub Actions, Android 16: seis minutos con pantalla apagada, Doze forzado, interfaz destruida y lista de Guardadas en bucle; interrupciones temporales, pausa manual y recuperación al recrear el servicio. Esta última prueba recrea el servicio, no simula una política de cierre específica de Lenovo.
 - GitHub Actions, Android 17 con 16 KB: interfaz real, audio con la actividad en segundo plano, repeticiones, pausa, selección, notas, PDF, voz, persistencia y almacén seguro. Se desactiva la red del emulador antes de estudiar.
 
 Las pruebas de emulador no sustituyen una comprobación de micrófono, auriculares Bluetooth, calidad percibida de la voz y ahorro de batería en un teléfono físico. Algunos fabricantes restringen las aplicaciones en segundo plano; permite la reproducción en segundo plano en sus ajustes si interrumpen el audio.

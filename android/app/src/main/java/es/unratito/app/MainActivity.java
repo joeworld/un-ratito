@@ -90,6 +90,10 @@ public class MainActivity extends ComponentActivity {
                     getPreferences(0).edit().putBoolean("notificationAsked",true).apply();requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},47);
                 }
                 AudioService.dispatch(this,message);break;
+            case "battery-settings":
+                try{startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));}
+                catch(ActivityNotFoundException e){Toast.makeText(this,"Abre los ajustes de Android y busca Un Ratito en Aplicaciones.",Toast.LENGTH_LONG).show();}
+                break;
             case "record-start":
                 pendingRecord=message;
                 if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},45);

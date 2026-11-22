@@ -1,11 +1,12 @@
-Primera versión instalable de Un Ratito para Android, publicada como versión preliminar para probar en tu teléfono.
+Actualización de Solo audio para escuchar con la pantalla apagada.
 
-Descarga **Un-Ratito-0.1.0-Android-arm64.apk** (aproximadamente 255 MB), ábrelo en el móvil y permite instalar aplicaciones desde ese navegador o gestor de archivos si Android lo solicita.
+Descarga **Un-Ratito-0.1.1-Android-arm64.apk** (aproximadamente 255 MB) e instálalo sobre la versión anterior. **No desinstales Un Ratito**: la actualización conserva tus frases guardadas, notas, documentos y ajustes.
 
-- Android 8 o posterior, incluido Android 17; móviles y tabletas ARM de 64 bits. Android System WebView debe estar actualizado.
-- Incluye frases, diccionario, tres lecturas, notas, PDF/Word, voz y práctica oral sin conexión.
-- Solo audio sigue funcionando en segundo plano y tiene controles en la notificación.
-- Claude es opcional y requiere configurar tu clave en el móvil.
-- El progreso es local en cada dispositivo; todavía no se sincroniza con el ordenador. Las actualizaciones conservan los datos; la desinstalación los borra.
+- Las pausas entre frases forman parte del audio nativo y no dependen de temporizadores.
+- La escucha se reanuda tras una interrupción temporal cuando Android devuelve el sonido; una pausa manual siempre se respeta.
+- Se conserva la lista y su posición para recuperar la escucha si Android vuelve a crear el servicio.
+- En **Ajustes → Con la pantalla apagada** puedes abrir los ajustes de Android si tu dispositivo restringe el audio en segundo plano.
 
-`SHA256SUMS.txt` permite comprobar el archivo. La firma es estable para futuras actualizaciones. Esta es la primera entrega para probar en tu teléfono: la batería, el micrófono y Bluetooth pueden comportarse de forma diferente según el fabricante.
+Compatible con Android 8 o posterior, incluido Android 17, en móviles y tabletas ARM de 64 bits. Conserva la misma firma que 0.1.0. `SHA256SUMS.txt` permite comprobar la descarga.
+
+La comprobación de Android 16 incluye seis minutos de reproducción con pantalla apagada, modo de reposo forzado y la interfaz cerrada. También se verifican las interrupciones y la recuperación del servicio. Las políticas de batería de Lenovo/ZUI deben confirmarse en el dispositivo físico; si se sigue interrumpiendo, permite el uso de batería en segundo plano o selecciona «Sin restricciones» para Un Ratito.

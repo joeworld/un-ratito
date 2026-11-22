@@ -17,7 +17,7 @@ cp "$ANDROID_AVD_HOME/ratito-test.avd/config.ini" build/android-checks/avd-confi
 grep -Fx "target=android-$RATITO_API" "$ANDROID_AVD_HOME/ratito-test.ini"
 "$ANDROID_HOME/emulator/emulator" -list-avds | tee -a build/android-checks/avd.log | grep -Fx ratito-test
 memory=2048
-if [[ "$RATITO_IMAGE" == *ps16k* ]]; then memory=4096; fi
+if [[ "$RATITO_API" != 26 ]]; then memory=4096; fi
 "$ANDROID_HOME/emulator/emulator" -avd ratito-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -memory "$memory" -cores 2 > build/android-checks/emulator.log 2>&1 &
 emulator_pid=$!
 cleanup() {
@@ -53,7 +53,7 @@ adb shell svc wifi disable
 adb shell svc data disable
 adb logcat -c || true
 set +e
-timeout 300 adb shell am instrument -w -r -e class "$RATITO_TEST" es.unratito.app.test/androidx.test.runner.AndroidJUnitRunner | tee build/android-checks/tests.txt
+timeout 900 adb shell am instrument -w -r -e class "$RATITO_TEST" es.unratito.app.test/androidx.test.runner.AndroidJUnitRunner | tee build/android-checks/tests.txt
 result=${PIPESTATUS[0]}
 adb logcat -d > build/android-checks/logcat.txt
 adb pull /sdcard/Android/data/es.unratito.app/files/ build/android-checks/screenshots >/dev/null 2>&1
