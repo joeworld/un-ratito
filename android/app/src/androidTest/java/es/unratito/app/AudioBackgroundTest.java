@@ -18,7 +18,14 @@ public class AudioBackgroundTest {
     private final AndroidSmokeTest ui=new AndroidSmokeTest();
     private final AtomicReference<JSONObject> latest=new AtomicReference<>(new JSONObject());
     private RatitoApp app;
-    @Before public void open()throws Exception{ui.open();app=ui.app;}
+    @Before public void open()throws Exception{
+        app=(RatitoApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
+        JSONObject initial=Json.parse(app.backend().callAttr("handle","{\"type\":\"initialize\"}").toString()).getJSONObject("state");
+        initial.put("saved",new JSONArray("[1,2]"));initial.put("dailyPlayback",Json.object("repetitions",2,"loop",true));
+        initial.put("audioSettings",Json.object("speed","natural","pause",2,"transition",3));
+        app.backend().callAttr("handle",Json.object("type","state","state",initial).toString());
+        ui.open();
+    }
     @After public void close()throws Exception{
         shell("dumpsys deviceidle unforce");shell("dumpsys battery reset");shell("input keyevent 224");shell("wm dismiss-keyguard");
         main(()->{if(app.playback!=null)app.playback.command(Json.object("action","stop"));});
@@ -35,7 +42,11 @@ public class AudioBackgroundTest {
         main(()->{});return latest.get();
     }
     private void start()throws Exception{
-        ui.js("RatitoAndroidPlayer.start(PHRASE_DATA.entries.slice(0,2),{speed:'natural',pause:2,transition:3},{repetitions:2,loop:true,context:'saved',title:'Tus frases guardadas'})");
+        // Use actual saved phrases and the same button as the user. A fabricated
+        // saved queue would correctly be removed by the initial library refresh.
+        ui.js("document.querySelector('[data-view=saved]').click()");
+        ui.awaitJs("Boolean(document.querySelector('[data-action=start-saved]'))&&!document.body.innerText.includes('Abriendo tus variantes')",20);
+        ui.js("document.querySelector('[data-action=start-saved]').click()");
         ui.awaitJs("RatitoAndroidPlayer.status==='playing'&&!RatitoAndroidPlayer.loading",20);listen();
     }
     private void await(String field,String expected)throws Exception{
@@ -50,11 +61,15 @@ public class AudioBackgroundTest {
         shell("dumpsys battery unplug");shell("input keyevent 223");
         String idle=shell("dumpsys deviceidle force-idle");assertTrue(idle,idle.contains("idle"));
         PowerManager power=(PowerManager)app.getSystemService(Context.POWER_SERVICE);
-        assertFalse("Screen must be off",power.isInteractive());assertTrue("Doze must be active",power.isDeviceIdleMode());
+        long deadline=SystemClock.elapsedRealtime()+10000;
+        while((power.isInteractive()||!power.isDeviceIdleMode())&&SystemClock.elapsedRealtime()<deadline)Thread.sleep(100);
+        assertFalse("Screen must be off",power.isInteractive());
+        assertTrue("Doze must be active: "+idle+" / "+shell("dumpsys deviceidle get deep"),power.isDeviceIdleMode());
         int lastCycle=state().optInt("cycle");
         for(int minute=0;minute<6;minute++){
             Thread.sleep(60000);JSONObject current=state();
             assertNotNull("Service survived",app.playback);
+            assertFalse("Screen stayed off",power.isInteractive());assertTrue("Device stayed in Doze",power.isDeviceIdleMode());
             assertEquals(current.toString(),"playing",current.optString("status"));
             assertTrue("Queue advanced while locked: "+current,current.optInt("cycle")>lastCycle);
             lastCycle=current.optInt("cycle");
