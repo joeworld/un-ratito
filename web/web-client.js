@@ -46,22 +46,46 @@
         }
         const result=await api('state');state=pending.reduce(apply,result.state);persist();
         window.RatitoWeb.onState?.(clone(state));status('Tu biblioteca está al día.');window.nativeSaveResult?.(true);succeeded=true;
-      }catch(error){status(navigator.onLine?'No se ha podido sincronizar. Tus cambios siguen en este dispositivo.':'Sin conexión · tus cambios se sincronizarán al volver.');window.nativeSaveResult?.(pending.length===0);}
+      }catch(error){status(navigator.onLine?'No se ha podido sincronizar. Tus cambios siguen en este dispositivo.':'Sin conexión · tus cambios se sincronizarán al volver.');window.nativeSaveResult?.(true);}
       finally{flushing=null;if(succeeded&&pending.length)queueMicrotask(sync);}
     })();return flushing;
   }
   async function cacheKey(action,values){
+    if(action==='notes-list')values={query:values.query||'',page:values.page||1,trash:values.trash===true};
     const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({action,...values})));
     return PREFIX+'offline-data/'+action+'/'+Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  async function cacheResult(action,values,result){
+    if(!('caches' in window))return;
+    try{
+      const key=await cacheKey(action,values),cache=await caches.open(API_CACHE);
+      await cache.put(key,new Response(JSON.stringify(result),{headers:{'Content-Type':'application/json'}}));
+      const keys=await cache.keys();while(keys.length>100)await cache.delete(keys.shift());
+    }catch{/* Storage quota must not interrupt learning. */}
+  }
+  async function refreshCachedLibrary(action,values,result){
+    const value=result.result;
+    if(action==='note-draft-save')await cacheResult('note-draft-get',{slot:values.slot},{result:values.draft});
+    if(['note-save','note-trash','note-restore'].includes(action)){
+      if(value?.id)await cacheResult('note-get',{id:value.id},result);
+      await cacheResult('notes-list',{},await api('shadowing',{action:'notes-list'}));
+    }
+    if(['upload-finish','import','edit','study-organize','study-restore','delete'].includes(action)){
+      if(value?.id)await cacheResult('get',{id:value.id},result);
+      await cacheResult('list',{},await api('shadowing',{action:'list'}));
+    }
+    if(action==='delete'||action==='note-trash'){
+      const cache=await caches.open(API_CACHE);await cache.delete(await cacheKey(action==='delete'?'get':'note-get',{id:values.id}));
+    }
   }
   async function request(action,values={}){
     const readable=['list','get','notes-list','note-get','note-draft-get','family-list','audio','preview-audio'].includes(action);
     const key=readable?await cacheKey(action,values):null;
     try{
       const result=await api('shadowing',{action,...values});
-      if(key&&'caches' in window){
-        try{const cache=await caches.open(API_CACHE);await cache.put(key,new Response(JSON.stringify(result),{headers:{'Content-Type':'application/json'}}));const keys=await cache.keys();while(keys.length>100)await cache.delete(keys.shift());}catch{/* Storage quota must not interrupt learning. */}
-      }
+      if(key)await cacheResult(action,values,result);
+      // Successful writes update the offline shelf and document, not just the open screen.
+      if(!readable)try{await refreshCachedLibrary(action,values,result);}catch{/* The original write succeeded. */}
       return result.result;
     }catch(error){
       // A server rejection must never resurrect deleted or unauthorised content.
@@ -138,7 +162,12 @@
       catch{button.disabled=false;status('Conéctate a internet para cerrar la sesión de forma segura.');}
     }
   });
-  window.RatitoWeb={get state(){return clone(state);},request,record,settings,primeAudio,save(value){const change=patch(state,value);pending.push(change);state=clone(value);persist();sync();},ready:null};
+  window.RatitoWeb={get state(){return clone(state);},request,record,settings,primeAudio,save(value){
+      const change=patch(state,value),changed=Object.keys(change.set).length||['saved','learned','words'].some(key=>change[key]?.add.length||change[key]?.remove.length);
+      if(changed)pending.push(change);state=clone(value);
+      try{persist();window.nativeSaveResult?.(true);}catch{window.nativeSaveResult?.(false);}
+      if(pending.length)sync();
+    },ready:null};
   window.RatitoWeb.ready=(async()=>{
     await sync();
     if(!Object.keys(state).length)throw new Error('Conéctate a internet para abrir tu biblioteca por primera vez.');
