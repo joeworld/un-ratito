@@ -25,6 +25,6 @@ with tempfile.TemporaryDirectory() as directory:
     SetLogLevel(-1)
     model=Model('models/vosk-model-small-es-0.42')
     assert model
-    assert list(Path('web/audio').glob('*.mp3'))
+    assert list(Path('web/audio').rglob('*.mp3'))
     assert Path('web/offline-assets.json').is_file()
     print('Voice, document import, recognition model and Safari assets: OK')

@@ -16,7 +16,7 @@ WORKDIR /app
 COPY requirements-web.txt ./
 RUN pip install --no-cache-dir -r requirements-web.txt
 COPY shadowing.py speech.py storage.py study_assistant.py notes.py families.py pronunciation.py web_host.py ./
-COPY historias.json frases.json modelos.json ./
+COPY historias.json catalogo.json modelos.json ./
 COPY --from=assets /app/web/ web/
 COPY --from=assets /app/models/ models/
 ARG RATITO_VERSION=development

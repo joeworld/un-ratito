@@ -8,5 +8,5 @@
 !third_party/davefx/**
 !*.py
 !historias.json
-!frases.json
+!catalogo.json
 !modelos.json
