@@ -22,7 +22,7 @@ test('Android shares queue settings without invoking browser audio sources',()=>
 test('Native pause and offsets reach the existing UI and reading position handler',()=>{
   const {player,events,progress}=fixture();
   player.start([{id:4,phrase:'Una frase.'}],{},{});
-  player.receive({status:'paused',phase:'phrase',index:0,repetition:2,repetitions:3,cycle:1,loading:false,error:'',offset:4.5,context:'daily'});
+  player.receive({queueId:player.queueId,status:'paused',phase:'phrase',index:0,repetition:2,repetitions:3,cycle:1,loading:false,error:'',offset:4.5,context:'daily'});
   assert.equal(events.at(-1).status,'paused');assert.equal(progress.at(-1).offset,4.5);
   player.seek(0,false);assert.equal(player.status,'paused');
 });
@@ -44,4 +44,28 @@ test('Reattaching restores an existing native queue without restarting it',()=>{
   const {player,messages}=fixture();const count=messages.length;
   player.receive({attached:true,queueId:'restored',items:[{id:1,phrase:'Hola.'}],program:{repetitions:2},settings:{speed:'slow'},status:'playing',phase:'phrase',index:0,repetition:2,repetitions:2,cycle:3,error:'',offset:1.2,context:'saved'});
   assert.equal(player.items.length,1);assert.equal(player.cycle,3);assert.equal(player.context,'saved');assert.equal(player.queueId,'restored');assert.equal(messages.length,count);
+});
+
+test('Late attach cannot replace Hoy → Guardadas or Guardadas → Hoy',()=>{
+  const {player}=fixture();
+  for(const context of ['daily','saved','daily','saved']){
+    const old=player.queueId;
+    player.stop(false);assert.equal(player.snapshot().context,null);
+    player.start([{id:context,phrase:context}],{},{context});
+    const selected=player.queueId;
+    player.receive({attached:true,queueId:old,context:'daily',items:[{id:'wrong'}],program:{},settings:{},status:'playing'});
+    assert.equal(player.queueId,selected);assert.equal(player.items[0].id,context);assert.equal(player.context,context);
+  }
+});
+test('Stop invalidates outstanding native events and resets local progress',()=>{
+  const {player}=fixture();player.start([{id:1}],{},{context:'saved'});
+  const queueId=player.queueId;player.index=3;player.cycle=4;player.stop();
+  for(const attached of [false,true])player.receive({queueId,attached,status:'playing',context:'daily',index:2});
+  assert.equal(player.status,'idle');assert.equal(player.context,null);assert.equal(player.index,0);assert.equal(player.cycle,1);
+});
+test('A matching attach after Activity restoration keeps the complete queue',()=>{
+  const {player}=fixture();
+  const event={attached:true,queueId:'restored',items:[{id:8}],program:{repetitions:1,loop:true},settings:{speed:'natural'},status:'playing',context:'saved',index:0,cycle:2,repetition:1,repetitions:1};
+  player.receive(event);player.receive({...event,cycle:3});
+  assert.equal(player.cycle,3);assert.equal(player.items[0].id,8);
 });

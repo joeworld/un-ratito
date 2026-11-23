@@ -75,7 +75,7 @@
     activate:()=>{audioContext='shadow';stopMedia();}});
   const studyHelp=new window.RatitoStudy((action,values)=>{if(!shadow.isNative)shadow.remote=location.protocol==='http:';return shadow.request(action,values);},isNative);
   notes=new window.RatitoNotes.Section({main,loop,isNative,viewControl,announce,request:studyHelp.request,
-    isVisible:()=>view==='notes',isCurrent:()=>audioContext==='notes',getSpeed:()=>state.audioSettings.speed,
+    isVisible:()=>view==='notes',isCurrent:()=>audioContext==='notes',getSpeed:()=>state.audioSettings.speed,getLoop:()=>state.dailyPlayback.loop,
     activate:()=>{if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);audioContext='notes';stopMedia();},
     audioSource:(doc,entry,speed)=>shadow.source(doc.id,entry.id,speed,entry.end,doc.revision),
     refreshMini:()=>updateMini(loop.snapshot())});
@@ -115,7 +115,7 @@
     updateAudioUI(loop.snapshot());
   }
   function updateAudioUI(snapshot){
-    if(window.RatitoDesktop?.android&&snapshot.context)audioContext=snapshot.context;
+    if(window.RatitoDesktop?.android&&snapshot.status!=='idle'&&snapshot.context)audioContext=snapshot.context;
     if(audioContext==='shadow'){shadow?.update(snapshot);updateMini(snapshot);return;}
     if(audioContext==='notes'){notes?.update(snapshot);updateMini(snapshot);return;}
     const items=audioItems(),entry=snapshot.status==='idle'?items[0]:(snapshot.entry||items[0]),index=snapshot.status==='idle'?0:snapshot.index;
@@ -402,6 +402,7 @@
     }else if(key.startsWith('daily.')){
       state.dailyPlayback=core.cleanDailyPlayback({...state.dailyPlayback,[key.slice(6)]:value});
       if(['daily','saved'].includes(audioContext)){loop.setProgram(phraseProgram());loop.emit();}
+      else if(audioContext==='notes'&&key==='daily.loop'){notes.configureLoop();}
     }else return;
     save();
     const transition=document.querySelector('[data-preference="audio.transition"]');

@@ -159,13 +159,22 @@
     }
     renderReader(){
       const items=this.doc.narration;
-      this.main.querySelector('#notes-content').innerHTML=`<div class="note-reader-meta"><button class="text-button" data-note="back">← Mis notas</button><button class="text-button" data-note="edit">Editar nota</button></div>${this.doc.source?`<p class="note-origin">${escape(this.doc.source)}</p>`:''}<div class="note-reader-layout"><aside class="note-listening"><p class="section-label">ESCUCHAR TU NOTA</p>${window.RatitoAudio.controls()}<label class="note-speed">Velocidad<select data-preference="audio.speed" aria-label="Velocidad de la nota">${[['slow','Despacio'],['natural','Natural'],['fast','Ágil']].map(([v,l])=>`<option value="${v}" ${this.getSpeed()===v?'selected':''}>${l}</option>`).join('')}</select></label><p id="note-audio-status" class="loop-status" role="status"></p><p id="note-position" class="tiny-note"></p></aside><div class="note-reading" aria-label="Texto de la nota">${items.map((item,index)=>`<button class="note-passage" data-note-part="${index}" aria-label="Escuchar parte ${index+1}"><span>${escape(item.phrase)}</span>${item.pauseAfter?`<small>Pausa · ${String(item.pauseAfter).replace('.',',')} s</small>`:''}</button>`).join('')}</div></div><div class="note-footer"><button class="text-button" data-note="remove">Mover a la papelera</button></div>`;
+      this.main.querySelector('#notes-content').innerHTML=`<div class="note-reader-meta"><button class="text-button" data-note="back">← Mis notas</button><button class="text-button" data-note="edit">Editar nota</button></div>${this.doc.source?`<p class="note-origin">${escape(this.doc.source)}</p>`:''}<div class="note-reader-layout"><aside class="note-listening"><p class="section-label">ESCUCHAR TU NOTA</p>${window.RatitoAudio.controls()}<label class="note-speed">Velocidad<select data-preference="audio.speed" aria-label="Velocidad de la nota">${[['slow','Despacio'],['natural','Natural'],['fast','Ágil']].map(([v,l])=>`<option value="${v}" ${this.getSpeed()===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="settings-switch"><span><strong>Volver a empezar al terminar</strong><small>Comparte este ajuste con Hoy y Guardadas.</small></span><input data-preference="daily.loop" type="checkbox" role="switch" ${this.getLoop()?'checked':''}></label><p id="note-audio-status" class="loop-status" role="status"></p><p id="note-position" class="tiny-note"></p></aside><div class="note-reading" aria-label="Texto de la nota">${items.map((item,index)=>`<button class="note-passage" data-note-part="${index}" aria-label="Escuchar parte ${index+1}"><span>${escape(item.phrase)}</span>${item.pauseAfter?`<small>Pausa · ${String(item.pauseAfter).replace('.',',')} s</small>`:''}</button>`).join('')}</div></div><div class="note-footer"><button class="text-button" data-note="remove">Mover a la papelera</button></div>`;
       this.update(this.loop.snapshot());
+    }
+    program(index=0){
+      const doc=this.doc;
+      return {index,context:'notes',nativeSource:{id:doc.id},title:doc.title,repetitions:1,loop:this.getLoop(),gap:0,transition:0,pausePolicy:'exact',source:(entry,speed)=>this.audioSource(doc,entry,speed)};
+    }
+    configureLoop(){
+      // Keep the active source, including a native queue restored before opening its note.
+      this.loop.setProgram({...this.loop.program,loop:this.getLoop(),source:this.loop.source});
+      this.loop.emit();
     }
     start(index=0){
       if(!this.doc)return;
-      const doc=this.doc;this.activate();
-      this.loop.start(doc.narration,{speed:this.getSpeed()},{index,context:'notes',nativeSource:{id:doc.id},title:doc.title,repetitions:1,loop:false,gap:0,transition:0,pausePolicy:'exact',source:(entry,speed)=>this.audioSource(doc,entry,speed)});
+      this.activate();
+      this.loop.start(this.doc.narration,{speed:this.getSpeed()},this.program(index));
     }
     command(command){
       if(!this.doc)return;
@@ -184,10 +193,10 @@
       toggle.textContent=status==='playing'?'Pausar':status==='paused'?'Reanudar':status==='error'?'Reintentar':status==='ended'?'Volver a escuchar':'Reproducir';
       toggle.setAttribute('aria-label',`${toggle.textContent} nota`);
       this.main.querySelector('#loop-next').setAttribute('aria-label','Pasar a la siguiente parte');
-      this.main.querySelector('#loop-next').disabled=!current||snapshot.index>=this.doc.narration.length-1||status==='ended';
+      this.main.querySelector('#loop-next').disabled=!current||(!this.getLoop()&&snapshot.index>=this.doc.narration.length-1)||status==='ended';
       this.main.querySelector('#loop-stop').disabled=!current;
       this.main.querySelector('#note-audio-status').textContent=current&&snapshot.loading?'Preparando el audio…':status==='error'?snapshot.error:status==='paused'?'En pausa':status==='ended'?'Nota terminada.':status==='playing'?(snapshot.phase==='gap'?'Una pausa…':'Escuchando'):'';
-      this.main.querySelector('#note-position').textContent=current?`Parte ${snapshot.index+1} de ${snapshot.total}`:'';
+      this.main.querySelector('#note-position').textContent=current?`Parte ${snapshot.index+1} de ${snapshot.total}${this.getLoop()?' · Vuelta '+snapshot.cycle:''}`:'';
       this.main.querySelectorAll('[data-note-part]').forEach(button=>{if(current&&Number(button.dataset.notePart)===snapshot.index)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');});
     }
     async recover(id){

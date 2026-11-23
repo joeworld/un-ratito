@@ -149,7 +149,8 @@ public class AudioService extends Service {
             if(source.startsWith(RatitoApp.ORIGIN+"/audio/"))player.setDataSource(app.audioPath(source).toString());
             else{
                 String path=source.replaceFirst("^\\./","");
-                if(!path.startsWith("audio/")||path.contains("..")||!path.matches("[A-Za-z0-9_./-]+"))throw new IOException("Source");
+                // Catalog phrases and starter stories have separate bundled folders.
+                if(!path.matches("(?:audio|story-audio)/[A-Za-z0-9_-]+\\.(?:ogg|wav)"))throw new IOException("Source");
                 try(AssetFileDescriptor asset=getAssets().openFd("web/"+path)){player.setDataSource(asset.getFileDescriptor(),asset.getStartOffset(),asset.getLength());}
             }
             player.setOnPreparedListener(mp->{

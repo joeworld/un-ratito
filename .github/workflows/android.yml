@@ -26,10 +26,10 @@ jobs:
             test: es.unratito.app.NativeCompatibilityTest
           - api: '36'
             target: google_apis
-            test: es.unratito.app.AudioBackgroundTest
+            test: es.unratito.app.AudioBackgroundTest,es.unratito.app.AudioLibraryTest
           - api: '37.2'
             target: google_apis_ps16k
-            test: es.unratito.app.AndroidSmokeTest
+            test: es.unratito.app.AndroidSmokeTest,es.unratito.app.AudioLibraryTest
     steps:
       - uses: actions/checkout@v4
       - name: Reserve space for Android images on the disposable runner

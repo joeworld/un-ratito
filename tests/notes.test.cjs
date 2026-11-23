@@ -46,3 +46,18 @@ test('La propuesta y los comentarios son texto escapado, nunca HTML ejecutable',
   proto.renderCorrection.call(section);
   assert(!target.innerHTML.includes('<script>'));assert(!target.innerHTML.includes('<img '));assert(target.innerHTML.includes('&lt;script&gt;'));
 });
+
+test('Notes use the saved loop preference, retain custom pauses and finish when disabled',()=>{
+  const {Player}=require('../web/audio-loop.js');
+  const audio={currentTime:0,addEventListener(){},removeAttribute(){},load(){},pause(){},play(){return Promise.resolve();}};
+  const player=new Player({audio,pauseSource:s=>`pause:${s}`});
+  let looping=true;
+  const section=Object.assign(Object.create(proto),{doc:{id:'note-test',title:'Mi nota',narration:[{id:0,phrase:'Hola.',pauseAfter:2},{id:1,phrase:'Hasta luego.'}]},
+    loop:player,getLoop:()=>looping,getSpeed:()=> 'natural',activate(){},audioSource:(doc,entry)=>`${doc.id}/${entry.id}.wav`});
+  section.start();assert.equal(audio.src,'note-test/0.wav');
+  player.advance();assert.equal(audio.src,'pause:2');player.advance();assert.equal(player.index,1);
+  player.advance();assert.equal(player.index,0);assert.equal(player.cycle,2);assert.equal(player.status,'playing');
+  player.pause();looping=false;section.configureLoop();assert.equal(player.status,'paused');
+  player.resume();player.advance();player.advance();player.advance();assert.equal(player.status,'ended');
+  section.start(1);assert.equal(player.index,1);player.advance();assert.equal(player.status,'ended');
+});

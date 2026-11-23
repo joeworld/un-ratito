@@ -2,7 +2,7 @@
 
 La aplicación reutiliza `web/` y la biblioteca Python del escritorio. No necesita un servidor, un ordenador encendido ni una cuenta para estudiar.
 
-[Descargar APK 0.1.1](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.1), aproximadamente **255 MB** (243 MiB). Actualización de la escucha con la pantalla apagada.
+[Descargar APK 0.1.2](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.2), aproximadamente **255 MB** (243 MiB). Corrige la selección de Guardadas y el audio de las lecturas, y añade el ciclo continuo a Mis notas.
 
 ## Compatibilidad
 
@@ -48,6 +48,7 @@ La configuración limita Gradle a 1,5 GB y dos trabajadores. No ejecutes varios 
 - `android/check_apk.py`: alineación ELF de todas las bibliotecas, requisito para 16 KB.
 - GitHub Actions, Android 8: biblioteca Python, síntesis, Vosk y almacén seguro. Su imagen original incluye un WebView obsoleto, por eso las pruebas completas de interfaz se ejecutan en Android actual.
 - GitHub Actions, Android 16: seis minutos con pantalla apagada, Doze forzado, interfaz destruida y lista de Guardadas en bucle; interrupciones temporales, pausa manual y recuperación al recrear el servicio. Esta última prueba recrea el servicio, no simula una política de cierre específica de Lenovo.
+- GitHub Actions, Android 16 y 17: cambios repetidos entre Hoy y Guardadas, selección de frases y reapertura de la interfaz; las tres historias en los tres modos, audio natural y lento; notas en bucle, fin de la escucha y persistencia del ajuste.
 - GitHub Actions, Android 17 con 16 KB: interfaz real, audio con la actividad en segundo plano, repeticiones, pausa, selección, notas, PDF, voz, persistencia y almacén seguro. Se desactiva la red del emulador antes de estudiar.
 
 Las pruebas de emulador no sustituyen una comprobación de micrófono, auriculares Bluetooth, calidad percibida de la voz y ahorro de batería en un teléfono físico. Algunos fabricantes restringen las aplicaciones en segundo plano; permite la reproducción en segundo plano en sus ajustes si interrumpen el audio.

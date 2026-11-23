@@ -12,8 +12,12 @@
     }
     send(action,values={}){window.RatitoDesktop.send({type:'audio',action,...values});}
     receive(value){
-      if(value.attached)this.queueId=value.queueId;
-      else if(value.queueId&&this.queueId&&value.queueId!==this.queueId)return;
+      // Only the first attach may adopt another queue. Late native events must
+      // never undo a user's newer selection (or restart a stopped queue).
+      if(value.queueId!==this.queueId){
+        if(!value.attached||this.queueId!==undefined)return;
+        this.queueId=value.queueId;
+      }
       if(value.items){this.items=value.items;this.program=value.program;this.settings=value.settings;}
       for(const key of ['status','phase','index','repetition','cycle','error','loading','offset','context'])this[key]=value[key];
       this.program.repetitions=value.repetitions;this.ready=!value.loading;
@@ -36,7 +40,12 @@
     repeat(){this.seek(this.index);}
     next(){this.send('next');}
     previous(){this.send('previous');}
-    stop(notify=true){this.send('stop');this.status='idle';this.loading=false;this.offset=0;if(notify)this.onChange(this.snapshot());}
+    stop(notify=true){
+      this.send('stop');this.queueId=`stopped-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      this.status='idle';this.context=null;this.index=0;this.repetition=1;this.cycle=1;
+      this.phase='phrase';this.error='';this.loading=false;this.ready=false;this.offset=0;
+      if(notify)this.onChange(this.snapshot());
+    }
     emit(){this.onChange(this.snapshot());}
   }
   window.RatitoAudio.Player=AndroidPlayer;

@@ -4,7 +4,7 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Android
 
-[Descargar el APK de Android 0.1.0](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.1) · aproximadamente **255 MB**, con la voz sin conexión incluida.
+[Descargar el APK de Android 0.1.2](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.2) · aproximadamente **255 MB**, con la voz sin conexión incluida.
 
 Primera versión para probar en móviles y tabletas ARM de 64 bits con Android 8 o posterior, incluido Android 17. Reutiliza las frases, el diccionario, las notas y la biblioteca del escritorio. Consulta [compatibilidad, construcción y pruebas](android/README.md). Los datos del móvil todavía no se sincronizan con el ordenador.
 
@@ -158,6 +158,7 @@ En **Mis notas → Nueva nota**, escribe o pega una expresión, un ejemplo o alg
 
 - **Guardar nota** permite leerla y editarla después. El borrador se guarda mientras escribes y al cambiar de sección; puedes retomarlo al abrir de nuevo la aplicación.
 - **Escuchar** utiliza la misma voz local y el mismo reproductor que Hoy y Shadowing. Lee la nota completa por párrafos, sin las repeticiones de las frases diarias. Pulsa cualquier párrafo para escucharlo de nuevo; puedes pausar, reanudar, detener, avanzar y cambiar la velocidad. El minirreproductor permite seguir escuchando al cambiar de sección.
+- **Volver a empezar al terminar** repite la nota completa en un ciclo continuo. Puedes activarlo en el lector o en Ajustes; se comparte con Hoy y Guardadas y se recuerda entre sesiones. Desactívalo para escucharla una sola vez.
 - Los saltos de línea introducen descansos y puedes escribir marcas como `[pausa 2s]` para indicar un silencio, entre 0,2 y 30 segundos. No se leen esas marcas en voz alta.
 - **Mover a la papelera** aparta una nota sin borrarla definitivamente. **Papelera → Recuperar** la devuelve a tu banco.
 
