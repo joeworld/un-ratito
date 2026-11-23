@@ -318,3 +318,9 @@ Pulsa **Crear variantes con IA**, escucha cada propuesta y selecciona las que qu
 **Escuchar guardadas** mezcla tus expresiones originales y sus variantes con los mismos controles, pausas y repeticiones. Abre una variante para consultar su uso, escucharla despacio, quitarla de Guardadas o volver a su expresión original. Las variantes retiradas siguen en su familia y puedes recuperarlas sin otra consulta.
 
 Solo la generación usa Anthropic: envía la expresión, su significado, hasta 40 variantes previas y tus opciones; requiere una clave configurada, conexión y saldo. Escuchar, guardar y recuperar las propuestas funciona sin internet con la voz local existente. Las familias se conservan en `shadowing/families.json`, junto a tus documentos; copia también este archivo si llevas el progreso a otro ordenador. El límite local es de 2.000 variantes. La biblioteca de familias es compartida por las ventanas de este ordenador; las preferencias de navegador y escritorio siguen siendo independientes.
+
+## Versión web privada
+
+Un Ratito también se puede abrir en **https://playground.opsbrain.io/ur/** y añadir a la pantalla de inicio de un iPhone, iPad o Android. Pide la contraseña de acceso la primera vez en cada dispositivo y comparte una biblioteca personal de notas, documentos y frases guardadas. En Ajustes puedes descargar los audios y el diccionario para estudiar sin conexión.
+
+La versión web reutiliza la aplicación existente y se ejecuta en un contenedor independiente. Los detalles de instalación, privacidad, funcionamiento sin conexión y despliegue automático están en [docs/web-deployment.md](docs/web-deployment.md).

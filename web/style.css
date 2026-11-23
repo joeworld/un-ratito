@@ -310,3 +310,7 @@ html[data-view="compact"] .family-sheet{max-width:480px}
 @media(min-width:1000px){html[data-view="expanded"] .family-sheet{width:min(860px,calc(100vw - 48px));max-width:860px}html[data-view="expanded"] .family-groups{display:grid;grid-template-columns:1fr 1fr;gap:30px}html[data-view="expanded"] .family-group{margin-top:8px}html[data-view="expanded"] .family-choice strong{font-size:23px}html[data-view="expanded"] .family-row-actions{flex-wrap:wrap}.family-group-heading h3{line-height:1.4}}
 
 .family-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.family-fields>label:last-child{grid-column:1/-1}.family-fields input[type="number"]{width:100%;min-height:42px;padding:10px 12px;border:1px solid #cbd0b7;border-radius:9px;background:var(--paper);color:var(--ink);font-size:14px}.family-fields input[aria-invalid="true"]{border-color:#954937}
+
+/* Safe areas in installed web apps, including iPhone home indicator. */
+@supports(padding:max(0px)){body{padding-top:max(env(safe-area-inset-top),0px)}.navigation{padding-bottom:max(env(safe-area-inset-bottom),8px)}dialog{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)}}
+.web-settings h3{font-size:1rem;margin-top:1.7rem}.web-settings p{max-width:54ch}

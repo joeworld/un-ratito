@@ -1,0 +1,1 @@
+/* The private web host supplies its configuration here. Native apps need none. */

@@ -1,0 +1,25 @@
+name: un-ratito
+services:
+  web:
+    image: ${RATITO_IMAGE:?A verified image digest is required}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:8787:8000"
+    volumes:
+      - ./data:/data
+      - ./secrets.json:/run/secrets/ratito.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 1536m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -33,6 +33,7 @@
       });
     }
     async request(action,values={}){
+      if(window.RatitoWeb)return window.RatitoWeb.request(action,values);
       if(this.isNative){
         const request=`shadow-${Date.now()}-${Math.random().toString(36).slice(2)}`;
         return new Promise((resolve,reject)=>{
@@ -42,7 +43,7 @@
         });
       }
       if(this.remote){
-        const response=await fetch('/api/shadowing',{method:'POST',headers:{'Content-Type':'application/json','X-Un-Ratito':'1'},body:JSON.stringify({action,...values})});
+        const response=await fetch(new URL('api/shadowing',location.href),{method:'POST',headers:{'Content-Type':'application/json','X-Un-Ratito':'1'},body:JSON.stringify({action,...values})});
         if(!response.ok)throw Object.assign(new Error('No se pudo conectar con la aplicación. Abre de nuevo el servidor local.'),{code:response.status===404||response.status===501?'unavailable':'server'});
         const result=await response.json();if(result.error)throw Object.assign(new Error(result.error),{code:result.code});return result.result;
       }
@@ -55,7 +56,7 @@
         let result;
         if(this.isNative)result=await this.request('list');
         else{
-          if(location.protocol==='http:'){
+          if(['http:','https:'].includes(location.protocol)){
             this.remote=true;
             try{result=await this.request('list');}catch(error){if(error.code&&error.code!=='unavailable')throw error;this.remote=false;}
           }
@@ -82,7 +83,7 @@
         const pos=this.state.positions[doc.id],saved=pos?(pos.complete?'Completado':`Continuar · frase ${pos.index+1}`):`${doc.count} frases`;
         return `<li><button class="story-link" data-story="${escape(doc.id)}"><span class="story-meta">${escape(doc.level||'MI DOCUMENTO')} · ${escape(doc.kind||'Documento')}</span><strong>${escape(doc.title)}</strong><span>${escape(doc.description||(doc.kind==='Word'?'Documento Word':`${doc.pages} páginas`))}</span><span class="story-progress">${saved} <span aria-hidden="true">→</span></span></button>${doc.id.startsWith('pdf-')?`<button class="text-button delete-document" data-delete="${escape(doc.id)}">Eliminar</button>`:''}</li>`;
       };
-      this.main.innerHTML=`<section class="shadow-page"><div class="page-header"><h1>Shadowing.</h1>${this.viewControl()}</div><p class="collection-count">Historias para escuchar, seguir y repetir.</p>${this.notice()}<div class="shadow-import"><div><h2>Tu próxima lectura</h2><p>Trae un PDF o Word y hazlo tuyo, frase a frase.</p></div><button class="secondary" data-shadow="import" ${this.busy||!this.loaded?'disabled':''}>${this.busy?'Preparando…':'Añadir documento'}</button>${this.busy?`<p id="import-progress" class="tiny-note" role="status">${escape(this.importProgress||'Preparando…')}</p><button class="text-button" data-shadow="cancel-import">Cancelar importación</button>`:''}<input id="shadow-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><p class="tiny-note">PDF con texto o Word (.docx) · hasta 100 MB · solo en este ordenador</p>${this.importFile?'<form id="pdf-password-form"><label>Contraseña del PDF<input id="pdf-password" type="password" maxlength="128" autocomplete="off"></label><button type="submit" class="secondary">Abrir PDF</button><button type="button" class="text-button" data-shadow="cancel-pending">Cancelar</button></form>':''}${this.loaded&&!(this.capabilities.pdf||this.capabilities.word)?'<p class="tiny-note">Para importar PDF, abre la aplicación de escritorio o la vista local con <code>python serve.py</code>.</p>':''}</div>${this.documents.length?`<h2 class="section-label">TUS DOCUMENTOS</h2><ul class="story-list personal-stories">${this.documents.map(row).join('')}</ul>`:''}<div class="story-filter"><h2 class="section-label">PARA EMPEZAR</h2><label><span class="sr-only">Nivel de las historias</span><select id="shadow-level"><option value="">Todos los niveles</option>${[...new Set(this.stories.map(doc=>doc.level))].map(level=>`<option ${this.level===level?'selected':''}>${level}</option>`).join('')}</select></label></div><ul class="story-list">${stories.map(row).join('')}</ul><button class="text-button study-launch" data-study-context="">Ayuda para estudiar ↗</button><p class="tiny-note story-footnote">Tres relatos originales para empezar. Amplía tu biblioteca con tus propios documentos.</p></section>`;
+      this.main.innerHTML=`<section class="shadow-page"><div class="page-header"><h1>Shadowing.</h1>${this.viewControl()}</div><p class="collection-count">Historias para escuchar, seguir y repetir.</p>${this.notice()}<div class="shadow-import"><div><h2>Tu próxima lectura</h2><p>Trae un PDF o Word y hazlo tuyo, frase a frase.</p></div><button class="secondary" data-shadow="import" ${this.busy||!this.loaded?'disabled':''}>${this.busy?'Preparando…':'Añadir documento'}</button>${this.busy?`<p id="import-progress" class="tiny-note" role="status">${escape(this.importProgress||'Preparando…')}</p><button class="text-button" data-shadow="cancel-import">Cancelar importación</button>`:''}<input id="shadow-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><p class="tiny-note">PDF con texto o Word (.docx) · hasta 100 MB · ${window.RatitoWeb?'en tu biblioteca privada':'solo en este ordenador'}</p>${this.importFile?'<form id="pdf-password-form"><label>Contraseña del PDF<input id="pdf-password" type="password" maxlength="128" autocomplete="off"></label><button type="submit" class="secondary">Abrir PDF</button><button type="button" class="text-button" data-shadow="cancel-pending">Cancelar</button></form>':''}${this.loaded&&!(this.capabilities.pdf||this.capabilities.word)?'<p class="tiny-note">Para importar PDF, abre la aplicación de escritorio o la vista local con <code>python serve.py</code>.</p>':''}</div>${this.documents.length?`<h2 class="section-label">TUS DOCUMENTOS</h2><ul class="story-list personal-stories">${this.documents.map(row).join('')}</ul>`:''}<div class="story-filter"><h2 class="section-label">PARA EMPEZAR</h2><label><span class="sr-only">Nivel de las historias</span><select id="shadow-level"><option value="">Todos los niveles</option>${[...new Set(this.stories.map(doc=>doc.level))].map(level=>`<option ${this.level===level?'selected':''}>${level}</option>`).join('')}</select></label></div><ul class="story-list">${stories.map(row).join('')}</ul><button class="text-button study-launch" data-study-context="">Ayuda para estudiar ↗</button><p class="tiny-note story-footnote">Tres relatos originales para empezar. Amplía tu biblioteca con tus propios documentos.</p></section>`;
       this.loop.emit();
       document.querySelector('#pdf-password-form')?.addEventListener('submit',event=>{event.preventDefault();this.importPDF(this.importFile,document.querySelector('#pdf-password').value);});
     }

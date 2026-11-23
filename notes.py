@@ -107,7 +107,7 @@ class Notes:
 
     def draft(self, message, write=False):
         slot = message.get('slot')
-        if slot not in ('desktop', 'browser'):
+        if slot not in ('desktop', 'browser') and not (isinstance(slot, str) and re.fullmatch(r'web-[a-f0-9]{32}', slot)):
             raise ShadowError('No se ha podido identificar el borrador.', 'note')
         path = self.library.directory / f'notes-draft-{slot}.json'
         with self.library.locked():

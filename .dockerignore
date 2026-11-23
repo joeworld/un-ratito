@@ -1,0 +1,12 @@
+**
+!Dockerfile.web
+!requirements-web.txt
+!web/**
+!tools/
+!tools/prepare_web.py
+!third_party/
+!third_party/davefx/**
+!*.py
+!historias.json
+!frases.json
+!modelos.json
