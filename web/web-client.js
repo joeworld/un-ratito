@@ -29,7 +29,7 @@
   }
   function persist(){localStorage.setItem(STORE,JSON.stringify(state));localStorage.setItem(PENDING,JSON.stringify(pending));}
   async function api(path,body){
-    const response=await fetch(PREFIX+'api/'+path,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Un-Ratito':'1'},body:body===undefined?undefined:JSON.stringify(body)});
+    const response=await fetch(PREFIX+'api/'+path,{signal:AbortSignal.timeout(path==='state'?12000:240000),method:body===undefined?'GET':'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Un-Ratito':'1'},body:body===undefined?undefined:JSON.stringify(body)});
     if(response.status===401){await clearPrivateData();location.replace(PREFIX+'login');throw new Error('Vuelve a entrar para continuar.');}
     const result=await response.json();
     if(!response.ok||result.error)throw Object.assign(new Error(result.error||'No se pudo conectar. Vuelve a intentarlo.'),{code:result.code||'server'});
@@ -65,8 +65,8 @@
       return result.result;
     }catch(error){
       // A server rejection must never resurrect deleted or unauthorised content.
-      if(error instanceof TypeError&&key&&'caches' in window){const cached=await caches.match(key);if(cached)return (await cached.json()).result;}
-      if(error instanceof TypeError)throw new Error('Necesitas conexión para esta acción. Las frases y audios descargados siguen disponibles.');
+      if((error instanceof TypeError||error.name==='TimeoutError')&&key&&'caches' in window){const cached=await caches.match(key);if(cached)return (await cached.json()).result;}
+      if(error instanceof TypeError||error.name==='TimeoutError')throw new Error('Necesitas conexión para esta acción. Las frases y audios descargados siguen disponibles.');
       throw error;
     }
   }
@@ -107,6 +107,14 @@
       }catch{if(!session.cancelled)notify('error',{message:'No se pudo abrir el micrófono. Permite su uso en los ajustes de este sitio.'});}
     })();return true;
   }
+  function primeAudio(audio){
+    // Start the same media element during the user's tap, before awaiting speech.
+    // Safari applies its gesture permission to each element, not to the whole page.
+    if(navigator.userActivation?.isActive===false)return false;
+    audio.src=window.RatitoAudio.silence(.25);audio.loop=true;
+    Promise.resolve(audio.play()).catch(()=>{});return true;
+  }
+  function refreshLibrary(){document.dispatchEvent(new Event('ratito-web-refresh'));}
   function settings(){return `<section class="settings-group web-settings"><h2>Tu biblioteca, contigo</h2><p>Notas, documentos, frases guardadas y ajustes se comparten entre tus dispositivos.</p><p id="web-sync-status" class="tiny-note" role="status">${navigator.onLine?'Tu biblioteca está al día.':'Sin conexión · disponible lo que ya has descargado.'}</p><button class="settings-link" data-web="sync">Sincronizar ahora <span aria-hidden="true">↻</span></button><h3>También sin conexión</h3><p class="tiny-note">Descarga las frases, sus audios y el diccionario (unos 110 MB). Las notas y lecturas consultadas se conservan en este dispositivo; sus audios, después de escucharlos. Importar, editar y usar la ayuda requieren conexión.</p><button class="settings-link" data-web="download">Descargar para este dispositivo <span aria-hidden="true">↓</span></button><p id="web-download-status" class="tiny-note" role="status"></p><h3>En tu pantalla de inicio</h3><p class="tiny-note">En iPhone o iPad: abre esta página en Safari, pulsa Compartir y elige «Añadir a la pantalla de inicio». En Android, elige «Instalar aplicación» en el menú del navegador.</p><button class="settings-link" data-web="logout">Cerrar sesión en este dispositivo <span aria-hidden="true">↗</span></button></section>`;}
   async function download(button){
     button.disabled=true;const label=document.querySelector('#web-download-status');
@@ -122,7 +130,7 @@
   }
   document.addEventListener('click',async event=>{
     const button=event.target.closest('[data-web]');if(!button)return;
-    if(button.dataset.web==='sync')await sync();
+    if(button.dataset.web==='sync'){await sync();refreshLibrary();}
     if(button.dataset.web==='download')await download(button);
     if(button.dataset.web==='logout'){
       button.disabled=true;
@@ -130,12 +138,12 @@
       catch{button.disabled=false;status('Conéctate a internet para cerrar la sesión de forma segura.');}
     }
   });
-  window.RatitoWeb={get state(){return clone(state);},request,record,settings,save(value){const change=patch(state,value);pending.push(change);state=clone(value);persist();sync();},ready:null};
+  window.RatitoWeb={get state(){return clone(state);},request,record,settings,primeAudio,save(value){const change=patch(state,value);pending.push(change);state=clone(value);persist();sync();},ready:null};
   window.RatitoWeb.ready=(async()=>{
     await sync();
     if(!Object.keys(state).length)throw new Error('Conéctate a internet para abrir tu biblioteca por primera vez.');
     if('serviceWorker' in navigator)navigator.serviceWorker.register(PREFIX+'sw.js',{scope:PREFIX}).catch(()=>{});
   })();
-  window.addEventListener('online',sync);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();});
+  window.addEventListener('online',async()=>{await sync();refreshLibrary();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync().then(refreshLibrary);});
 })();

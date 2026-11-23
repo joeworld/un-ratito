@@ -11,6 +11,7 @@ permissions:
   contents: read
 jobs:
   test:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +25,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_web_host.py'
       - run: node --test tests/*.test.cjs
   build:
+    timeout-minutes: 25
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -58,6 +60,7 @@ jobs:
           docker pull "ghcr.io/joeworld/un-ratito@$IMAGE_DIGEST"
           docker run --rm --memory=1536m --cpus=2 --read-only --tmpfs /tmp:size=256m -v "$PWD/tools/smoke_web.py:/app/smoke_web.py:ro" "ghcr.io/joeworld/un-ratito@$IMAGE_DIGEST" python smoke_web.py
   deploy:
+    timeout-minutes: 10
     needs: build
     runs-on: ubuntu-latest
     environment: web-production

@@ -1,12 +1,11 @@
 FROM python:3.12-slim-bookworm AS assets
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY web/ web/
 COPY modelos.json ./
 COPY third_party/davefx/ third_party/davefx/
 COPY tools/prepare_web.py tools/prepare_web.py
-ARG RATITO_VERSION=development
-ENV RATITO_VERSION=$RATITO_VERSION
+RUN python tools/prepare_web.py --models-only
+COPY web/ web/
 RUN python tools/prepare_web.py
 
 FROM python:3.12-slim-bookworm
@@ -21,6 +20,7 @@ COPY --from=assets /app/web/ web/
 COPY --from=assets /app/models/ models/
 ARG RATITO_VERSION=development
 ENV RATITO_VERSION=$RATITO_VERSION PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+RUN python -c "import os; from pathlib import Path; p=Path('web/sw.js'); p.write_text(p.read_text().replace('ur-shell-development', 'ur-shell-'+os.environ['RATITO_VERSION'][:12]))"
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=20s --timeout=5s --start-period=40s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)"

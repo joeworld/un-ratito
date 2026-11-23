@@ -23,7 +23,7 @@ def download(url, path, digest):
         raise ValueError('Speech model checksum mismatch')
     temporary.replace(path)
 
-def prepare():
+def prepare(models_only=False):
     models = json.loads((ROOT / 'modelos.json').read_text())
     voice = models['voice']
     download(voice['source'], ROOT / voice['file'], voice['sha256'])
@@ -41,6 +41,8 @@ def prepare():
                     if not target.is_relative_to((ROOT / 'models').resolve()):
                         raise ValueError('Invalid model archive')
                 source.extractall(ROOT / 'models')
+    if models_only:
+        return
     def convert(path):
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(path), '-map_metadata', '-1', '-codec:a', 'libmp3lame', '-b:a', '64k', '-ar', '24000', '-y', str(path.with_suffix('.mp3'))], check=True)
         path.unlink()
@@ -57,4 +59,4 @@ def prepare():
     print(f'Prepared {len(audio)} recordings and verified speech models.')
 
 if __name__ == '__main__':
-    prepare()
+    prepare('--models-only' in __import__('sys').argv)

@@ -148,3 +148,16 @@ test('Elegir una frase reinicia su audio y sus repeticiones, manteniendo la paus
   assert.equal(p.status,'paused');assert.equal(p.index,3);assert.equal(audio.src,'4-slow.ogg');assert.equal(audio.paused,true);
   p.resume();assert.equal(audio.paused,false);assert.equal(p.program.repetitions,2);assert.equal(p.program.loop,false);
 });
+
+test('Web speech starts the existing audio element during the tap without advancing the phrase while loading',async()=>{
+  const {audio,p}=setup();let resolve;
+  globalThis.RatitoWeb={primeAudio:element=>{element.src='silent-unlock';element.loop=true;element.play();}};
+  try{
+    p.start(items,undefined,{source:()=>new Promise(done=>resolve=done)});
+    assert.equal(audio.src,'silent-unlock');assert.equal(p.loading,true);
+    audio.end();assert.equal(p.index,0);assert.equal(p.repetition,1);
+    resolve('prepared-speech.wav');await Promise.resolve();
+    assert.equal(audio.src,'prepared-speech.wav');assert.equal(audio.loop,false);assert.equal(p.ready,true);
+    p.stop();assert.equal(audio.loop,false);
+  }finally{delete globalThis.RatitoWeb;}
+});

@@ -28,11 +28,11 @@
       audio.addEventListener('timeupdate',()=>onProgress(this.snapshot()));
       this.items=[];this.index=0;this.repetition=1;this.cycle=1;this.phase='phrase';this.status='idle';this.serial=0;
       this.error='';this.cache=new Map();audio.preload='auto';audio.preservesPitch=true;
-      audio.addEventListener('ended',()=>{if(this.status==='playing'&&audio.ended)this.advance();});
+      audio.addEventListener('ended',()=>{if(this.ready&&this.status==='playing'&&audio.ended)this.advance();});
       audio.addEventListener('error',()=>{if(this.status!=='idle')this.fail('No se pudo abrir el audio. Pulsa Reintentar; si vuelve a fallar, revisa la instalación.');});
       audio.addEventListener('pause',()=>{
         // También respeta pausas externas: auriculares, controles del sistema o interrupciones.
-        if(this.status==='playing'&&audio.paused&&!audio.ended&&audio.currentTime>0){this.status='paused';this.serial++;this.emit();}
+        if(!this.loading&&this.status==='playing'&&audio.paused&&!audio.ended&&audio.currentTime>0){this.status='paused';this.serial++;this.emit();}
       });
     }
     get active(){return this.status!=='idle';}
@@ -86,7 +86,7 @@
       this.audio.removeAttribute('src');this.audio.load();this.error='';
       const apply=src=>{
         if(token!==this.serial||this.status==='idle')return;
-        this.loading=false;this.ready=true;this.audio.src=src;
+        this.loading=false;this.ready=true;if(root.RatitoWeb)this.audio.loop=false;this.audio.src=src;
         this.audio.playbackRate=this.phase==='phrase'&&this.settings.speed==='fast'?1.15:1;
         this.seekTime=this.offset;try{this.audio.currentTime=this.offset;}catch(_){}this.offset=0;this.emit();
         if(this.status==='playing')this.play(token);
@@ -96,6 +96,7 @@
         const result=this.phase==='gap'?this.gapSource():this.source?this.source(this.items[this.index],speed):this.items[this.index].audio[speed];
         if(result&&typeof result.then==='function'){
           this.loading=true;this.emit();
+          if(this.status==='playing')root.RatitoWeb?.primeAudio(this.audio);
           result.then(apply).catch(error=>{if(token===this.serial)this.fail(error?.message||'No se pudo preparar el audio. Vuelve a intentarlo.');});
         }else apply(result);
       }catch(error){this.fail(error?.message||'No se pudo abrir el audio.');}
@@ -163,7 +164,7 @@
     }
     stop(notify=true){
       this.serial++;this.status='idle';this.index=0;this.repetition=1;this.cycle=1;this.phase='phrase';this.error='';this.loading=false;this.ready=false;this.offset=0;this.seekTime=0;
-      this.audio.pause();this.audio.removeAttribute('src');this.audio.load();
+      this.audio.pause();if(root.RatitoWeb)this.audio.loop=false;this.audio.removeAttribute('src');this.audio.load();
       if(this.mediaSession){for(const action of ['play','pause','stop','nexttrack','previoustrack']){try{this.mediaSession.setActionHandler(action,null);}catch(_){}}}
       if(notify)this.emit();
     }

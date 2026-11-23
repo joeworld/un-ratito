@@ -7,6 +7,7 @@ import tempfile
 import zipfile
 from shadowing import Library
 from pypdf import PdfWriter
+from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
 from vosk import Model, SetLogLevel
 
 with tempfile.TemporaryDirectory() as directory:
@@ -22,6 +23,14 @@ with tempfile.TemporaryDirectory() as directory:
         output.writestr('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Un día en Madrid. Nos tomamos un café.</w:t></w:r></w:p></w:body></w:document>')
     doc=library.dispatch({'action':'import','name':'Ejemplo.docx','data':base64.b64encode(word.getvalue()).decode()})
     assert doc['segments']
+    pdf=PdfWriter(); page=pdf.add_blank_page(width=595,height=842)
+    font=DictionaryObject({NameObject('/Type'):NameObject('/Font'),NameObject('/Subtype'):NameObject('/Type1'),NameObject('/BaseFont'):NameObject('/Helvetica')})
+    page[NameObject('/Resources')]=DictionaryObject({NameObject('/Font'):DictionaryObject({NameObject('/F1'):pdf._add_object(font)})})
+    stream=DecodedStreamObject();stream.set_data(b'BT /F1 14 Tf 45 780 Td (Buenos dias. Hoy vamos al mercado.) Tj ET')
+    page[NameObject('/Contents')]=pdf._add_object(stream)
+    content=BytesIO();pdf.write(content)
+    imported=library.dispatch({'action':'import','name':'Prueba.pdf','data':base64.b64encode(content.getvalue()).decode()})
+    assert len(imported['segments'])==2
     SetLogLevel(-1)
     model=Model('models/vosk-model-small-es-0.42')
     assert model

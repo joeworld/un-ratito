@@ -270,14 +270,16 @@
     stopMedia();englishRevealed=false;detailIndex=next;renderDetail();detail.scrollTop=0;$('#detail-title').focus({preventScroll:true});
   }
   function audioStatus(text){for(const selector of ['#speech-status','#listen-status','#family-audio-status'])if($(selector))$(selector).textContent=text;}
-  function stopAudio(){playSerial++;audio.pause();audio.currentTime=0;playingId=null;audioStatus('');}
+  function stopAudio(){playSerial++;audio.pause();audio.loop=false;audio.currentTime=0;playingId=null;audioStatus('');}
   async function play(entry,speed){
     if(!entry)return;loop.pause();stopMedia();const token=++playSerial;lastSpeed=speed==='repeat'?lastSpeed:speed;playingId=entry.id;
     try{
       if(entry.variant)audioStatus('Preparando el audio…');
-      const source=phraseSource(entry,lastSpeed),url=typeof source==='string'?source:await source;
+      const source=phraseSource(entry,lastSpeed);
+      if(typeof source!=='string')window.RatitoWeb?.primeAudio(audio);
+      const url=typeof source==='string'?source:await source;
       if(token!==playSerial)return;
-      audio.src=url;audio.currentTime=0;await audio.play();if(token===playSerial)audioStatus('');
+      audio.loop=false;audio.src=url;audio.currentTime=0;await audio.play();if(token===playSerial)audioStatus('');
     }catch(error){if(token===playSerial)audioStatus(entry.variant&&error.code?error.message:'No se ha podido reproducir el audio. Vuelve a intentarlo.');}
   }
   audio.addEventListener('ended',()=>{playingId=null;audioStatus('');});
@@ -460,10 +462,17 @@
   if(window.NATIVE_WARNING||initialWarning){$('#initial-warning').textContent=window.NATIVE_WARNING||initialWarning;$('#initial-warning').hidden=false;}
   if(window.RatitoWeb){
     window.RatitoWeb.onState=value=>{
+      const previousSaved=JSON.stringify(state.saved);
       state=core.cleanState(value);applyView();
+      if(previousSaved!==JSON.stringify(state.saved))refreshSavedAudio();
       $('#saved-count').textContent=savedPhrases().length||'';
       if(!loop.active&&!detail.open&&notes?.screen!=='editor'&&shadow?.screen!=='editor'&&!main.contains(document.activeElement))render();
     };
+    document.addEventListener('ratito-web-refresh',()=>{
+      if(notes.screen==='shelf'&&notes.loaded)notes.list();
+      if(shadow.screen==='shelf'&&shadow.loaded){shadow.loaded=false;shadow.load();}
+      if(!loop.active)families.load();
+    });
     $('#recording-privacy-description').textContent='El micrófono solo se activa al pulsar Grabar y se detiene a los 30 segundos. La grabación se envía a tu servidor privado para comparar palabras y se borra al terminar. Necesita conexión y no puntúa tu acento.';
     $('#storage-description').textContent='Tu biblioteca se guarda en tu servidor privado y se comparte entre tus dispositivos. Los contenidos descargados también están disponibles sin conexión.';
   }
