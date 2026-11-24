@@ -294,14 +294,14 @@
   async function toggle(key){
     const entry=activeEntry();
     if(key==='saved'&&!(entry.variant?entry.saved:state.saved.includes(entry.id)))return savePhrase(entry);
-    if(key==='saved')delete state.phraseFolders[entry.id];
     if(entry.variant){
       if(key!=='saved')return;
       const button=$('#toggle-save');button.disabled=true;
-      try{await families.setSaved([entry.id],!entry.saved);save();if(activeEntry()?.id===entry.id)renderDetail();}
+      try{await families.setSaved([entry.id],!entry.saved);delete state.phraseFolders[entry.id];save();if(activeEntry()?.id===entry.id)renderDetail();}
       catch(error){announce(error.message);if(button.isConnected)button.disabled=false;}
       return;
     }
+    if(key==='saved')delete state.phraseFolders[entry.id];
     const id=activeEntry().id,exists=state[key].includes(id);
     state[key]=exists?state[key].filter(item=>item!==id):[...state[key],id];save();
     if(key==='saved')refreshSavedAudio();

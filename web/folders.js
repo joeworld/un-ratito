@@ -31,17 +31,18 @@
     }
     header(title){return `<div class="folder-heading"><h2 id="folder-title">${title}</h2><button type="button" class="icon-button" data-folder-close aria-label="Cerrar carpetas">×</button></div>`;}
     picker(force=false){
+      this.moving=force;
       if(!force&&!Object.keys(this.getState().savedFolders).length)return Promise.resolve('general');
       this.renderPicker();if(!this.dialog.open)this.dialog.showModal();
       return new Promise(resolve=>{this.resolve=resolve;});
     }
     renderPicker(){
       const state=this.getState(),rows=this.getEntries();
-      this.dialog.innerHTML=this.header('Guardar en…')+`<p class="folder-intro">Elige un lugar para volver a esta frase.</p><div class="folder-choices">${[['general','Sin carpeta'],...Object.entries(state.savedFolders)].map(([id,name])=>`<button data-folder-pick="${escape(id)}"><span>${escape(name)}</span><small>${root.Ratito.inFolder(rows,state,id).length}</small><span aria-hidden="true">→</span></button>`).join('')}</div><button class="text-button folder-create" data-folder-new>+ Nueva carpeta</button>`;
+      this.dialog.innerHTML=this.header(this.moving?'Mover a…':'Guardar en…')+`<p class="folder-intro">${this.moving?'Elige la nueva carpeta de esta frase.':'Elige un lugar para volver a esta frase.'}</p><div class="folder-choices">${[['general','Sin carpeta'],...Object.entries(state.savedFolders)].map(([id,name])=>`<button data-folder-pick="${escape(id)}"><span>${escape(name)}</span><small>${root.Ratito.inFolder(rows,state,id).length}</small><span aria-hidden="true">→</span></button>`).join('')}</div><button class="text-button folder-create" data-folder-new>+ Nueva carpeta</button>`;
     }
     edit(id=null,fromPicker=false){
       this.editId=id;
-      this.dialog.innerHTML=this.header(id?'Editar carpeta':'Nueva carpeta')+`<form><label for="folder-name">Nombre de la carpeta</label><input id="folder-name" maxlength="60" required autocomplete="off" placeholder="Por ejemplo, Para el trabajo" value="${escape(this.getState().savedFolders[id]||'')}"><p role="alert"></p><button class="primary full-width" type="submit">${id?'Guardar nombre':fromPicker?'Crear y guardar aquí':'Crear carpeta'}</button></form>${id?'<div class="folder-delete"><p>Si eliminas la carpeta, sus frases pasan a «Sin carpeta».</p><button class="text-button" data-folder-delete>Eliminar carpeta</button></div>':fromPicker?'<button class="text-button folder-create" data-folder-back>← Elegir otra carpeta</button>':''}`;
+      this.dialog.innerHTML=this.header(id?'Editar carpeta':'Nueva carpeta')+`<form><label for="folder-name">Nombre de la carpeta</label><input id="folder-name" maxlength="60" required autocomplete="off" placeholder="Por ejemplo, Para el trabajo" value="${escape(this.getState().savedFolders[id]||'')}"><p role="alert"></p><button class="primary full-width" type="submit">${id?'Guardar nombre':fromPicker?(this.moving?'Crear y mover aquí':'Crear y guardar aquí'):'Crear carpeta'}</button></form>${id?'<div class="folder-delete"><p>Si eliminas la carpeta, sus frases pasan a «Sin carpeta».</p><button class="text-button" data-folder-delete>Eliminar carpeta</button></div>':fromPicker?'<button class="text-button folder-create" data-folder-back>← Elegir otra carpeta</button>':''}`;
       if(!this.dialog.open)this.dialog.showModal();this.dialog.querySelector('input').focus();
     }
     navigation(selected){
