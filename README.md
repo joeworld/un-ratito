@@ -10,9 +10,9 @@ Para móviles y tabletas ARM de 64 bits con Android 8 o posterior, incluido Andr
 
 ## Instalar en Windows
 
-La versión 0.6.1 añade **Familias de frases**: crea conjugaciones y frases con subjuntivo a partir de una expresión, escúchalas y añádelas a Guardadas. Puedes elegir cantidades, personas y guardado automático en Ajustes.
+La versión 0.7.0 añade **carpetas en Guardadas**: organiza tus frases y variantes, elige dónde guardarlas y escucha una carpeta completa. También puedes escuchar una frase individual sin mostrar el texto.
 
-Descarga **Un-ratito-0.6.1-Windows-x64-Setup.exe** desde [la última versión publicada](https://github.com/joeworld/un-ratito/releases/tag/v0.6.1). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio.
+Descarga **Un-ratito-0.7.0-Windows-x64-Setup.exe** desde [la versión 0.7.0](https://github.com/joeworld/un-ratito/releases/tag/v0.7.0). Abre el instalador y después **Un ratito** desde el menú Inicio o el acceso directo del escritorio. Puedes instalarla sobre tu versión anterior; se conservan tus frases, notas, documentos y preferencias. El repositorio es privado: inicia sesión en GitHub con una cuenta que tenga acceso para descargarla.
 
 - **Windows 10 1809 o posterior / Windows 11, 64 bits, Intel o AMD.** No se ofrece una compilación ARM64 nativa.
 - Incluye Python, las 1.100 frases, el diccionario, los 2.200 audios de frases, las tres historias con sus audios y los modelos Vosk y Piper. No necesitas instalar herramientas de desarrollo ni descargar modelos por separado.
@@ -299,7 +299,7 @@ La descarga temporal de origen ronda los 104 MB; no forma parte de la instalaci�
 
 ### Compilar el instalador de Windows
 
-La tarea [Windows installer](https://github.com/joeworld/un-ratito/actions/workflows/windows.yml) usa un equipo Windows de GitHub Actions y ejecuta pruebas de la interfaz, persistencia y captura. Verifica el SHA-256 del modelo Vosk y la firma de Microsoft del instalador de WebView2; compila con PyInstaller, crea un instalador con Inno Setup y comprueba el paquete instalado. Una etiqueta `v*` publica los archivos en Releases si terminan bien las comprobaciones. Los artefactos de otras compilaciones se conservan 30 días; las versiones publicadas permanecen disponibles.
+La tarea [Windows installer](https://github.com/joeworld/un-ratito/actions/workflows/windows.yml) usa un equipo Windows de GitHub Actions y ejecuta pruebas de la interfaz, persistencia y captura. Verifica el SHA-256 del modelo Vosk y la firma de Microsoft del instalador de WebView2; compila con PyInstaller, crea un instalador con Inno Setup y comprueba el paquete instalado. Una etiqueta `v*` compila, verifica y publica directamente el instalador y su SHA-256 en Releases; solo ese trabajo de publicación utiliza `contents: write`. Las compilaciones de ramas mantienen permisos de lectura y ofrecen una descarga temporal durante 30 días cuando hay espacio disponible en GitHub Actions. La cuota de esas descargas temporales no impide publicar versiones verificadas.
 
 Para compilar en un equipo Windows con Python **3.12 de 64 bits** e [Inno Setup 6](https://jrsoftware.org/isinfo.php):
 
@@ -308,10 +308,10 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-windows.txt
 .venv\Scripts\python tools/prepare_windows.py
 .venv\Scripts\python -m PyInstaller --clean --noconfirm packaging/un-ratito.spec
-& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows.iss
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.7.0 packaging/windows.iss
 ```
 
-El instalador queda en `release/`. El modelo de síntesis Piper no se incluye en Windows porque todos los audios ya están preparados. Las licencias de Python y sus dependencias se conservan en `_internal/third_party/python-packages` dentro de la instalación; se incluyen también la licencia del diccionario y la ficha de la voz. Referencias técnicas: [pywebview](https://pywebview.flowrl.com/), [sounddevice](https://python-sounddevice.readthedocs.io/) y [distribución oficial de WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution).
+El instalador queda en `release/`. Se incluye Piper para leer tus notas, documentos y variantes sin conexión, además de los audios ya preparados del catálogo. Las licencias de Python y sus dependencias se conservan en `_internal/third_party/python-packages` dentro de la instalación; se incluyen también la licencia del diccionario y la ficha de la voz. Referencias técnicas: [pywebview](https://pywebview.flowrl.com/), [sounddevice](https://python-sounddevice.readthedocs.io/) y [distribución oficial de WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution).
 
 
 ## Familias de frases
