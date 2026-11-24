@@ -4,9 +4,9 @@ Una nota de escritorio para aprender el español cotidiano de España. El aprend
 
 ## Android
 
-[Descargar el APK de Android 0.1.2](https://github.com/joeworld/un-ratito/releases/tag/android-v0.1.2) · aproximadamente **255 MB**, con la voz sin conexión incluida.
+[Descargar el APK de Android 0.2.2](https://github.com/joeworld/un-ratito/releases/tag/android-v0.2.2) · aproximadamente **255 MB**, con la voz sin conexión incluida.
 
-Primera versión para probar en móviles y tabletas ARM de 64 bits con Android 8 o posterior, incluido Android 17. Reutiliza las frases, el diccionario, las notas y la biblioteca del escritorio. Consulta [compatibilidad, construcción y pruebas](android/README.md). Los datos del móvil todavía no se sincronizan con el ordenador.
+Para móviles y tabletas ARM de 64 bits con Android 8 o posterior, incluido Android 17. Incluye carpetas en Guardadas y escucha individual sin texto, además de las frases, el diccionario, las notas y la biblioteca del escritorio. Instala el APK sobre la versión anterior, sin desinstalarla, para conservar tus datos. Consulta [compatibilidad, construcción y pruebas](android/README.md). Los datos del móvil todavía no se sincronizan con el ordenador.
 
 ## Instalar en Windows
 
