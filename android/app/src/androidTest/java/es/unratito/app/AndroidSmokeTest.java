@@ -94,11 +94,11 @@ public class AndroidSmokeTest {
             app.backend().callAttr("handle",Json.object("type","state","state",empty).toString());
             scenario.recreate();scenario.onActivity(a->activity=a);awaitJs("Boolean(document.querySelector('[data-phrase]'))",20);
             js("document.querySelector('[data-phrase]').click();document.querySelector('#toggle-save').click();document.querySelector('#detail').close();document.querySelector('[data-view=saved]').click()");
-            awaitJs("document.querySelectorAll('[data-move-phrase]').length===1",10);
+            awaitJs("document.querySelectorAll('#main [data-move-phrase]').length===1",10);
             js("document.querySelector('[data-action=new-folder]').click();document.querySelector('#folder-name').value='Repaso Android';document.querySelector('.folder-dialog form').requestSubmit()");
             awaitJs("Boolean(document.querySelector('[data-saved-folder^=folder-]'))",5);
-            js("document.querySelector('[data-move-phrase]').click();document.querySelector('[data-folder-pick^=folder-]').click()");
-            awaitJs("document.querySelector('[data-move-phrase]').textContent.includes('Repaso Android')",5);
+            js("document.querySelector('#main [data-move-phrase]').click();document.querySelector('[data-folder-pick^=folder-]').click()");
+            awaitJs("document.querySelector('#main [data-move-phrase]').textContent.includes('Repaso Android')",5);
             app.storage.submit(()->{}).get(10,TimeUnit.SECONDS);
             scenario.recreate();scenario.onActivity(a->activity=a);awaitJs("Boolean(window.NATIVE_STATE?.savedFolders && Object.keys(NATIVE_STATE.savedFolders).length===1)",20);
             assertEquals("1",js("Object.keys(NATIVE_STATE.phraseFolders).length"));

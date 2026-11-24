@@ -1,6 +1,6 @@
 Carpetas para organizar tus frases y escucharlas a tu manera.
 
-Descarga **Un-Ratito-0.2.0-Android-arm64.apk** e instálalo sobre la versión anterior. **No desinstales Un Ratito**: la actualización conserva tus datos y utiliza la misma firma.
+Descarga **Un-Ratito-0.2.1-Android-arm64.apk** e instálalo sobre la versión anterior. **No desinstales Un Ratito**: la actualización conserva tus datos y utiliza la misma firma.
 
 - Crea carpetas en Guardadas y mueve frases originales o variantes creadas con IA.
 - Al guardar, elige una carpeta. Si todavía no tienes ninguna, la frase se guarda directamente.
