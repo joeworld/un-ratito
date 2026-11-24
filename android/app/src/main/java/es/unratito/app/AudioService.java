@@ -25,18 +25,26 @@ public class AudioService extends Service {
     private JSONObject settings=new JSONObject(),program=new JSONObject();
     private int index,repetition=1,cycle=1,serial;
     private String status="idle",phase="phrase",error="",queueId="";
-    private boolean loading,prepared,hasFocus,resumeAfterFocusLoss;
+    private boolean loading,prepared,hasFocus,resumeAfterFocusLoss,stopping;
     private AudioCheckpoint checkpoint;
     private long gapRemaining;
     private double offset;
-    private final Runnable shutdown=this::stopSelf;
+    private final Runnable shutdown=this::stopIfIdle;
     private final Runnable tick=new Runnable(){public void run(){if(!status.equals("idle")){emit(false);progress(false);handler.postDelayed(this,5000);}}};
     private final BroadcastReceiver noisy=new BroadcastReceiver(){public void onReceive(Context c,Intent i){pause();}};
 
     public static void dispatch(Context context,JSONObject message){
         RatitoApp app=(RatitoApp)context.getApplicationContext();
-        if(app.playback!=null){app.playback.command(message);return;}
-        if(!message.optString("action").equals("start"))return;
+        String action=message.optString("action");
+        if(app.playback!=null){
+            if(!app.playback.stopping){app.playback.command(message);return;}
+            // stopSelf has been requested, but onDestroy has not run yet.
+            // Keep a new start for the replacement service, not the dying one.
+            if(action.equals("start"))pending.add(message);
+            else if(action.equals("stop"))pending.clear();
+            return;
+        }
+        if(!action.equals("start")){if(action.equals("stop"))pending.clear();return;}
         pending.add(message);context.startForegroundService(new Intent(context,AudioService.class));
     }
     @Override public void onCreate(){
@@ -207,6 +215,10 @@ public class AudioService extends Service {
     }
     private void finish(){progress(true);releasePlayer();status="ended";abandonFocus();emit(false);}
     private void stop(){abandonFocus();progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);stopForeground(STOP_FOREGROUND_REMOVE);handler.postDelayed(shutdown,500);}
+    void stopIfIdle(){
+        if(!status.equals("idle")||stopping)return;
+        stopping=true;stopSelf();
+    }
     private void fail(String message){releasePlayer();status="error";error=message;abandonFocus();emit(false);}
     private void progress(boolean complete){
         String id=Json.child(program,"nativeSource").optString("id");if(id.isEmpty()||!active())return;
@@ -235,5 +247,10 @@ public class AudioService extends Service {
             .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel,"Detener",action("stop")).build())
             .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0,1,2)).setDeleteIntent(action("stop")).build();
     }
-    @Override public void onDestroy(){handler.removeCallbacksAndMessages(null);releasePlayer();if(wake.isHeld())wake.release();manager.abandonAudioFocusRequest(focus);session.release();unregisterReceiver(noisy);if(app.playback==this)app.playback=null;super.onDestroy();}
+    @Override public void onDestroy(){
+        stopping=true;handler.removeCallbacksAndMessages(null);releasePlayer();
+        if(wake.isHeld())wake.release();manager.abandonAudioFocusRequest(focus);session.release();unregisterReceiver(noisy);
+        if(app.playback==this)app.playback=null;super.onDestroy();
+        if(!pending.isEmpty())startForegroundService(new Intent(this,AudioService.class));
+    }
 }
