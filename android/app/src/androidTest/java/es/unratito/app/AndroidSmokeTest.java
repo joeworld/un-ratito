@@ -87,6 +87,31 @@ public class AndroidSmokeTest {
         scenario.recreate();scenario.onActivity(a->activity=a);awaitJs("window.NATIVE_STATE?.dailyCount===8",20);
         assertEquals("[1,2]",js("NATIVE_STATE.saved"));
     }
+    @Test public void savedFoldersPersistAndUseTheNativeAudioQueue()throws Exception{
+        JSONObject initial=Json.parse(app.backend().callAttr("handle","{\"type\":\"initialize\"}").toString()).getJSONObject("state");
+        try{
+            JSONObject empty=new JSONObject(initial.toString());empty.put("saved",new JSONArray());empty.put("savedFolders",new JSONObject());empty.put("phraseFolders",new JSONObject());empty.put("level","");
+            app.backend().callAttr("handle",Json.object("type","state","state",empty).toString());
+            scenario.recreate();scenario.onActivity(a->activity=a);awaitJs("Boolean(document.querySelector('[data-phrase]'))",20);
+            js("document.querySelector('[data-phrase]').click();document.querySelector('#toggle-save').click();document.querySelector('#detail').close();document.querySelector('[data-view=saved]').click()");
+            awaitJs("document.querySelectorAll('[data-move-phrase]').length===1",10);
+            js("document.querySelector('[data-action=new-folder]').click();document.querySelector('#folder-name').value='Repaso Android';document.querySelector('.folder-dialog form').requestSubmit()");
+            awaitJs("Boolean(document.querySelector('[data-saved-folder^=folder-]'))",5);
+            js("document.querySelector('[data-move-phrase]').click();document.querySelector('[data-folder-pick^=folder-]').click()");
+            awaitJs("document.querySelector('[data-move-phrase]').textContent.includes('Repaso Android')",5);
+            app.storage.submit(()->{}).get(10,TimeUnit.SECONDS);
+            scenario.recreate();scenario.onActivity(a->activity=a);awaitJs("Boolean(window.NATIVE_STATE?.savedFolders && Object.keys(NATIVE_STATE.savedFolders).length===1)",20);
+            assertEquals("1",js("Object.keys(NATIVE_STATE.phraseFolders).length"));
+            js("document.querySelector('[data-view=saved]').click();document.querySelector('[data-saved-folder^=folder-]').click();document.querySelector('[data-solo-phrase]').click()");
+            awaitJs("RatitoAndroidPlayer.status==='playing' && RatitoAndroidPlayer.items.length===1",15);
+            assertEquals("true",js("RatitoAndroidPlayer.program.hideText===true && RatitoAndroidPlayer.program.savedScope.kind==='phrase'"));
+            assertEquals("true",js("!document.querySelector('[data-queue-index]') && document.querySelector('#audio-phrase').textContent==='Escucha. Repite. Hazla tuya.'"));
+            js("RatitoAndroidPlayer.stop()");awaitJs("RatitoAndroidPlayer.status==='idle'",5);
+        }finally{
+            app.storage.submit(()->{}).get(10,TimeUnit.SECONDS);
+            app.backend().callAttr("handle",Json.object("type","state","state",initial).toString());
+        }
+    }
     @Test public void recognizerAndComparisonAreLocal()throws Exception{
         // Loading the actual model catches ABI and 16 KB failures without a fake microphone.
         try(org.vosk.Model model=new org.vosk.Model(new File(app.models(),"vosk-model-small-es-0.42").toString());org.vosk.Recognizer recognizer=new org.vosk.Recognizer(model,16000)){

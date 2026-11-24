@@ -216,6 +216,25 @@ SCRIPT = r"""
     check(document.querySelector('#toggle-save').getAttribute('aria-pressed')==='false','familia-quitar-guardada');
     document.querySelector('#detail').close();document.querySelector('#loop-stop').click();
     document.querySelector('[data-view="settings"]').click();
+    // Exercise folders with a generated variant in the installed desktop window.
+    document.querySelector('[data-view="saved"]').click();
+    document.querySelector('[data-action="new-folder"]').click();
+    document.querySelector('#folder-name').value='Repaso';document.querySelector('.folder-dialog form').requestSubmit();
+    const folderButton=[...document.querySelectorAll('[data-saved-folder]')].find(b=>b.textContent.includes('Repaso'));
+    check(!!folderButton,'carpeta-creada');const folderId=folderButton.dataset.savedFolder;
+    const movedId=document.querySelector('[data-move-phrase^="variant-"]').dataset.movePhrase;
+    document.querySelector(`[data-move-phrase="${movedId}"]`).click();
+    document.querySelector(`[data-folder-pick="${folderId}"]`).click();
+    await new Promise(resolve=>setTimeout(resolve,100));
+    document.querySelector(`[data-saved-folder="${folderId}"]`).click();
+    check(document.querySelectorAll('[data-phrase]').length===1,'carpeta-filtra-variante');
+    document.querySelector('[data-solo-phrase]').click();
+    check(document.querySelector('#audio-position').textContent==='Frase 1 de 1','carpeta-audio-individual');
+    check(!document.querySelector('[data-queue-index]')&&document.querySelector('#audio-phrase').textContent==='Escucha. Repite. Hazla tuya.','carpeta-audio-sin-texto');
+    document.querySelector('#loop-stop').click();document.querySelector('[data-view="saved"]').click();
+    document.querySelector('[data-action="edit-folder"]').click();document.querySelector('[data-folder-delete]').click();
+    check(document.querySelectorAll('[data-phrase]').length===2,'eliminar-carpeta-conserva-frases');
+    document.querySelector('[data-view="settings"]').click();
     window.RatitoDesktop.send({type:'smoke-result',report:{ok:true,checks:report}});
   } catch(error) {
     window.chrome.webview.postMessage({bridge:'un-ratito',type:'smoke-result',report:{ok:false,error:String(error),checks:report,page:{url:location.href,ready:document.readyState,text:document.body?.innerText.slice(0,1200),scripts:[...document.scripts].map(s=>s.src)}}});

@@ -1,12 +1,11 @@
-Correcciones de Guardadas y Shadowing, y escucha continua de tus notas.
+Carpetas para organizar tus frases y escucharlas a tu manera.
 
-Descarga **Un-Ratito-0.1.2-Android-arm64.apk** (aproximadamente 255 MB) e instálalo sobre la versión anterior. **No desinstales Un Ratito**: la actualización conserva tus frases guardadas, notas, documentos y ajustes.
+Descarga **Un-Ratito-0.2.0-Android-arm64.apk** e instálalo sobre la versión anterior. **No desinstales Un Ratito**: la actualización conserva tus datos y utiliza la misma firma.
 
-- **Guardadas:** al cambiar de lista o pulsar una frase, se mantiene la selección correcta. Los mensajes del reproductor anterior ya no pueden sustituirla por Hoy.
-- **Mis notas:** activa «Volver a empezar al terminar» para escuchar la nota en bucle. Desactívalo para escucharla una sola vez. Se comparte con el ajuste de Hoy y Guardadas y se recuerda entre sesiones.
-- **Shadowing:** se corrige el error «No se pudo abrir el audio» de las tres lecturas incluidas, tanto en lectura como en Shadowing y Solo audio.
-- Se conserva la reproducción nativa con la pantalla apagada de la versión anterior.
+- Crea carpetas en Guardadas y mueve frases originales o variantes creadas con IA.
+- Al guardar, elige una carpeta. Si todavía no tienes ninguna, la frase se guarda directamente.
+- Escucha todas tus guardadas, una carpeta o una sola frase con las mismas pausas y repeticiones.
+- Inicia **Solo audio** desde una frase para escucharla sin ver el texto; puedes revelarlo cuando quieras.
+- Renombra o elimina carpetas sin perder las frases que contienen.
 
-Compatible con Android 8 o posterior, incluido Android 17, en móviles y tabletas ARM de 64 bits. Conserva la misma firma que 0.1.0 y 0.1.1. `SHA256SUMS.txt` permite comprobar la descarga.
-
-Las pruebas automatizadas comprueban los cambios de lista, las lecturas iniciales, documentos importados, notas en bucle y los ajustes guardados en Android 16 y 17. Se mantienen las pruebas de Android 8 y de seis minutos en Android 16 con pantalla apagada, reposo forzado e interfaz cerrada.
+Incluye la voz sin conexión y conserva la reproducción nativa con la pantalla apagada. Compatible con Android 8 o posterior, incluido Android 17, en dispositivos ARM de 64 bits. **SHA256SUMS.txt** permite comprobar la descarga. El aprendizaje local no necesita internet; la ayuda opcional de Claude sí.
