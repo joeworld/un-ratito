@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.ref_type != 'tag'
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -71,7 +72,7 @@ jobs:
           Get-Content $report
       - name: Build installer
         run: |
-          $version = '0.6.1'
+          $version = '0.7.0'
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -97,7 +98,11 @@ jobs:
           $result = Get-Content $report -Raw | ConvertFrom-Json
           Get-Content $report
           if (-not $result.ok) { throw 'Window check failed' }
-      - uses: actions/upload-artifact@v4
+      # Releases publish their verified files directly; this is an optional
+      # download for branch builds, which must not fail on artifact quota.
+      - name: Keep an optional installer for this build
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: Un-ratito-Windows-x64
           path: release/*
@@ -105,55 +110,113 @@ jobs:
           retention-days: 30
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-latest
     permissions:
       contents: write
+    runs-on: windows-2022
+    timeout-minutes: 30
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: Un-ratito-Windows-x64
-          path: release
-      - name: Publish installer
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-windows.txt
+      - name: Check shared interface and Windows adapters
+        run: |
+          node --test tests/*.test.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_storage.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_pronunciation.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_windows.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_families.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_notes.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_shadowing.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_study_assistant.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_shadowing_server.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_large_documents.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_speech.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prepare verified model and dependency licenses
+        run: |
+          python tools/prepare_windows.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $signature = Get-AuthenticodeSignature build/resources/MicrosoftEdgeWebview2Setup.exe
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*') { throw 'Invalid Microsoft bootstrapper signature' }
+      - name: Verify Windows source window
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'source-window-check.json'
+          python app_windows.py --smoke-test $report
+          $result = Get-Content $report -Raw | ConvertFrom-Json
+          Get-Content $report
+          if (-not $result.ok) { throw 'Source window check failed' }
+      - name: Package application
+        run: python -m PyInstaller --clean --noconfirm packaging/un-ratito.spec
+      - name: Verify packaged runtime, model and all content
+        run: |
+          $report = Join-Path $PWD 'build/package-check.json'
+          $app = Start-Process -FilePath dist/UnRatito/UnRatito.exe -ArgumentList @('--self-test', $report) -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw 'Package check timed out' }
+          if ($app.ExitCode -ne 0 -or -not (Test-Path $report)) { throw 'Package check failed' }
+          Get-Content $report
+      - name: Build installer
+        run: |
+          $version = '0.7.0'
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = $env:GITHUB_REF_NAME.TrimStart('v') }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging/windows.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash release/*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content release/SHA256SUMS.txt
+      - name: Verify actual installed files
+        run: |
+          $installer = (Get-ChildItem release/*-Setup.exe)[0].FullName
+          $target = Join-Path $env:RUNNER_TEMP 'UnRatito-installed'
+          $install = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$target", '/TASKS=') -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw 'Installer failed' }
+          $report = Join-Path $env:RUNNER_TEMP 'installed-check.json'
+          $app = Start-Process -FilePath "$target/UnRatito.exe" -ArgumentList @('--self-test', $report) -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw 'Installed check timed out' }
+          if ($app.ExitCode -ne 0 -or -not (Test-Path $report)) { throw 'Installed check failed' }
+          Get-Content $report
+      - name: Verify Windows window, bridge, dictionary and audio
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'window-check.json'
+          $target = Join-Path $env:RUNNER_TEMP 'UnRatito-installed'
+          $app = Start-Process -FilePath "$target/UnRatito.exe" -ArgumentList @('--smoke-test', $report) -PassThru
+          if (-not $app.WaitForExit(90000)) { $app.Kill(); Get-Content $report -ErrorAction Continue; Get-Content (Join-Path $env:RUNNER_TEMP 'window-check.trace.log') -ErrorAction Continue; Get-ChildItem "$env:TEMP/ratito-smoke-*/errores.log" | Get-Content; throw 'Window check timed out' }
+          if (-not (Test-Path $report)) { throw 'No window report' }
+          $result = Get-Content $report -Raw | ConvertFrom-Json
+          Get-Content $report
+          if (-not $result.ok) { throw 'Window check failed' }
+      - name: Publish verified Windows installer
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          cat > /tmp/release-notes.md <<'EOF'
-          Instalador de Un ratito para Windows 10/11 de 64 bits (Intel/AMD).
-
-          Descarga el archivo **Setup.exe** y ábrelo. Incluye las 1.100 frases, el diccionario en español, todos los audios y el modelo local para practicar con micrófono. No requiere Python. Si falta Microsoft WebView2, el instalador necesita internet para añadirlo; después puedes aprender sin conexión.
-
-          Novedades de esta versión:
-
-          - **Familias de frases:** crea conjugaciones y frases con subjuntivo con Claude. Elige cantidades y personas, escucha las propuestas y guárdalas junto a tus favoritas. Incluye guardado automático opcional y reproducción local sin conexión.
-          - **Corregir con IA en Mis notas:** revisa una frase seleccionada o la nota completa con Claude, lee la propuesta y sus explicaciones y aplícala cuando quieras. Puedes deshacerla antes de seguir editando. Requiere conexión y saldo de Anthropic; escribir y escuchar notas sigue funcionando sin internet.
-
-          - **Mis notas:** escribe o pega frases y apuntes de otros libros, conversaciones o aplicaciones. Puedes editarlos, buscarlos y escucharlos con la voz local, enteros o por partes. Incluye borradores y papelera para recuperar notas. Todo funciona sin conexión.
-
-          - **Lista de escucha interactiva:** pulsa cualquier frase de Hoy o Guardadas para volver a ella. Reinicia sus repeticiones y conserva la pausa. «Entender esta frase» abre su explicación. Compatible con ratón, teclado y pantalla táctil.
-
-          - **Ajustes:** elige de 1 a 30 frases al día, el nivel, la vista y el tamaño del texto. Configura las escuchas por frase, la velocidad, las pausas y el ciclo de Solo audio. Se guardan entre sesiones; las instalaciones anteriores conservan sus preferencias.
-
-          - **Escuchar guardadas:** reproduce todas tus frases favoritas con los mismos controles y ajustes de Hoy, sin el límite diario.
-
-          - **Comprobación de Windows:** reintenta la limpieza si WebView2 tarda en liberar su caché temporal. Un bloqueo persistente de esa caché se registra como aviso, conservando el resultado real de las pruebas. Los demás errores siguen haciendo fallar la compilación.
-
-          - **Sugerir pausas:** Claude propone descansos para el tramo que estás editando, sin cambiar palabras ni tus pausas. Puedes escuchar, ajustar o deshacer antes de guardar. Es opcional y requiere conexión y saldo de Anthropic.
-          - **Texto y pausas:** edita tus lecturas por tramos, inserta descansos de 0,2 a 30 segundos y escucha una prueba antes de guardar. Las pausas también se respetan en Solo audio.
-          - **Diccionario:** una sección propia para buscar y guardar palabras en favoritos, también desde las lecturas, sin conexión.
-          - **Ayuda para aprender:** acceso directo a Claude con ejemplos, dudas de gramática y revisión de textos. Solo consulta al pulsar el botón.
-          - **Shadowing:** tres lecturas iniciales y una biblioteca personal de PDF y Word (.docx), de hasta 100 MB.
-          - **Leer, escuchar y repetir:** seguimiento del texto, repeticiones ajustables y continuación donde lo dejaste.
-          - **Historias en Solo audio:** narración por párrafos, sin pausas de práctica entre frases, con la misma voz local de España.
-          - **Ayuda opcional para estudiar:** explicaciones con ejemplos y fuentes, y organización de documentos con Anthropic. Requiere tu propia clave, conexión y saldo; el aprendizaje local sigue funcionando sin internet.
-          - Explicaciones más cómodas de leer, con subtítulos, listas, ejemplos destacados y citas desplegables.
-
-          Se conservan las 1.100 frases, el modo de escucha diaria, el diccionario, el micrófono local y las vistas **compacta y ampliada**. Incluye los modelos de reconocimiento y pronunciación; no se descargan al estudiar.
-
-          El inglés solo aparece cuando pulsas «Ver significado en inglés». El progreso se guarda por usuario en `%LOCALAPPDATA%\un-ratito\estado.json`; la desinstalación lo conserva.
-
-          El instalador aún no tiene certificado de firma de código; Windows puede mostrar un aviso de editor desconocido. `SHA256SUMS.txt` permite comprobar la integridad de la descarga. La compilación automática verifica el contenido, el reconocimiento local y la instalación. El micrófono físico depende de los permisos y del dispositivo de cada ordenador.
-          EOF
-          gh release create "$RELEASE_TAG" release/* --title "Un ratito $RELEASE_TAG · Windows" --notes-file /tmp/release-notes.md --verify-tag
+          $draft = gh release view "$env:RELEASE_TAG" --json isDraft --jq .isDraft 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create "$env:RELEASE_TAG" --draft --title "Un ratito $env:RELEASE_TAG · Windows" --notes-file packaging/RELEASE.md --verify-tag
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } elseif ($draft -ne 'true') {
+            Write-Output 'This release is already published; its files remain unchanged.'
+            exit 0
+          }
+          $files = (Get-ChildItem release/*).FullName
+          gh release upload "$env:RELEASE_TAG" @files --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release edit "$env:RELEASE_TAG" --draft=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
