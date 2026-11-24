@@ -21,6 +21,7 @@ function setup({offline=false,stored={},saved=[],shadowing=null}={}){
         for(const [key,value] of Object.entries(change.set))remote[key]=value&&typeof value==='object'?{...remote[key],...value}:value;
         for(const key of ['saved','learned','words'])if(change[key])remote[key]=[...new Set([...remote[key].filter(v=>!change[key].remove.includes(v)),...change[key].add])];
       }
+      remote=core.cleanState(remote);
       return {ok:true,status:200,json:async()=>({state:structuredClone(remote)})};
     }};
   context.window=context;vm.createContext(context);vm.runInContext(fs.readFileSync('web/web-client.js','utf8'),context);
@@ -73,4 +74,21 @@ test('Saving a note refreshes the offline shelf and makes its text readable with
   const list=await app.web.request('notes-list',{query:'',page:1,trash:false});
   const doc=await app.web.request('note-get',{id:'note-test'});
   assert.equal(list.notes[0].title,'Mi nota');assert.equal(doc.text,'Hoy vamos al mercado.');
+});
+
+test('Las carpetas y los movimientos se sincronizan por frase sin borrar cambios de otro dispositivo',async()=>{
+  const app=setup({saved:[1,2]});await app.web.ready;
+  app.remote.savedFolders={'folder-abcdefgh':'Trabajo'};app.remote.phraseFolders={'2':'folder-abcdefgh'};
+  const state=app.web.state;state.savedFolders={'folder-12345678':'Casa'};state.phraseFolders={'1':'folder-12345678'};app.web.save(state);await settle();
+  assert.deepEqual(app.remote.savedFolders,{'folder-abcdefgh':'Trabajo','folder-12345678':'Casa'});
+  assert.deepEqual(app.remote.phraseFolders,{'1':'folder-12345678','2':'folder-abcdefgh'});
+  const moved=app.web.state;delete moved.phraseFolders['1'];delete moved.savedFolders['folder-12345678'];app.web.save(moved);await settle();
+  assert.deepEqual(app.remote.phraseFolders,{'2':'folder-abcdefgh'});assert.deepEqual(app.remote.saved,[1,2]);
+  assert.deepEqual(app.posts[1].set.phraseFolders,{'1':null});
+});
+test('Crear una carpeta y mover una frase sin conexión se conserva al volver a abrir',async()=>{
+  const initial=core.cleanState({saved:[1]});const app=setup({offline:true,stored:{'ur-web-state':JSON.stringify(initial)}});await app.web.ready;
+  const state=app.web.state;state.savedFolders={'folder-12345678':'Repasar'};state.phraseFolders={'1':'folder-12345678'};app.web.save(state);await settle();
+  const reopened=setup({saved:[1,2],stored:Object.fromEntries(app.local)});await reopened.web.ready;
+  assert.deepEqual(reopened.remote.phraseFolders,{'1':'folder-12345678'});assert.deepEqual(reopened.remote.saved,[1,2]);
 });

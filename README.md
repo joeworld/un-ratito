@@ -74,7 +74,7 @@ La chincheta de la barra superior mantiene la nota sobre las demás ventanas. Ar
 - **Solo audio:** la selección de hoy, con repeticiones, pausas y bucle configurables.
 - **Biblioteca:** 1100 frases, búsqueda en español e inglés, filtro por nivel y tema y páginas de 20.
 - **Practicar:** inventa una respuesta a una situación y compárala con un modelo; o escucha una frase sin verla, escríbela y compruébala.
-- **Guardadas:** tus favoritas para volver a ellas. «Ya la entiendo» es una marca personal reversible.
+- **Guardadas:** tus favoritas organizadas en carpetas, con escucha individual o por carpeta. «Ya la entiendo» es una marca personal reversible.
 
 Cada frase tiene tres apartados: **Entender**, con explicación sencilla, significado en inglés y conversación; **Pronunciar**, con fonética y práctica oral; y **Usarla**, con estructura, matiz y, cuando procede, una alternativa. El inglés está **oculto por defecto**: pulsa «Ver significado en inglés» únicamente cuando lo necesites. Puedes ocultarlo de nuevo; al abrir otra frase vuelve a estar oculto, aunque antes hubieras activado la antigua preferencia global.
 
@@ -96,6 +96,11 @@ Las instalaciones anteriores conservan su progreso, nivel, vista y ajustes de au
 Pulsa **Solo audio** desde Hoy o la navegación para escuchar la selección del día y nivel elegido. Por defecto, cada frase suena **tres veces** y el ciclo vuelve a empezar. En **Ajustes → Escucha de frases** puedes elegir de una a cinco escuchas, la velocidad, las pausas y si quieres detenerte al completar la selección.
 
 Desde **Guardadas → Escuchar guardadas** puedes reproducir todas tus frases favoritas, sin el límite diario ni los filtros de nivel, búsqueda o tema. Se utiliza el mismo reproductor de Hoy y sus ajustes de velocidad, pausas, repeticiones y ciclo continuo. El minirreproductor permite seguir escuchándolas mientras recorres otras secciones.
+
+En **Guardadas → Nueva carpeta**, crea espacios como «Para el trabajo» o «Conversaciones». Al pulsar **Guardar**, podrás elegir una carpeta o **Sin carpeta**; si todavía no tienes carpetas, se guarda directamente. Usa **Mover** junto a una frase para cambiarla de lugar. Las carpetas admiten tanto las frases originales como las variantes creadas con IA. Puedes renombrarlas o eliminarlas: eliminar una carpeta conserva sus frases en **Sin carpeta**.
+
+Selecciona una carpeta y pulsa **Escuchar carpeta** para recorrer solo sus frases con el reproductor habitual. El botón **Solo audio** de cada frase inicia una escucha individual con el texto oculto. **Mostrar texto / Ocultar texto** permite cambiarlo durante la reproducción; esta preferencia se recuerda. Las carpetas se conservan sin conexión y, en la versión web, se sincronizan entre tus dispositivos.
+
 
 Pulsa una frase de la lista para seleccionarla y volver a su primera repetición. Si el audio está sonando, continúa desde esa frase; si está pausado o detenido, queda en pausa. **Entender esta frase** abre la explicación de la seleccionada. También puedes recorrer la lista con Tab y elegir con Enter o espacio.
 

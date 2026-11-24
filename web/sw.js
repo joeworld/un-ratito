@@ -1,7 +1,7 @@
 /* Scope is deliberately /ur/. No other application on this origin is touched. */
-const VERSION='ur-shell-1',MEDIA='ur-media-v1';
+const VERSION='ur-shell-2',MEDIA='ur-media-v1';
 const ROOT=new URL('./',self.location.href).pathname;
-const SHELL=['','index.html','style.css','web-config.js','web-client.js','data.js','core.js','audio-loop.js','dictionary.js','desktop.js','android-audio.js','stories.js','shadowing.js','study-help.js','dictionary-ui.js','vocabulary.js','settings.js','notes.js','families.js','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const SHELL=['','index.html','style.css','web-config.js','web-client.js','data.js','core.js','audio-loop.js','dictionary.js','desktop.js','android-audio.js','stories.js','shadowing.js','study-help.js','dictionary-ui.js','vocabulary.js','settings.js','notes.js','families.js','folders.js','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(VERSION);
   for(const path of SHELL){const response=await fetch(ROOT+path,{cache:'reload'});if(!response.ok||response.redirected)throw new Error('Sign in first');await cache.put(ROOT+path,response);}

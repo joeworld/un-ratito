@@ -38,13 +38,25 @@
   function cleanWords(value){
     return Array.isArray(value)?[...new Set(value.filter(w=>typeof w==='string').map(w=>w.normalize('NFC').toLocaleLowerCase('es').trim().replace(/\s+/g,' ')).filter(w=>w.length<=100&&/^[\p{L}\p{M}]+(?:[ '’\-][\p{L}\p{M}]+)*$/u.test(w)))].slice(0,2000):[];
   }
+  function cleanFolders(value){
+    const source=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+    return Object.fromEntries(Object.entries(source).filter(([id,name])=>/^folder-[a-z0-9-]{8,64}$/.test(id)&&typeof name==='string'&&name.trim()).slice(0,100).map(([id,name])=>[id,name.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,60)]));
+  }
+  function cleanPhraseFolders(value,folders){
+    const source=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+    return Object.fromEntries(Object.entries(source).filter(([id,folder])=>(/^(?:[1-9]\d{0,3}|variant-[a-f0-9]{24})$/.test(id))&&(id.startsWith('variant-')||Number(id)<=1100)&&Object.hasOwn(folders,folder)).slice(0,10000));
+  }
+  function inFolder(entries,state,folder='all'){
+    return folder==='all'?entries:entries.filter(entry=>(state.phraseFolders[String(entry.id)]||'general')===folder);
+  }
   function cleanState(value, today = dateKey()) {
     const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     const ids = list => Array.isArray(list) ? [...new Set(list.filter(id => Number.isInteger(id) && id >= 1 && id <= 1100))] : [];
     const startDate=Number.isFinite(ordinal(source.startDate))?source.startDate:today;
     const anchor=source.dailyAnchor;
     const validAnchor=anchor&&Number.isFinite(ordinal(anchor.date))&&Number.isInteger(anchor.offset)&&anchor.offset>=0&&anchor.offset<=1e9;
-    return {version: 3, startDate, dailyCount:cleanDailyCount(source.dailyCount),
+    const folders=cleanFolders(source.savedFolders);
+    return {savedFolders:folders,phraseFolders:cleanPhraseFolders(source.phraseFolders,folders),audioTextHidden:source.audioTextHidden===true,version: 3, startDate, dailyCount:cleanDailyCount(source.dailyCount),
       dailyAnchor:validAnchor?{date:anchor.date,offset:anchor.offset}:{date:startDate,offset:0},
       familySettings:cleanFamilySettings(source.familySettings),dailyPlayback:cleanDailyPlayback(source.dailyPlayback),textSize:source.textSize==='large'?'large':'normal',
       saved: ids(source.saved), learned: ids(source.learned), words: cleanWords(source.words),
@@ -112,7 +124,7 @@
     const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
   }
-  const api = {cleanFamilySettings, savedFamily, cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
+  const api = {cleanFolders,cleanPhraseFolders,inFolder,cleanFamilySettings, savedFamily, cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Ratito = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

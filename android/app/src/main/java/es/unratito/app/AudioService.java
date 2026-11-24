@@ -221,14 +221,14 @@ public class AudioService extends Service {
         app.emit(result);
         int state=status.equals("playing")?PlaybackState.STATE_PLAYING:status.equals("idle")?PlaybackState.STATE_STOPPED:PlaybackState.STATE_PAUSED;
         session.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_STOP|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS).setState(state,(long)(position()*1000),1f).build());
-        session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,entry().optString("phrase","Un Ratito")).putString(MediaMetadata.METADATA_KEY_ARTIST,program.optString("title","Español a tu ritmo")).build());
+        session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,(program.optBoolean("hideText",false)?"Solo audio":entry().optString("phrase","Un Ratito"))).putString(MediaMetadata.METADATA_KEY_ARTIST,program.optString("title","Español a tu ritmo")).build());
         if(active())((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).notify(71,notification());
     }
     private PendingIntent action(String value){return PendingIntent.getService(this,value.hashCode(),new Intent(this,AudioService.class).setAction(value),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
     private Notification notification(){
         boolean playing=status.equals("playing");
         PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        return new Notification.Builder(this,"listening").setSmallIcon(R.drawable.ic_ratito).setContentTitle(entry().optString("phrase","Un Ratito")).setContentText(loading?"Preparando el audio…":program.optString("title","Español a tu ritmo")).setContentIntent(open).setOnlyAlertOnce(true).setOngoing(playing)
+        return new Notification.Builder(this,"listening").setSmallIcon(R.drawable.ic_ratito).setContentTitle((program.optBoolean("hideText",false)?"Solo audio":entry().optString("phrase","Un Ratito"))).setContentText(loading?"Preparando el audio…":program.optString("title","Español a tu ritmo")).setContentIntent(open).setOnlyAlertOnce(true).setOngoing(playing)
             .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_previous,"Anterior",action("previous")).build())
             .addAction(new Notification.Action.Builder(playing?android.R.drawable.ic_media_pause:android.R.drawable.ic_media_play,playing?"Pausar":"Reanudar",action(playing?"pause":"resume")).build())
             .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_next,"Siguiente",action("next")).build())

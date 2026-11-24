@@ -76,7 +76,7 @@ test('paginación cubre toda la colección y sus límites',()=>{
 });
 test('migra el progreso original, conserva nuevos IDs y valida preferencias',()=>{
   const state=core.cleanState({version:1,startDate:'2026-02-31',saved:[1,1,2,'3',null,501,1100,1101,-1],learned:'bad'},'2026-11-17');
-  assert.deepEqual(state,{familySettings:{conjugations:2,subjunctives:2,person:'varied',autoSave:false},version:3,startDate:'2026-11-17',dailyCount:5,dailyAnchor:{date:'2026-11-17',offset:0},dailyPlayback:{repetitions:3,loop:true},textSize:'normal',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
+  assert.deepEqual(state,{savedFolders:{},phraseFolders:{},audioTextHidden:false,familySettings:{conjugations:2,subjunctives:2,person:'varied',autoSave:false},version:3,startDate:'2026-11-17',dailyCount:5,dailyAnchor:{date:'2026-11-17',offset:0},dailyPlayback:{repetitions:3,loop:true},textSize:'normal',saved:[1,2,501,1100],learned:[],words:[],level:'',showEnglish:false,viewMode:'compact',audioSettings:{speed:'natural',pause:2,transition:5}});
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).level,'C2');
   assert.equal(core.cleanState({level:'C2',showEnglish:false}).showEnglish,false);
   assert.equal(core.cleanState({level:'C3'}).level,'');
@@ -137,4 +137,20 @@ test('family settings persist and mixed favourites stay grouped by their origina
   const entries=[{id:1},{id:2},{id:3}],variants=[{id:'variant-a',parent:1,saved:true},{id:'variant-b',parent:2,saved:false},{id:'variant-c',parent:2,saved:true}];
   assert.deepEqual(core.savedFamily(entries,[1,3],variants).map(e=>e.id),[1,'variant-a','variant-c',3]);
   assert.deepEqual(core.cleanState({saved:['variant-a',1]}).saved,[1]);
+});
+
+test('Las carpetas conservan las frases originales y las variantes, con una sola ubicación',()=>{
+  const variant={id:'variant-'+'a'.repeat(24),parent:1,saved:true},folder='folder-12345678';
+  const state=core.cleanState({saved:[1,2],savedFolders:{[folder]:'  En   casa  '},phraseFolders:{1:folder,[variant.id]:folder},audioTextHidden:true});
+  const rows=core.savedFamily([{id:1},{id:2}],state.saved,[variant]);
+  assert.equal(state.savedFolders[folder],'En casa');assert.equal(state.audioTextHidden,true);
+  assert.deepEqual(core.inFolder(rows,state,folder).map(e=>e.id),[1,variant.id]);
+  assert.deepEqual(core.inFolder(rows,state,'general').map(e=>e.id),[2]);
+  delete state.savedFolders[folder];const deleted=core.cleanState(state);
+  assert.deepEqual(deleted.saved,[1,2]);assert.deepEqual(deleted.phraseFolders,{});
+  assert.equal(core.inFolder(rows,deleted,'general').length,3);
+});
+test('Los datos de carpetas inválidos no cambian Guardadas',()=>{
+  const state=core.cleanState({saved:[4],savedFolders:{'__proto__':'bad','folder-12345678':'Bien'},phraseFolders:{0:'folder-12345678',1101:'folder-12345678',4:'missing',5:null}});
+  assert.deepEqual(state.saved,[4]);assert.deepEqual(state.phraseFolders,{});assert.equal(Object.keys(state.savedFolders).length,1);
 });

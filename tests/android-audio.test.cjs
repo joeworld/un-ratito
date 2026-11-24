@@ -69,3 +69,11 @@ test('A matching attach after Activity restoration keeps the complete queue',()=
   player.receive(event);player.receive({...event,cycle:3});
   assert.equal(player.cycle,3);assert.equal(player.items[0].id,8);
 });
+
+test('Android conserva la carpeta y el modo sin texto al recuperar una sesión',()=>{
+ const {player,messages}=fixture();const program={context:'saved',savedScope:{kind:'folder',id:'folder-12345678'},hideText:true,repetitions:2,loop:true};
+ player.start([{id:42,phrase:'Frase guardada.'}],{},program);
+ assert.equal(messages.at(-1).program.savedScope.id,'folder-12345678');assert.equal(messages.at(-1).program.hideText,true);
+ const restored=fixture();restored.player.receive({attached:true,queueId:'restored-folder',items:[{id:42}],program,settings:{speed:'natural'},status:'playing',context:'saved',index:0,cycle:2,repetition:1,repetitions:2});
+ assert.equal(restored.player.program.savedScope.id,'folder-12345678');assert.equal(restored.player.program.hideText,true);assert.equal(restored.player.items[0].id,42);
+});

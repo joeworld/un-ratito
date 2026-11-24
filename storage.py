@@ -44,6 +44,21 @@ def clean_family_settings(value):
             'autoSave': source.get('autoSave') is True}
 
 
+def clean_folders(value):
+    if not isinstance(value, dict): return {}
+    return dict(list((key, re.sub(r'\s+', ' ', unicodedata.normalize('NFC', name).strip())[:60])
+                     for key, name in value.items()
+                     if re.fullmatch(r'folder-[a-z0-9-]{8,64}', key) and isinstance(name, str) and name.strip())[:100])
+
+
+def clean_phrase_folders(value, folders):
+    if not isinstance(value, dict): return {}
+    return dict(list((key, folder) for key, folder in value.items()
+                     if isinstance(folder, str) and folder in folders
+                     and (re.fullmatch(r'variant-[a-f0-9]{24}', key)
+                          or re.fullmatch(r'[1-9]\d{0,3}', key) and int(key) <= 1100))[:10000])
+
+
 def clean_state(value):
     source = value if isinstance(value, dict) else {}
     date = source.get('startDate')
@@ -74,7 +89,9 @@ def clean_state(value):
     playback = playback if isinstance(playback, dict) else {}
     repetitions = playback.get('repetitions')
     count = source.get('dailyCount')
-    result = {'version': 3, 'familySettings': clean_family_settings(source.get('familySettings')),
+    folders = clean_folders(source.get('savedFolders'))
+    result = {'savedFolders': folders, 'phraseFolders': clean_phrase_folders(source.get('phraseFolders'), folders),
+              'audioTextHidden': source.get('audioTextHidden') is True, 'version': 3, 'familySettings': clean_family_settings(source.get('familySettings')),
               'dailyCount': max(1, min(30, count)) if type(count) is int else 5,
               'dailyAnchor': anchor,
               'dailyPlayback': {'repetitions': max(1, min(5, repetitions)) if type(repetitions) is int else 3,

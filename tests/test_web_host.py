@@ -69,6 +69,24 @@ class WebHostTests(unittest.TestCase):
         self.assertEqual(state['audioSettings']['pause'], 4)
         self.assertEqual(state, other.get('/ur/api/state').json['state'])
 
+    def test_folders_merge_by_id_and_deleted_folders_keep_phrases(self):
+        other = self.app.test_client(); self.login(); self.login(other)
+        first, second = 'folder-12345678', 'folder-abcdefgh'
+        self.post('state', {'saved': {'add': [1, 2]}, 'set': {'savedFolders': {first: 'Casa'}, 'phraseFolders': {'1': first}}})
+        self.post('state', {'set': {'savedFolders': {second: 'Trabajo'}, 'phraseFolders': {'2': second}}}, other)
+        state = self.client.get('/ur/api/state').json['state']
+        self.assertEqual(state['savedFolders'], {first: 'Casa', second: 'Trabajo'})
+        self.post('state', {'set': {'phraseFolders': {'1': second}}})
+        self.post('state', {'set': {'savedFolders': {first: None}}}, other)
+        state = self.client.get('/ur/api/state').json['state']
+        self.assertEqual(state['phraseFolders'], {'1': second, '2': second})
+        self.post('state', {'set': {'phraseFolders': {'1': None}}})
+        self.post('state', {'set': {'savedFolders': {second: None}}}, other)
+        state = self.client.get('/ur/api/state').json['state']
+        self.assertEqual(state['saved'], [1, 2])
+        self.assertEqual(state['savedFolders'], {})
+        self.assertEqual(state['phraseFolders'], {})
+
     def test_shared_notes_and_private_device_drafts(self):
         other = self.app.test_client(); self.login(); self.login(other)
         draft = {'title': 'Un café', 'text': 'Nos tomamos un café.', 'source': ''}

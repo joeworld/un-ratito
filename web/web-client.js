@@ -15,6 +15,10 @@
       if(['saved','learned','words'].includes(key)){
         const previous=before[key]||[];
         change[key]={add:value.filter(v=>!previous.includes(v)),remove:previous.filter(v=>!value.includes(v))};
+      }else if(['savedFolders','phraseFolders'].includes(key)){
+        const previous=before[key]||{},next=value||{},delta={};
+        for(const id of new Set([...Object.keys(previous),...Object.keys(next)]))if(!same(previous[id],next[id]))delta[id]=next[id]??null;
+        if(Object.keys(delta).length)change.set[key]=delta;
       }else if(!same(before[key],value)){
         change.set[key]=value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).filter(([k,v])=>!same(before[key]?.[k],v))):value;
       }
@@ -24,6 +28,7 @@
   function apply(value,change){
     value=clone(value);
     for(const [key,v] of Object.entries(change.set||{}))value[key]=v&&typeof v==='object'&&!Array.isArray(v)?{...value[key],...v}:v;
+    for(const key of ['savedFolders','phraseFolders'])if(value[key])for(const [id,item] of Object.entries(value[key]))if(item===null)delete value[key][id];
     for(const key of ['saved','learned','words'])if(change[key])value[key]=[...new Set([...(value[key]||[]).filter(v=>!change[key].remove.includes(v)),...change[key].add])];
     return value;
   }

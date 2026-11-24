@@ -15,6 +15,27 @@ class StorageTest(unittest.TestCase):
         self.path = Path(self.temporary.name) / 'data/estado.json'
         self.store = StateStore(self.path)
 
+    def test_folders_preserve_originals_and_variants_and_remove_deleted_assignments(self):
+        variant = 'variant-' + 'a' * 24
+        self.store.write({'saved': [3, 9], 'savedFolders': {'folder-12345678': '  En casa  '},
+                          'phraseFolders': {'3': 'folder-12345678', variant: 'folder-12345678'}, 'audioTextHidden': True})
+        state = self.store.read()
+        self.assertEqual(state['saved'], [3, 9])
+        self.assertEqual(state['savedFolders'], {'folder-12345678': 'En casa'})
+        self.assertEqual(len(state['phraseFolders']), 2)
+        self.assertTrue(state['audioTextHidden'])
+        state['savedFolders']['folder-12345678'] = None
+        self.store.write(state)
+        self.assertEqual(self.store.read()['phraseFolders'], {})
+        self.assertEqual(self.store.read()['saved'], [3, 9])
+
+    def test_invalid_folder_state_is_ignored(self):
+        state = clean_state({'savedFolders': {'bad': 'No', 'folder-12345678': '   ', 'folder-abcdefgh': 'Sí'},
+                             'phraseFolders': {'0': 'folder-abcdefgh', '1101': 'folder-abcdefgh',
+                                               '1': {}, '2': 'deleted', '3': 'folder-abcdefgh'}})
+        self.assertEqual(state['savedFolders'], {'folder-abcdefgh': 'Sí'})
+        self.assertEqual(state['phraseFolders'], {'3': 'folder-abcdefgh'})
+
     def test_roundtrip(self):
         state = self.store.read()
         state.update(startDate='2026-11-17', saved=[3, 8], learned=[8], pinned=False,

@@ -21,3 +21,11 @@ test('Las propuestas y su forma gramatical se muestran como texto',()=>{
  const s=section();s.dialog={querySelector:()=>null};s.getState=()=>({familySettings:{conjugations:2,subjunctives:2}});context.RatitoSettings={familyFields:()=>''};
  s.entries=[{id:'variant-test',parent:1,kind:'conjugation',phrase:'<img src=x onerror=mal()>',form:'<script>mal()</script>',usage:'<b>texto</b>'}];s.render=proto.render;s.render();assert(!s.dialog.innerHTML.includes('<img'));assert(!s.dialog.innerHTML.includes('<script>'));assert(s.dialog.innerHTML.includes('&lt;img'));
 });
+
+test('Cancelar la elección de carpeta no guarda variantes; elegirla archiva toda la selección',async()=>{
+ const s=section();s.entries=[{id:'v',parent:1,saved:false}];s.selected.add('v');let calls=0,filed;
+ s.request=async()=>{calls++;return [{id:'v',parent:1,saved:true}];};s.chooseFolder=async()=>null;
+ await s.saveSelected();assert.equal(calls,0);assert(s.selected.has('v'));assert.equal(s.saving,false);
+ s.chooseFolder=async()=> 'folder-12345678';s.onFiled=(ids,folder)=>filed={ids:[...ids],folder};await s.saveSelected();
+ assert.equal(calls,1);assert.deepEqual(filed,{ids:['v'],folder:'folder-12345678'});assert.equal(s.selected.size,0);
+});

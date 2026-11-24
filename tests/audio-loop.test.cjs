@@ -161,3 +161,14 @@ test('Web speech starts the existing audio element during the tap without advanc
     p.stop();assert.equal(audio.loop,false);
   }finally{delete globalThis.RatitoWeb;}
 });
+
+test('Una frase o carpeta usa el mismo reproductor y oculta el título del sistema',()=>{
+ const audio=new Audio(),session={setActionHandler(){}},metadata=class{constructor(value){Object.assign(this,value);}};
+ const p=new Player({audio,mediaSession:session,metadata});
+ p.start([items[2]],undefined,{context:'saved',savedScope:{kind:'phrase',id:3},hideText:true,repetitions:1,loop:true});
+ assert.equal(audio.src,'3.ogg');assert.equal(session.metadata.title,'Solo audio');
+ audio.end();audio.end();assert.equal(audio.src,'3.ogg');assert.equal(p.cycle,2);
+ p.start([items[1],items[4]],undefined,{context:'saved',savedScope:{kind:'folder',id:'folder-12345678'},repetitions:1,loop:false});
+ assert.equal(p.program.savedScope.id,'folder-12345678');assert.equal(p.program.context,'saved');
+ assert.equal(audio.src,'2.ogg');audio.end();audio.end();assert.equal(audio.src,'5.ogg');audio.end();audio.end();assert.equal(p.status,'ended');
+});

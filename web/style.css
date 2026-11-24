@@ -314,3 +314,37 @@ html[data-view="compact"] .family-sheet{max-width:480px}
 /* Safe areas in installed web apps, including iPhone home indicator. */
 @supports(padding:max(0px)){body{padding-top:max(env(safe-area-inset-top),0px)}.navigation{padding-bottom:max(env(safe-area-inset-bottom),8px)}dialog{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)}}
 .web-settings h3{font-size:1rem;margin-top:1.7rem}.web-settings p{max-width:54ch}
+
+/* Guardadas: carpetas ligeras y acciones al alcance de cada frase. */
+.saved-folders{margin:24px 0 18px;border-top:1px solid var(--line);padding-top:18px}
+.folder-bar,.folder-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.folder-bar .text-button,.folder-edit{font-size:12px;color:var(--green);min-height:40px}
+.folder-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.folder-tabs button{display:flex;align-items:center;gap:10px;text-align:left;min-height:40px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--green);font-size:12px}
+.folder-tabs button span{overflow-wrap:anywhere}.folder-tabs small{font-size:10px;opacity:.75;font-variant-numeric:tabular-nums}
+.folder-tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--white)}
+.folder-tabs button:hover:not([aria-pressed=true]){background:#e8ecd5}.folder-edit{display:block;margin-left:auto}
+.saved-row-actions{display:flex;gap:18px;flex-wrap:wrap;margin:-3px 0 14px;padding-left:37px}
+.saved-row-actions button{font-size:11px;color:var(--green);min-height:36px;text-align:left;overflow-wrap:anywhere}
+.saved-row-actions button:hover{text-decoration:underline;text-underline-offset:4px}
+.phrase-extras{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin-top:12px}
+.phrase-extras button{color:var(--green);font-size:12px;min-height:40px;overflow-wrap:anywhere;text-align:left}
+.folder-dialog{width:420px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);padding:24px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:auto}
+.folder-heading h2{font-family:"Noto Serif",Georgia,serif;font-weight:400;font-size:25px;line-height:1.4;letter-spacing:-.7px}
+.folder-intro{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 20px}
+.folder-choices{display:grid;max-height:50dvh;overflow:auto}
+.folder-choices button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 3px;min-height:52px;border-bottom:1px solid var(--line);color:var(--green);font-size:14px}
+.folder-choices button>span:first-child{flex:1;overflow-wrap:anywhere}.folder-choices small{color:var(--muted);font-size:11px}.folder-choices button:hover{background:#eef0df}
+.folder-create{margin-top:20px;min-height:40px;font-size:13px;color:var(--green)}
+.folder-dialog form{margin-top:24px}.folder-dialog label{display:block;font-size:12px;margin-bottom:9px}
+.folder-dialog input{width:100%;padding:12px;border:1px solid #cbd0b7;border-radius:8px;background:#fffef8;font-size:15px;min-width:0}
+.folder-dialog [role=alert]{font-size:12px;color:#854b28;margin:12px 0;line-height:1.6}.folder-delete{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}.folder-delete p{font-size:12px;line-height:1.6;color:var(--muted)}.folder-delete button{min-height:40px;color:#854b28;font-size:12px;margin-top:10px}
+.audio-text-toggle{display:block;margin:16px auto 0;color:var(--green);font-size:12px;min-height:40px}
+.audio-page.text-hidden #audio-phrase{font-style:italic;color:var(--muted)}
+.audio-page.text-hidden .audio-queue,.audio-page.text-hidden .audio-side>.section-label{display:none}
+
+@media(min-width:700px){
+  :root[data-view=expanded] .library .saved-phrase-row{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+  :root[data-view=expanded] .library .saved-phrase-row .phrase-button{height:auto;flex:1;border-bottom:0;padding-bottom:12px}
+  :root[data-view=expanded] .library .saved-row-actions{margin:0 0 8px;padding-left:34px;gap:10px 20px}
+}

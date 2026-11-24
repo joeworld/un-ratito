@@ -3,8 +3,8 @@
   'use strict';
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   class Section{
-    constructor({request,getState,onChange,announce,listen,stop}){
-      Object.assign(this,{request,getState,onChange,announce,listen,stop});this.entries=[];this.loaded=false;this.busy=false;this.error='';this.parent=null;this.selected=new Set();
+    constructor({request,getState,onChange,announce,listen,stop,chooseFolder,onFiled}){
+      Object.assign(this,{request,getState,onChange,announce,listen,stop,chooseFolder,onFiled});this.entries=[];this.loaded=false;this.busy=false;this.error='';this.parent=null;this.selected=new Set();
       this.dialog=document.createElement('dialog');this.dialog.id='phrase-family';this.dialog.className='family-sheet';this.dialog.setAttribute('aria-labelledby','family-title');document.body.append(this.dialog);
       this.dialog.addEventListener('close',()=>this.stop());
       this.dialog.addEventListener('click',event=>{
@@ -57,9 +57,11 @@
     async saveSelected(){
       if(this.saving)return;const ids=this.entries.filter(r=>r.parent===this.parent.id&&!r.saved&&this.selected.has(r.id)).map(r=>r.id);
       if(!ids.length){if(this.entries.filter(r=>r.parent===this.parent.id).every(r=>r.saved))this.dialog.close();return;}this.saving=true;this.updateSelection();
-      try{ // Limit each request; a family can contain several generations.
+      try{
+        const folder=await (this.chooseFolder?.()??Promise.resolve('general'));if(folder===null)return;
+        // Limit each request; a family can contain several generations.
         for(let i=0;i<ids.length;i+=10)await this.setSaved(ids.slice(i,i+10),true);
-        this.selected.clear();this.announce('Variantes añadidas a Guardadas.');
+        this.onFiled?.(ids,folder);this.selected.clear();this.announce('Variantes añadidas a Guardadas.');
       }catch(error){this.error=error.message;}
       finally{this.saving=false;this.render();}
     }

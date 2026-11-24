@@ -44,7 +44,7 @@
       if(this.mediaSession){
         try{
           this.mediaSession.playbackState=this.status==='playing'?'playing':this.status==='idle'?'none':'paused';
-          if(this.active&&this.metadata&&this.items.length)this.mediaSession.metadata=new this.metadata({title:this.items[this.index].phrase,artist:'Un ratito',album:this.program.title||'Las frases de hoy'});
+          if(this.active&&this.metadata&&this.items.length)this.mediaSession.metadata=new this.metadata({title:this.program.hideText?'Solo audio':this.items[this.index].phrase,artist:'Un ratito',album:this.program.title||'Las frases de hoy'});
         }catch(_){}
       }
     }
@@ -74,7 +74,7 @@
     }
     setProgram(program={}){
       const seconds=(value)=>typeof value==='number'&&Number.isFinite(value)?Math.max(0,Math.min(30,value)):null;
-      this.program={repetitions:Number.isInteger(program.repetitions)?Math.max(1,Math.min(5,program.repetitions)):3,
+      this.program={context:program.context,savedScope:program.savedScope,hideText:program.hideText===true,repetitions:Number.isInteger(program.repetitions)?Math.max(1,Math.min(5,program.repetitions)):3,
         loop:program.loop!==false,gap:seconds(program.gap),transition:seconds(program.transition),title:program.title||'',pausePolicy:program.pausePolicy};
       this.repetition=Math.min(this.repetition,this.program.repetitions);
       if('source' in program)this.source=program.source;else this.source=null;
