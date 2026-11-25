@@ -256,10 +256,14 @@ public class AudioService extends Service {
         }catch(Exception error){releaseAmbience();}
     }
     private void finish(){progress(true);releasePlayer();status="ended";abandonFocus();emit(false);}
-    private void stop(){handler.removeCallbacks(sleepTimer);sleepDeadline=0;abandonFocus();progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);stopForeground(STOP_FOREGROUND_REMOVE);handler.postDelayed(shutdown,500);}
+    private void stop(){handler.removeCallbacks(sleepTimer);sleepDeadline=0;abandonFocus();progress(false);releasePlayer();status="idle";index=0;repetition=1;phase="phrase";error="";offset=0;emit(false);handler.postDelayed(shutdown,500);}
     void stopIfIdle(){
         if(!status.equals("idle")||stopping)return;
-        stopping=true;stopSelf();
+        // Removing a media notification can send a delayed onStop from System UI.
+        // Keep it during a quick queue switch, and disconnect the old session
+        // before removal so that callback cannot stop a replacement queue.
+        stopping=true;session.setCallback(null);session.setActive(false);
+        stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();
     }
     private void fail(String message){releasePlayer();status="error";error=message;abandonFocus();emit(false);}
     private void progress(boolean complete){

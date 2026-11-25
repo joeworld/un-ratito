@@ -1,6 +1,6 @@
-Un Ratito 0.3.0 para Android 8 o posterior (ARM de 64 bits).
+Un Ratito 0.3.1 para Android 8 o posterior (ARM de 64 bits).
 
-Instala **Un-Ratito-0.3.0-Android-arm64.apk** sobre la versión anterior, sin desinstalarla, para conservar tus datos.
+Instala **Un-Ratito-0.3.1-Android-arm64.apk** sobre la versión anterior, sin desinstalarla, para conservar tus datos.
 
 Añade una segunda voz opcional en español de España y sonidos de fondo para escuchar con calma.
 
@@ -13,3 +13,5 @@ Añade una segunda voz opcional en español de España y sonidos de fondo para e
 La voz alternativa es más compacta y tiene menos fidelidad que la habitual; puedes escucharla antes de descargarla. Los ambientes son composiciones originales, sin voces ni material de terceros.
 
 En Android, la voz y el ambiente se reproducen desde el mismo servicio en segundo plano, con controles en la notificación.
+
+Evita que una orden tardía de los controles de Android detenga la lista nueva al cambiar rápidamente entre Hoy y Guardadas.
