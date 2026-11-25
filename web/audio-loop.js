@@ -60,7 +60,7 @@
       // El archivo lento se utiliza a partir de la próxima repetición.
     }
     start(items,settings=this.settings,program={}){
-      this.beforePlay();this.stop(false);this.items=[...items];this.configure(settings);
+      this.beforePlay();this.stop(false);root.RatitoListening?.begin?.();this.items=[...items];this.configure(settings);
       this.setProgram(program);this.index=Math.max(0,Math.min(this.items.length-1,Number.isInteger(program.index)?program.index:0));
       this.offset=Number.isFinite(program.offset)?Math.max(0,Math.min(300,program.offset)):0;
       if(!this.items.length){this.emit();return;}
@@ -93,7 +93,7 @@
       };
       try{
         const speed=this.settings.speed==='slow'?'slow':'natural';
-        const result=this.phase==='gap'?this.gapSource():this.source?this.source(this.items[this.index],speed):this.items[this.index].audio[speed];
+        const result=this.phase==='gap'?this.gapSource():root.RatitoListening?.settings?.voice==='carlfm'?root.RatitoListening.voiceSource(this.items[this.index],speed):this.source?this.source(this.items[this.index],speed):this.items[this.index].audio[speed];
         if(result&&typeof result.then==='function'){
           this.loading=true;this.emit();
           if(this.status==='playing')root.RatitoWeb?.primeAudio(this.audio);

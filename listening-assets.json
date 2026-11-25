@@ -1,0 +1,72 @@
+{
+  "base": "https://playground.opsbrain.io/ur/resources/",
+  "voices": {
+    "carlfm": {
+      "name": "Carlfm · España",
+      "files": {
+        "voice.onnx": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx",
+          "bytes": 28130791,
+          "sha256": "d69677323a907cd4963f42b29c20a98b5d6bfa7f3e64df339915e4650c00d125",
+          "path": "voices/carlfm/voice.onnx"
+        },
+        "voice.onnx.json": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx.json",
+          "bytes": 4159,
+          "sha256": "d9bdfa9ff01eb2bc9e62e7d2593939d1e4c4d8eb7cf75f972731539d12399966",
+          "path": "voices/carlfm/voice.onnx.json"
+        },
+        "MODEL_CARD": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/es/es_ES/carlfm/x_low/MODEL_CARD",
+          "bytes": 250,
+          "sha256": "a6e62a3d36c37c7702d877f784001208b952e2bf4d17c72a6b5da442fbefb4b3",
+          "path": "voices/carlfm/MODEL_CARD"
+        },
+        "android.onnx": {
+          "url": "https://huggingface.co/csukuangfj/vits-piper-es_ES-carlfm-x_low/resolve/a7024f49a9cccef629614c1b41e47fd15723a24a/es_ES-carlfm-x_low.onnx",
+          "bytes": 28130919,
+          "sha256": "8a68b21d6133886129f057d0c568d342db4890113495f84d2e25bbcb7b1a37ce",
+          "path": "voices/carlfm/android.onnx"
+        },
+        "tokens.txt": {
+          "url": "https://huggingface.co/csukuangfj/vits-piper-es_ES-carlfm-x_low/resolve/a7024f49a9cccef629614c1b41e47fd15723a24a/tokens.txt",
+          "bytes": 763,
+          "sha256": "42d1a69ed2b91a51928a711aa228ed9f3dc021c6d359a3e9c4f37eb1d20f80bd",
+          "path": "voices/carlfm/tokens.txt"
+        },
+        "sample.mp3": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/es/es_ES/carlfm/x_low/samples/speaker_0.mp3",
+          "bytes": 126081,
+          "sha256": "76159c987bbf4f1d0142330800e43f740595c77fa34cc44c13857cadbe2225b6",
+          "path": "voices/carlfm/sample.mp3"
+        }
+      }
+    }
+  },
+  "ambiences": {
+    "rain": {
+      "name": "Lluvia",
+      "path": "ambience/rain.wav",
+      "bytes": 1764044,
+      "sha256": "ee6a2a1ea6ddb2970922e3399ce234c60f784cc644c1f6692e83d97c6a27419e"
+    },
+    "drizzle": {
+      "name": "Llovizna",
+      "path": "ambience/drizzle.wav",
+      "bytes": 1764044,
+      "sha256": "78908cac876a338041b7c3db52081151e331ba76f082b11587c5c04284cc9071"
+    },
+    "storm": {
+      "name": "Tormenta suave",
+      "path": "ambience/storm.wav",
+      "bytes": 1764044,
+      "sha256": "8e1607deec8d48e9affffc987b1d56610ae9d77a8547495d5ad366caffe493df"
+    },
+    "hail": {
+      "name": "Granizo suave",
+      "path": "ambience/hail.wav",
+      "bytes": 1764044,
+      "sha256": "0d7725798d12bad1747ec384108b7d744a52f0a7cd8edcc8d00a7dffedf9f17d"
+    }
+  }
+}

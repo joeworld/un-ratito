@@ -1,7 +1,7 @@
 /* Scope is deliberately /ur/. No other application on this origin is touched. */
-const VERSION='ur-shell-2',MEDIA='ur-media-v1';
+const VERSION='ur-shell-development',MEDIA='ur-media-v1';
 const ROOT=new URL('./',self.location.href).pathname;
-const SHELL=['','index.html','style.css','web-config.js','web-client.js','data.js','core.js','audio-loop.js','dictionary.js','desktop.js','android-audio.js','stories.js','shadowing.js','study-help.js','dictionary-ui.js','vocabulary.js','settings.js','notes.js','families.js','folders.js','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const SHELL=['','index.html','style.css','web-config.js','web-client.js','data.js','core.js','audio-loop.js','dictionary.js','desktop.js','android-audio.js','stories.js','shadowing.js','study-help.js','dictionary-ui.js','vocabulary.js','settings.js','listening.js','notes.js','families.js','folders.js','app.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(VERSION);
   for(const path of SHELL){const response=await fetch(ROOT+path,{cache:'reload'});if(!response.ok||response.redirected)throw new Error('Sign in first');await cache.put(ROOT+path,response);}
@@ -9,7 +9,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('ur-shell-')&&key!==VERSION)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url),path=url.pathname.slice(ROOT.length);
-  if(url.origin!==self.location.origin||!url.pathname.startsWith(ROOT)||event.request.method!=='GET'||path.startsWith('api/')||path==='login')return;
+  if(url.origin!==self.location.origin||!url.pathname.startsWith(ROOT)||event.request.method!=='GET'||path.startsWith('api/')||path==='login'||path.startsWith('resources/'))return;
   event.respondWith((async()=>{
     try{
       const response=await fetch(event.request);

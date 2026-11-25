@@ -26,9 +26,9 @@ def main():
     with wave.open(str(assets/'web/audio/listening-pause.wav'),'wb') as pause:
         pause.setparams((1,2,16000,0,'NONE','not compressed'))
         pause.writeframes(bytes(30*16000*2))
-    for name in ('shadowing','storage','speech','notes','families','study_assistant','pronunciation'):
+    for name in ('listening','shadowing','storage','speech','notes','families','study_assistant','pronunciation'):
         shutil.copy2(ROOT/(name+'.py'),python)
-    for name in ('catalogo.json','contenido_c1.json','contenido_c2.json','metadatos_originales.json','historias.json'):
+    for name in ('listening-assets.json','catalogo.json','contenido_c1.json','contenido_c2.json','metadatos_originales.json','historias.json'):
         shutil.copy2(ROOT/name,python)
     shutil.copytree(ROOT/'third_party',assets/'third_party',dirs_exist_ok=True)
     shutil.copy2(ROOT/'LICENSE',assets/'LICENSE.txt')

@@ -33,6 +33,7 @@
       });
     }
     async request(action,values={}){
+      if(action==='preview-audio')values={...values,voice:window.RatitoListening?.settings?.voice||'davefx'};
       if(window.RatitoWeb)return window.RatitoWeb.request(action,values);
       if(this.isNative){
         const request=`shadow-${Date.now()}-${Math.random().toString(36).slice(2)}`;

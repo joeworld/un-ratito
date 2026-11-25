@@ -11,8 +11,8 @@ android {
         applicationId 'es.unratito.app'
         minSdk 26
         targetSdk 37
-        versionCode 6
-        versionName '0.2.2'
+        versionCode 7
+        versionName '0.3.0'
         ndk { abiFilters.addAll((project.findProperty('ratitoAbi') ?: 'arm64-v8a,x86_64').split(',')) }
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -34,6 +34,7 @@ android {
     }
     compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDirs += ['../../build/android-assets']
+    sourceSets.androidTest.assets.srcDirs += ['../../build/android-test-assets']
     androidResources { noCompress += ['onnx', 'ogg', 'wav'] }
     packaging { jniLibs { useLegacyPackaging = false } }
 }

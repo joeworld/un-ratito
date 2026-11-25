@@ -29,7 +29,7 @@ jobs:
             test: es.unratito.app.AudioBackgroundTest,es.unratito.app.AudioLibraryTest
           - api: '37.2'
             target: google_apis_ps16k
-            test: es.unratito.app.AndroidSmokeTest,es.unratito.app.AudioLibraryTest
+            test: es.unratito.app.AndroidSmokeTest,es.unratito.app.AudioLibraryTest,es.unratito.app.ListeningTest
     steps:
       - uses: actions/checkout@v4
       - name: Reserve space for Android images on the disposable runner
@@ -55,7 +55,9 @@ jobs:
       - name: Shared interface checks
         run: node --test tests/*.test.cjs
       - name: Prepare verified offline resources
-        run: python android/prepare.py
+        run: |
+          python android/prepare.py
+          python tools/prepare_listening_tests.py
       - name: Build test APKs before starting the emulator
         run: android/gradlew -p android -PratitoAbi=x86_64 assembleDebug assembleDebugAndroidTest
       - name: Enable emulator acceleration

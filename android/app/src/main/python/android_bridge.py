@@ -31,6 +31,7 @@ class AndroidLibrary(shadowing.Library):
     def __init__(self, directory, native):
         super().__init__(directory)
         self.native = native
+        self.resources.android = True
         self.assistant = AndroidAssistant(native)
 
     def available(self): return {'word': True, 'pdf': True, 'voice': True}
@@ -43,14 +44,17 @@ class AndroidLibrary(shadowing.Library):
         if upload and upload['cancelled'].is_set(): raise shadowing.ShadowError('Importación cancelada.', 'cancelled')
         return {'result': value}
 
-    def _audio_text(self, identifier, text, speed, narrative):
-        digest = hashlib.sha256(('sherpa-davefx-1.13.8|'+speed+'|'+text).encode()).hexdigest()
+    def _audio_text(self, identifier, text, speed, narrative, voice="davefx"):
+        if voice not in ("davefx", "carlfm"): raise shadowing.ShadowError("Esta voz no está disponible.")
+        if voice == "carlfm" and not self.resources.ready(voice): raise shadowing.ShadowError("Descarga primero esta voz en Ajustes.")
+        digest = hashlib.sha256(('sherpa-'+voice+'-1.13.8|'+speed+'|'+text).encode()).hexdigest()
         destination = self.directory/'audio'/identifier/(digest+'.wav')
         destination.parent.mkdir(parents=True,exist_ok=True)
         if not destination.is_file():
             temporary = destination.with_suffix('.part.wav')
             try:
-                self.native.synthesize(text, speed == 'slow', str(temporary), narrative)
+                if voice == 'davefx': self.native.synthesize(text, speed == 'slow', str(temporary), narrative)
+                else: self.native.synthesize(text, speed == 'slow', str(temporary), narrative, voice)
                 os.replace(temporary,destination)
             finally: temporary.unlink(missing_ok=True)
         os.utime(destination,None)
@@ -91,6 +95,7 @@ class Backend:
 
     def resolve(self, raw):
         item=json.loads(raw);source=item['source'];entry=item['entry'];speed=item['speed']
+        if item.get('voice', 'davefx') != 'davefx': return self.library.preview_audio(entry['phrase'], speed, item['voice'])
         if source.get('kind')=='preview': return self.library.preview_audio(entry['phrase'],speed)
         if source.get('id'):
             return self.library.audio(source['id'],entry['id'],speed,entry.get('end'))

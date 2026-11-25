@@ -36,6 +36,15 @@ class WebHostTests(unittest.TestCase):
         self.assertEqual(self.client.get('/api/state').status_code, 404)
         self.assertEqual(self.client.get('/ur-other').status_code, 404)
 
+    def test_only_curated_public_sounds_bypass_login(self):
+        response=self.client.get('/ur/resources/ambience/rain.wav')
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response.mimetype,'audio/x-wav' if response.mimetype=='audio/x-wav' else 'audio/wav')
+        for path in ('/ur/resources/state.json','/ur/resources/../catalogo.json','/ur/api/shadowing'):
+            self.assertIn(self.client.get(path).status_code,(303,401))
+        self.login()
+        self.assertEqual(self.client.get('/ur/resources/state.json').status_code,404)
+
     def test_session_is_remembered_secure_and_revocable(self):
         response = self.login()
         cookie = response.headers['Set-Cookie']

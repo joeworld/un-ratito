@@ -26,14 +26,14 @@
     snapshot(){return {...super.snapshot(),offset:this.offset||0,context:this.context};}
     start(items,settings=this.settings,program={}){
       this.beforePlay();this.items=[...items];this.settings=window.RatitoAudio.cleanSettings(settings);
-      this.program={repetitions:3,loop:true,...program};this.index=program.index||0;this.repetition=1;this.cycle=1;this.phase='phrase';this.error='';
+      this.program={repetitions:3,loop:true,...program,listening:window.RatitoListening?.settings};this.index=program.index||0;this.repetition=1;this.cycle=1;this.phase='phrase';this.error='';
       this.status=program.autoplay===false?'paused':'playing';this.loading=true;this.offset=program.offset||0;
       this.queueId=`${Date.now()}-${Math.random().toString(36).slice(2)}`;
       this.context=program.context||'daily';this.onChange(this.snapshot());
       this.send('start',{queueId:this.queueId,items:this.items,settings:this.settings,program:this.program});
     }
     configure(settings){this.settings=window.RatitoAudio.cleanSettings(settings);this.send('configure',{settings:this.settings});}
-    setProgram(program={}){this.program={...program};this.send('program',{program:this.program});}
+    setProgram(program={}){this.program={...program,listening:window.RatitoListening?.settings};this.send('program',{program:this.program});}
     pause(){if(this.status==='playing')this.send('pause');}
     resume(){this.beforePlay();this.send('resume');}
     seek(index,autoplay=true){if(autoplay)this.beforePlay();this.send('seek',{index,autoplay});}

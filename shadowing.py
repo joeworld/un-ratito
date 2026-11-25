@@ -209,6 +209,9 @@ class Library:
         self.voice_lock = threading.Lock()
         self.voice = None
         self.voice_factory = voice_factory
+        self.voice_key = "davefx"
+        from listening import Resources
+        self.resources = Resources(self.directory / "listening")
         self.assistant = Assistant()
         self.uploads = {}
         self.upload_lock = threading.RLock()
@@ -486,25 +489,28 @@ class Library:
                 raise ShadowError('Este fragmento contiene una pausa. Abre de nuevo la lectura.')
             return self._audio_text(identifier, text, speed, narrative)
 
-    def preview_audio(self, text, speed):
+    def preview_audio(self, text, speed, voice="davefx"):
         if not isinstance(text, str) or not 0 < len(text) <= MAX_NARRATION or '[pausa' in text.lower():
             raise ShadowError('Selecciona un fragmento más corto para escucharlo.')
         with self.voice_lock, self.locked():
-            return self._audio_text('preview', text, speed, True)
+            return self._audio_text('preview', text, speed, True, voice) if voice != 'davefx' else self._audio_text('preview', text, speed, True)
 
-    def _audio_text(self, identifier, text, speed, narrative):
+    def _audio_text(self, identifier, text, speed, narrative, voice="davefx"):
+        if voice not in ("davefx", "carlfm"): raise ShadowError("Esta voz no está disponible.")
+        if voice != "davefx" and not self.resources.ready(voice): raise ShadowError("Descarga primero esta voz en Ajustes.")
         speed = 'slow' if speed == 'slow' else 'natural'
         if not self.available()['voice'] and self.voice_factory is None:
             raise ShadowError('Falta la voz para leer documentos. Instala la voz de Shadowing siguiendo el README; las historias incluidas sí tienen audio.', 'unavailable')
-        digest = hashlib.sha256(('davefx-medium-1.8|' + ('narration-v1|' if narrative else '') + speed + '|' + text).encode()).hexdigest()
+        digest = hashlib.sha256((voice + '-medium-1.8|' + ('narration-v1|' if narrative else '') + speed + '|' + text).encode()).hexdigest()
         destination = self.directory / 'audio' / identifier / (digest + '.wav')
         if not destination.is_file():
-            if self.voice is None:
+            if self.voice is None or self.voice_key != voice:
                 if self.voice_factory:
                     self.voice = self.voice_factory()
                 else:
                     from piper import PiperVoice
-                    self.voice = PiperVoice.load(ROOT / 'models/davefx/voice.onnx')
+                    self.voice = PiperVoice.load(ROOT / 'models/davefx/voice.onnx' if voice == 'davefx' else self.resources.path(voice) / 'voice.onnx')
+                self.voice_key = voice
             destination.parent.mkdir(parents=True, exist_ok=True)
             descriptor, temporary = tempfile.mkstemp(suffix='.wav', dir=destination.parent)
             os.close(descriptor)
@@ -619,6 +625,18 @@ class Library:
         if not isinstance(message, dict):
             raise ShadowError('La solicitud no es válida.')
         action = message.get('action')
+        if isinstance(action, str) and action.startswith('listening-'):
+            from listening import ResourceError
+            try:
+                if action == 'listening-status': return self.resources.status()
+                if action == 'listening-download': return self.resources.start(message.get('id'))
+                if action == 'listening-remove':
+                    with self.voice_lock:
+                        if self.voice_key == message.get('id'): self.voice = None
+                        return self.resources.remove(message.get('id'))
+                if action == 'listening-sound': return self.resources.sound(message.get('id'))
+            except ResourceError as error: raise ShadowError(str(error)) from None
+        if action == 'voice-audio': return self.preview_audio(message.get('text'), message.get('speed'), message.get('voice', 'davefx'))
         if isinstance(action, str) and action.startswith('family-'):
             from families import Families
             return Families(self).dispatch(message)
@@ -647,7 +665,7 @@ class Library:
         if action == 'list': return self.list()
         if action == 'edit': return self.edit(message)
         if action == 'preview': return narration_groups(edited_segments(message.get('text')))
-        if action == 'preview-audio': return self.preview_audio(message.get('text'), message.get('speed'))
+        if action == 'preview-audio': return self.preview_audio(message.get('text'), message.get('speed'), message.get('voice', 'davefx'))
         if action == 'get': return self.get(message.get('id'))
         if action == 'import': return self.import_pdf(message.get('data'), message.get('name'), message.get('password', ''))
         if action == 'save': return self.save(message)

@@ -1,12 +1,15 @@
-Carpetas para organizar tus frases y escucharlas a tu manera.
+Un Ratito 0.3.0 para Android 8 o posterior (ARM de 64 bits).
 
-Descarga **Un-Ratito-0.2.2-Android-arm64.apk** e instálalo sobre la versión anterior. **No desinstales Un Ratito**: la actualización conserva tus datos y utiliza la misma firma.
+Instala **Un-Ratito-0.3.0-Android-arm64.apk** sobre la versión anterior, sin desinstalarla, para conservar tus datos.
 
-- Crea carpetas en Guardadas y mueve frases originales o variantes creadas con IA.
-- Al guardar, elige una carpeta. Si todavía no tienes ninguna, la frase se guarda directamente.
-- Escucha todas tus guardadas, una carpeta o una sola frase con las mismas pausas y repeticiones.
-- Inicia **Solo audio** desde una frase para escucharla sin ver el texto; puedes revelarlo cuando quieras.
-- Renombra o elimina carpetas sin perder las frases que contienen.
-- Corrige un bloqueo de audio al detener y empezar otra escucha rápidamente.
+Añade una segunda voz opcional en español de España y sonidos de fondo para escuchar con calma.
 
-Incluye la voz sin conexión y conserva la reproducción nativa con la pantalla apagada. Compatible con Android 8 o posterior, incluido Android 17, en dispositivos ARM de 64 bits. **SHA256SUMS.txt** permite comprobar la descarga. El aprendizaje local no necesita internet; la ayuda opcional de Claude sí.
+- **Ajustes → La voz que te acompaña:** conserva Davefx como voz predeterminada y permite escuchar una muestra y descargar Carlfm (unos 28,1 MB).
+- **Escuchar con calma:** lluvia, llovizna, tormenta suave y granizo suave. Cada ambiente ocupa unos 1,8 MB, se descarga al elegirlo y funciona sin conexión después.
+- Volúmenes independientes de voz y fondo. Al activar un ambiente por primera vez, la voz empieza al 65 % y el fondo al 45 %.
+- Temporizador opcional de 15, 30, 60, 90 o 120 minutos. La mezcla se pausa y detiene con el reproductor existente.
+- Compatible con las listas de Hoy, Guardadas, carpetas, notas y lecturas. Las nuevas descargas no aumentan el tamaño inicial del instalador.
+
+La voz alternativa es más compacta y tiene menos fidelidad que la habitual; puedes escucharla antes de descargarla. Los ambientes son composiciones originales, sin voces ni material de terceros.
+
+En Android, la voz y el ambiente se reproducen desde el mismo servicio en segundo plano, con controles en la notificación.

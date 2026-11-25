@@ -10,3 +10,7 @@
 !historias.json
 !catalogo.json
 !modelos.json
+!listening-assets.json
+!resources/
+!resources/ambience/**
+!tools/prepare_listening.py

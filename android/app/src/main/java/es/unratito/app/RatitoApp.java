@@ -27,6 +27,7 @@ public class RatitoApp extends Application {
     public volatile Consumer<String> receiver;
     private PyObject backend;
     private OfflineTts voice;
+    private String voiceKey="";
     private org.vosk.Model recognitionModel;
     public synchronized org.vosk.Model recognitionModel() throws IOException {
         if(recognitionModel==null)recognitionModel=new org.vosk.Model(new File(models(),"vosk-model-small-es-0.42").toString());
@@ -78,16 +79,20 @@ public class RatitoApp extends Application {
             for(String child:children)copyAssets(source+"/"+child,new File(destination,child));
         }else try(InputStream in=getAssets().open(source);OutputStream out=new FileOutputStream(destination)){byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);}
     }
-    public synchronized void synthesize(String text,boolean slow,String filename,boolean narrative) throws Exception {
-        if(voice==null){
+    public synchronized void synthesize(String text,boolean slow,String filename,boolean narrative) throws Exception { synthesize(text,slow,filename,narrative,"davefx"); }
+    public synchronized void synthesize(String text,boolean slow,String filename,boolean narrative,String selected) throws Exception {
+        if(!selected.equals("davefx")&&!selected.equals("carlfm"))throw new IOException("Voice");
+        if(voice==null||!voiceKey.equals(selected)){
+            if(voice!=null){voice.release();voice=null;}
             File dir=new File(models(),"vits-piper-es_ES-davefx-medium");
             OfflineTtsVitsModelConfig vits=new OfflineTtsVitsModelConfig();
-            vits.setModel(new File(dir,"es_ES-davefx-medium.onnx").toString());
-            vits.setTokens(new File(dir,"tokens.txt").toString());
+            File optional=new File(getFilesDir(),"shadowing/listening/carlfm");
+            vits.setModel(new File(selected.equals("davefx")?dir:optional,selected.equals("davefx")?"es_ES-davefx-medium.onnx":"android.onnx").toString());
+            vits.setTokens(new File(selected.equals("davefx")?dir:optional,"tokens.txt").toString());
             vits.setDataDir(new File(dir,"espeak-ng-data").toString());
             OfflineTtsModelConfig model=new OfflineTtsModelConfig();model.setVits(vits);model.setNumThreads(2);
             OfflineTtsConfig config=new OfflineTtsConfig();config.setModel(model);config.setMaxNumSentences(10);config.setSilenceScale(0.2f);
-            voice=new OfflineTts(null,config);
+            voice=new OfflineTts(null,config);voiceKey=selected;
         }
         if(!voice.generate(text,0,slow?0.74f:1f).save(filename))throw new IOException("Audio");
     }

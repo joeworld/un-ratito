@@ -112,6 +112,18 @@ Cambiar de nivel o de día actualiza la selección diaria y comienza un ciclo nu
 
 La reproducción continúa al cambiar de sección, pestaña o aplicación, o al minimizar la ventana. Las pausas usan segmentos de audio silencioso y el evento `ended`, sin temporizadores encadenados; se aprovechan los controles multimedia del sistema mediante Media Session cuando están disponibles. Mantén la aplicación abierta y el ordenador despierto. La suspensión del dispositivo, el cierre de la pestaña y las restricciones de batería de algunos móviles pueden interrumpirla; no se promete reproducción en esas condiciones. Véanse [los controles multimedia del navegador](https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API) y [las restricciones de temporizadores en segundo plano de Chromium](https://developer.chrome.com/blog/timer-throttling-in-chrome-88).
 
+## Voces y sonidos de fondo
+
+En **Ajustes → La voz que te acompaña**, Davefx sigue siendo la voz predeterminada. Puedes escuchar una muestra de **Carlfm**, una segunda voz de español de España, y descargarla cuando quieras (**28,1 MB**). Es una voz más compacta, con menos detalle que la habitual. [Ficha y procedencia de Carlfm](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/carlfm/x_low/MODEL_CARD).
+
+En **Escuchar con calma**, descarga lluvia, llovizna, tormenta suave o granizo suave (**1,8 MB por sonido**). Son bucles ambientales originales, creados para repetirse sin voces ni cambios bruscos. Se alojan en OpsBrain y quedan disponibles sin conexión tras descargarlos. Puedes elegir el fondo, ajustar su volumen y el de las frases por separado, y apagar ambos tras 15, 30, 60, 90 o 120 minutos. «Sin temporizador» conserva el ciclo configurado en Solo audio. Al activar un ambiente por primera vez, la voz se ajusta al 65 % y el fondo al 45 %; puedes cambiarlos.
+
+La mezcla utiliza el reproductor existente de Hoy, Guardadas, carpetas, notas y lecturas. Pausar o detener afecta a ambos sonidos. El temporizador cuenta desde una nueva lista o desde que cambias su duración; cambiar de pantalla no lo reinicia. En Android, ambos sonidos pertenecen al servicio nativo y siguen activos al bloquear la pantalla. La reproducción web en segundo plano depende de Safari o del navegador y del ahorro de batería.
+
+La voz y los ambientes opcionales no se incluyen en el APK ni en los instaladores de escritorio. En las aplicaciones nativas, la voz descargada se ejecuta localmente. En la web, la voz se prepara en el servidor: sin conexión puedes repetir los audios ya escuchados y guardados en la caché del navegador. Los ambientes web se descargan por dispositivo. Eliminar una descarga no afecta a tus frases ni documentos.
+
+Las descargas tienen tamaño acotado y se verifican con SHA-256 antes de instalarse. Solo los archivos públicos enumerados en `listening-assets.json` se sirven sin sesión bajo `/ur/resources/`; la biblioteca y las API conservan su protección. Las licencias están en `third_party/carlfm/` y el generador de ambientes en `tools/create_ambiences.py`.
+
 ## Vista compacta y ampliada
 
 **Ampliar**, en la parte superior de cada pantalla, aprovecha el espacio de un ordenador o tableta: biblioteca en columnas, explicación más ancha, escucha y lista de frases en paralelo, y navegación lateral en monitores grandes. **Compacta** recupera la nota centrada. En pantallas pequeñas, ambas opciones se adaptan a una columna sin desbordar el contenido. La elección se conserva al volver a abrir la aplicación, también en Linux y Windows.

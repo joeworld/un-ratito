@@ -21,6 +21,17 @@ def clean_audio_settings(value):
             'pause': pause, 'transition': max(pause + 1, seconds('transition', 2, 30, 5))}
 
 
+def clean_listening(value):
+    s = value if isinstance(value, dict) else {}
+    def volume(key, fallback):
+        v = s.get(key)
+        return max(0, min(100, math.floor(v + .5))) if type(v) in (int, float) and math.isfinite(v) else fallback
+    return {'voice': 'carlfm' if s.get('voice') == 'carlfm' else 'davefx',
+            'ambience': s.get('ambience') if s.get('ambience') in ('rain','drizzle','storm','hail') else 'none',
+            'voiceVolume': volume('voiceVolume',100), 'ambienceVolume': volume('ambienceVolume',45),
+            'sleepMinutes': s.get('sleepMinutes') if type(s.get('sleepMinutes')) is int and s['sleepMinutes'] in (0,15,30,60,90,120) else 0}
+
+
 def clean_words(value):
     if not isinstance(value, list): return []
     words = []
@@ -90,7 +101,7 @@ def clean_state(value):
     repetitions = playback.get('repetitions')
     count = source.get('dailyCount')
     folders = clean_folders(source.get('savedFolders'))
-    result = {'savedFolders': folders, 'phraseFolders': clean_phrase_folders(source.get('phraseFolders'), folders),
+    result = {'listening': clean_listening(source.get('listening')), 'savedFolders': folders, 'phraseFolders': clean_phrase_folders(source.get('phraseFolders'), folders),
               'audioTextHidden': source.get('audioTextHidden') is True, 'version': 3, 'familySettings': clean_family_settings(source.get('familySettings')),
               'dailyCount': max(1, min(30, count)) if type(count) is int else 5,
               'dailyAnchor': anchor,

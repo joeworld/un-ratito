@@ -28,3 +28,6 @@ android/.kotlin/
 android/local.properties
 *.jks
 *.keystore
+
+# Optional voices are fetched into the web image, never committed or bundled.
+resources/voices/

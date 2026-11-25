@@ -102,7 +102,9 @@ def create_app(config=None, library=None):
                 abort(403)
         public = {PREFIX, PREFIX + '/login', PREFIX + '/login.css', PREFIX + '/icon.svg',
                   PREFIX + '/icon-192.png', PREFIX + '/icon-512.png', PREFIX + '/apple-touch-icon.png'}
-        if request.path in public:
+        from listening import CATALOG
+        public_resources = {PREFIX + '/resources/' + item['path'] for item in CATALOG['voices']['carlfm']['files'].values()} | {PREFIX + '/resources/' + item['path'] for item in CATALOG['ambiences'].values()}
+        if request.path in public or request.path in public_resources:
             return None
         token = request.cookies.get(COOKIE, '')
         digest = hashlib.sha256(token.encode()).hexdigest()
@@ -241,6 +243,15 @@ def create_app(config=None, library=None):
     @app.get(PREFIX)
     def canonical():
         return redirect(PREFIX + '/', 308)
+
+    @app.get(PREFIX + '/resources/<path:filename>')
+    def optional_resource(filename):
+        from listening import CATALOG
+        allowed = {item['path'] for item in CATALOG['voices']['carlfm']['files'].values()} | {item['path'] for item in CATALOG['ambiences'].values()}
+        if filename not in allowed: abort(404)
+        path = ROOT / 'resources' / filename
+        if not path.is_file(): abort(404)
+        return send_file(path, conditional=True)
 
     @app.get(PREFIX + '/web-config.js')
     def web_config():

@@ -8,7 +8,7 @@ port_data, port_bins, port_hidden = collect_all('_sounddevice_data')
 piper_data, piper_bins, piper_hidden = collect_all('piper')
 onnx_data, onnx_bins, onnx_hidden = collect_all('onnxruntime')
 datas = [(str(root / path), destination) for path, destination in [
-    ('web', 'web'), ('catalogo.json', '.'), ('historias.json', '.'), ('modelos.json', '.'),
+    ('listening-assets.json', '.'), ('web', 'web'), ('catalogo.json', '.'), ('historias.json', '.'), ('modelos.json', '.'),
     ('models/davefx', 'models/davefx'),
     ('models/vosk-model-small-es-0.42', 'models/vosk-model-small-es-0.42'),
     ('third_party', 'third_party'), ('LICENSE', '.'), ('README.md', '.'),

@@ -21,6 +21,11 @@
     return {speed:['slow','natural','fast'].includes(source.speed)?source.speed:'natural',pause,
       transition:Math.max(pause+1,seconds(source.transition,2,30,5))};
   }
+  function cleanListening(value){
+    const s=value&&typeof value==='object'?value:{};
+    const volume=(key,fallback)=>Number.isFinite(s[key])?Math.max(0,Math.min(100,Math.round(s[key]))):fallback;
+    return {voice:s.voice==='carlfm'?'carlfm':'davefx',ambience:['rain','drizzle','storm','hail'].includes(s.ambience)?s.ambience:'none',voiceVolume:volume('voiceVolume',100),ambienceVolume:volume('ambienceVolume',45),sleepMinutes:[0,15,30,60,90,120].includes(s.sleepMinutes)?s.sleepMinutes:0};
+  }
   function cleanDailyCount(value){return Number.isInteger(value)?Math.max(1,Math.min(30,value)):5;}
   function cleanDailyPlayback(value){
     const source=value&&typeof value==='object'?value:{};
@@ -56,7 +61,7 @@
     const anchor=source.dailyAnchor;
     const validAnchor=anchor&&Number.isFinite(ordinal(anchor.date))&&Number.isInteger(anchor.offset)&&anchor.offset>=0&&anchor.offset<=1e9;
     const folders=cleanFolders(source.savedFolders);
-    return {savedFolders:folders,phraseFolders:cleanPhraseFolders(source.phraseFolders,folders),audioTextHidden:source.audioTextHidden===true,version: 3, startDate, dailyCount:cleanDailyCount(source.dailyCount),
+    return {listening:cleanListening(source.listening),savedFolders:folders,phraseFolders:cleanPhraseFolders(source.phraseFolders,folders),audioTextHidden:source.audioTextHidden===true,version: 3, startDate, dailyCount:cleanDailyCount(source.dailyCount),
       dailyAnchor:validAnchor?{date:anchor.date,offset:anchor.offset}:{date:startDate,offset:0},
       familySettings:cleanFamilySettings(source.familySettings),dailyPlayback:cleanDailyPlayback(source.dailyPlayback),textSize:source.textSize==='large'?'large':'normal',
       saved: ids(source.saved), learned: ids(source.learned), words: cleanWords(source.words),
@@ -124,7 +129,7 @@
     const current = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, totalPages));
     return {items: entries.slice((current - 1) * size, current * size), page: current, totalPages, total: entries.length};
   }
-  const api = {cleanFolders,cleanPhraseFolders,inFolder,cleanFamilySettings, savedFamily, cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
+  const api = {cleanListening,cleanFolders,cleanPhraseFolders,inFolder,cleanFamilySettings, savedFamily, cleanDailyCount, cleanDailyPlayback, changeDailyCount, cleanWords, normalize, dateKey, ordinal, cleanState, cleanAudioSettings, rotation, daily, filter, paginate, compareWords, shuffle};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Ratito = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

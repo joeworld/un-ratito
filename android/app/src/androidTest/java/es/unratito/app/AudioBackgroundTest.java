@@ -22,6 +22,9 @@ public class AudioBackgroundTest {
         app=(RatitoApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
         JSONObject initial=Json.parse(app.backend().callAttr("handle","{\"type\":\"initialize\"}").toString()).getJSONObject("state");
         initial.put("saved",new JSONArray("[1,2]"));initial.put("dailyPlayback",Json.object("repetitions",2,"loop",true));
+        File rain=new File(app.getFilesDir(),"shadowing/listening/rain/rain.wav");rain.getParentFile().mkdirs();
+        try(InputStream in=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("rain.wav");OutputStream out=new FileOutputStream(rain)){byte[] b=new byte[65536];int n;while((n=in.read(b))>0)out.write(b,0,n);}
+        initial.put("listening",Json.object("voice","davefx","ambience","rain","voiceVolume",65,"ambienceVolume",45,"sleepMinutes",0));
         initial.put("audioSettings",Json.object("speed","natural","pause",2,"transition",3));
         app.backend().callAttr("handle",Json.object("type","state","state",initial).toString());
         ui.open();
@@ -30,6 +33,8 @@ public class AudioBackgroundTest {
         shell("dumpsys deviceidle unforce");shell("dumpsys battery reset");shell("input keyevent 224");shell("wm dismiss-keyguard");
         main(()->{if(app.playback!=null)app.playback.command(Json.object("action","stop"));});
         Thread.sleep(600);ui.close();
+        JSONObject state=Json.parse(app.backend().callAttr("handle","{\"type\":\"initialize\"}").toString()).getJSONObject("state");state.put("listening",new JSONObject());
+        app.backend().callAttr("handle",Json.object("type","state","state",state).toString());
     }
     private void main(Runnable task){InstrumentationRegistry.getInstrumentation().runOnMainSync(task);}
     private String shell(String command)throws Exception{
@@ -71,6 +76,9 @@ public class AudioBackgroundTest {
             assertNotNull("Service survived",app.playback);
             assertFalse("Screen stayed off",power.isInteractive());assertTrue("Device stayed in Doze",power.isDeviceIdleMode());
             assertEquals(current.toString(),"playing",current.optString("status"));
+            java.lang.reflect.Field field=AudioService.class.getDeclaredField("ambience");field.setAccessible(true);
+            android.media.MediaPlayer rain=(android.media.MediaPlayer)field.get(app.playback);
+            assertNotNull("Background survived",rain);assertTrue("Rain keeps playing with screen off",rain.isPlaying());
             assertTrue("Queue advanced while locked: "+current,current.optInt("cycle")>lastCycle);
             lastCycle=current.optInt("cycle");
         }

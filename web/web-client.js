@@ -84,7 +84,7 @@
     }
   }
   async function request(action,values={}){
-    const readable=['list','get','notes-list','note-get','note-draft-get','family-list','audio','preview-audio'].includes(action);
+    const readable=['list','get','notes-list','note-get','note-draft-get','family-list','audio','preview-audio','voice-audio'].includes(action);
     const key=readable?await cacheKey(action,values):null;
     try{
       const result=await api('shadowing',{action,...values});

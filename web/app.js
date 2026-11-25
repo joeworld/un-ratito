@@ -69,7 +69,7 @@
   }
   function applyView(){document.documentElement.dataset.view=state.viewMode;document.documentElement.dataset.textSize=state.textSize;}
   let shadow=null,notes=null,audioContext='daily',savedFolder='all',audioScope={kind:'all'};
-  const loop=new window.RatitoAudio.Player({audio:new Audio(),onChange:updateAudioUI,beforePlay:stopMedia,
+  const loop=new window.RatitoAudio.Player({audio:new Audio(),onChange:updateAudioUI,beforePlay:()=>{stopMedia();window.RatitoListening?.prime();},
     mediaSession:navigator.mediaSession,metadata:window.MediaMetadata,
     onProgress:snapshot=>{if(audioContext==='shadow')shadow?.persistPosition(snapshot);}});
   loop.configure(state.audioSettings);
@@ -82,6 +82,7 @@
     activate:()=>{if(audioContext==='shadow')shadow.persistPosition(loop.snapshot(),true);audioContext='notes';stopMedia();},
     audioSource:(doc,entry,speed)=>shadow.source(doc.id,entry.id,speed,entry.end,doc.revision),
     refreshMini:()=>updateMini(loop.snapshot())});
+  const listening=window.RatitoListening.init({loop,request:studyHelp.request,getState:()=>state,save,announce});
   const vocabulary=new window.RatitoVocabularySection({main,getWords:()=>state.words,setWords:words=>{state.words=core.cleanWords(words);save();},viewControl,announce});
   const learningPanel=document.createElement('div');learningPanel.className='learning-panel';
   const learningHelp=new window.RatitoStudy(studyHelp.request,isNative,learningPanel);let learningOpened=false;
@@ -99,7 +100,7 @@
       refreshSavedAudio();if(view==='saved'||view==='audio'&&audioContext==='saved')render();
     }});
   const savedPhrases=()=>core.savedFamily(data.entries,state.saved,variants);
-  const phraseSource=(entry,speed)=>entry.variant?shadow.source(entry.id,0,speed):entry.audio[speed];
+  const phraseSource=(entry,speed)=>state.listening.voice==='carlfm'?window.RatitoListening.voiceSource(entry,speed):entry.variant?shadow.source(entry.id,0,speed):entry.audio[speed];
   const folders=new window.RatitoFolders.Section({getState:()=>state,getEntries:savedPhrases,announce,onChange:()=>{
     save();refreshSavedAudio();if(view==='saved')renderLibrary();if(detail.open)renderDetail();
   }});
@@ -151,10 +152,11 @@
   function renderAudio(){
     const items=audioItems(),saved=audioContext==='saved';
     if(!items.length){main.innerHTML=`<section class="audio-page ${state.audioTextHidden?'text-hidden':''}"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><div class="empty"><h2>Aún no hay frases guardadas.</h2><p>Guarda alguna frase para escucharla aquí.</p><button class="primary" data-view="saved">Ir a Guardadas</button></div></section>`;return;}
-    main.innerHTML=`<section class="audio-page ${state.audioTextHidden?'text-hidden':''}"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><p class="collection-count">${items.length} ${items.length===1?'frase':'frases'}. ${state.dailyPlayback.repetitions===1?'Una escucha':state.dailyPlayback.repetitions+' escuchas'}. A tu ritmo.</p>${saved?'<button class="text-button audio-source-back" data-view="saved">← Tus frases guardadas</button>':levelControl()}<div class="audio-layout"><div class="listening-room"><div class="audio-kicker"><span id="audio-position"></span><span id="audio-cycle"></span></div><h2 id="audio-phrase" tabindex="-1"></h2><p id="audio-topic" class="audio-topic"></p><div id="audio-repetitions" class="repeat-dots" aria-label="Repeticiones"></div><p id="audio-loop-status" class="loop-status" role="status"></p>${window.RatitoAudio.controls()}<div id="cycle-progress" class="cycle-progress" aria-label="Progreso del ciclo"></div><button class="audio-text-toggle text-button" data-action="toggle-audio-text" aria-pressed="${state.audioTextHidden}">${state.audioTextHidden?'Mostrar texto':'Ocultar texto'}</button><button class="audio-explore text-button" data-action="audio-detail" ${state.audioTextHidden?'hidden':''}>Entender esta frase</button></div><aside class="audio-side"><h2 class="section-label">${escape(audioTitle().toLocaleUpperCase('es'))}</h2><ol class="audio-queue">${(state.audioTextHidden?[]:items).map((entry,index)=>`<li><button class="queue-phrase" data-queue-index="${index}" aria-label="Ir a la frase ${index+1}: ${escape(entry.phrase)}"><span class="queue-number" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span>${escape(entry.phrase)}</span></button></li>`).join('')}</ol><details class="audio-settings"><summary>Ajustar la escucha</summary>${window.RatitoSettings.audioFields(state,'loop')}</details><details class="background-help"><summary>Escuchar en segundo plano</summary><p>${window.RatitoDesktop?.android?'Puedes bloquear la pantalla o usar otras aplicaciones. Controla la escucha desde la notificación de Un ratito.</p><p>Si tu dispositivo detiene el audio, abre los ajustes de la aplicación y permite el uso de batería en segundo plano o selecciona «Sin restricciones».</p><button class="text-button" data-action="battery-settings">Abrir ajustes de Android ↗</button><p class="tiny-note">El nombre de esta opción puede variar según el dispositivo.':'Puedes cambiar de ventana o minimizar Un ratito. Mantén la aplicación abierta y el ordenador despierto. En el móvil, la reproducción con la pantalla bloqueada depende del navegador y del ahorro de batería.'}</p></details></aside></div></section>`;
+    main.innerHTML=`<section class="audio-page ${state.audioTextHidden?'text-hidden':''}"><div class="page-header"><h1>Solo audio.</h1>${viewControl()}</div><p class="collection-count">${items.length} ${items.length===1?'frase':'frases'}. ${state.dailyPlayback.repetitions===1?'Una escucha':state.dailyPlayback.repetitions+' escuchas'}. A tu ritmo.</p>${saved?'<button class="text-button audio-source-back" data-view="saved">← Tus frases guardadas</button>':levelControl()}<div class="audio-layout"><div class="listening-room"><div class="audio-kicker"><span id="audio-position"></span><span id="audio-cycle"></span></div><h2 id="audio-phrase" tabindex="-1"></h2><p id="audio-topic" class="audio-topic"></p><div id="audio-repetitions" class="repeat-dots" aria-label="Repeticiones"></div><p id="audio-loop-status" class="loop-status" role="status"></p>${window.RatitoAudio.controls()}<div id="cycle-progress" class="cycle-progress" aria-label="Progreso del ciclo"></div><button class="audio-text-toggle text-button" data-action="toggle-audio-text" aria-pressed="${state.audioTextHidden}">${state.audioTextHidden?'Mostrar texto':'Ocultar texto'}</button><button class="audio-explore text-button" data-action="audio-detail" ${state.audioTextHidden?'hidden':''}>Entender esta frase</button></div><aside class="audio-side"><h2 class="section-label">${escape(audioTitle().toLocaleUpperCase('es'))}</h2><ol class="audio-queue">${(state.audioTextHidden?[]:items).map((entry,index)=>`<li><button class="queue-phrase" data-queue-index="${index}" aria-label="Ir a la frase ${index+1}: ${escape(entry.phrase)}"><span class="queue-number" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span>${escape(entry.phrase)}</span></button></li>`).join('')}</ol><details class="audio-settings"><summary>Ajustar la escucha</summary>${window.RatitoSettings.audioFields(state,'loop')}</details><button class="settings-link" data-view="settings">Voz y sonidos de fondo <span aria-hidden="true">↗</span></button><details class="background-help"><summary>Escuchar en segundo plano</summary><p>${window.RatitoDesktop?.android?'Puedes bloquear la pantalla o usar otras aplicaciones. Controla la escucha desde la notificación de Un ratito.</p><p>Si tu dispositivo detiene el audio, abre los ajustes de la aplicación y permite el uso de batería en segundo plano o selecciona «Sin restricciones».</p><button class="text-button" data-action="battery-settings">Abrir ajustes de Android ↗</button><p class="tiny-note">El nombre de esta opción puede variar según el dispositivo.':'Puedes cambiar de ventana o minimizar Un ratito. Mantén la aplicación abierta y el ordenador despierto. En el móvil, la reproducción con la pantalla bloqueada depende del navegador y del ahorro de batería.'}</p></details></aside></div></section>`;
     updateAudioUI(loop.snapshot());
   }
   function updateAudioUI(snapshot){
+    window.RatitoListening?.update(snapshot);
     if(window.RatitoDesktop?.android&&snapshot.status!=='idle'&&snapshot.context){audioContext=snapshot.context;if(audioContext==='saved'&&loop.program.savedScope)audioScope=loop.program.savedScope;}
     if(audioContext==='shadow'){shadow?.update(snapshot);updateMini(snapshot);return;}
     if(audioContext==='notes'){notes?.update(snapshot);updateMini(snapshot);return;}
@@ -270,7 +272,7 @@
     document.querySelectorAll('[data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
     $('#saved-count').textContent=savedPhrases().length||'';main.scrollTop=scroll;updateAudioUI(loop.snapshot());
   }
-  function changeView(next){notes.leave();if(next==='settings'&&view!=='settings')settingsReturn=view;if(shadow.screen==='editor')shadow.captureEdit();if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();main.scrollTop=0;}
+  function changeView(next){notes.leave();if(next==='settings'&&view!=='settings')settingsReturn=view;if(shadow.screen==='editor')shadow.captureEdit();if(next==='audio')return openAudio();stopMedia();view=next;page=1;query='';category='';render();if(next==='settings')window.RatitoListening.refresh();main.scrollTop=0;}
   function detailPanel(entry){
     if(detailTab==='understand')return `<p class="meaning">${escape(entry.meaning)}</p><button class="english-reveal" id="reveal-english" aria-expanded="${englishRevealed}" aria-controls="phrase-english">${englishRevealed?'Ocultar significado en inglés':'Ver significado en inglés'} <span aria-hidden="true">${englishRevealed?'−':'+'}</span></button><div id="phrase-english" class="english-translation" ${englishRevealed?'':'hidden'}><span class="section-label">SIGNIFICADO EN INGLÉS</span><p lang="en">${escape(entry.english)}</p></div><button class="text-button study-launch" data-study-context="${escape(entry.phrase)}">Tengo una duda sobre esta frase ↗</button><section class="usage-section"><h3>Cuándo y cómo usarla</h3><p>${escape(entry.usage)}</p></section><section class="conversation" aria-label="Ejemplo de conversación"><h3>En una conversación</h3>${entry.dialogue.map(line=>`<p>${escape(line)}</p>`).join('')}</section>`;
     if(detailTab==='use')return `<section class="usage-section"><span class="section-label">EN QUÉ FIJARTE</span><h3 class="focus-title">${escape(entry.focus)}</h3><p>${escape(entry.nuance||entry.usage)}</p></section>${entry.alternative?`<section class="alternative"><h3>Otra forma de decirlo</h3><p class="alternative-phrase">${escape(entry.alternative)}</p><p class="tiny-note">Elige la versión que encaje con la confianza y la situación.</p></section>`:''}<section class="transfer-exercise"><h3>Llévala a tu vida</h3><p>Piensa en una situación parecida de tu casa, tu trabajo o tus amigos. Di la frase adaptándola a esa situación.</p><button class="secondary full-width" data-detail-tab="pronounce">Ensayarla en voz alta →</button></section>`;
@@ -322,7 +324,7 @@
       if(typeof source!=='string')window.RatitoWeb?.primeAudio(audio);
       const url=typeof source==='string'?source:await source;
       if(token!==playSerial)return;
-      audio.loop=false;audio.src=url;audio.currentTime=0;await audio.play();if(token===playSerial)audioStatus('');
+      audio.loop=false;audio.src=url;listening.gain(audio,state.listening.voiceVolume/100,'single');audio.currentTime=0;await audio.play();if(token===playSerial)audioStatus('');
     }catch(error){if(token===playSerial)audioStatus(entry.variant&&error.code?error.message:'No se ha podido reproducir el audio. Vuelve a intentarlo.');}
   }
   audio.addEventListener('ended',()=>{playingId=null;audioStatus('');});
@@ -344,6 +346,7 @@
     }
   }
   window.onNativeMessage=message=>{
+    if(message.type==='listening-finished'){announce('Ha terminado el tiempo de escucha.');return;}
     if(message.type==='shadowing')return window.RatitoShadowing.receive(message);
     if(message.type!=='recording'||message.request!==recordRequest||!detail.open||message.id!==activeEntry()?.id)return;
     const status=$('#record-status');if(!status)return;
@@ -511,8 +514,9 @@
   if(window.NATIVE_WARNING||initialWarning){$('#initial-warning').textContent=window.NATIVE_WARNING||initialWarning;$('#initial-warning').hidden=false;}
   if(window.RatitoWeb){
     window.RatitoWeb.onState=value=>{
-      const previousSaved=JSON.stringify([state.saved,state.savedFolders,state.phraseFolders]),previousHidden=state.audioTextHidden;
+      const previousSaved=JSON.stringify([state.saved,state.savedFolders,state.phraseFolders]),previousHidden=state.audioTextHidden,previousListening=JSON.stringify(state.listening);
       state=core.cleanState(value);applyView();
+      if(previousListening!==JSON.stringify(state.listening))listening.apply();
       if(previousSaved!==JSON.stringify([state.saved,state.savedFolders,state.phraseFolders]))refreshSavedAudio();
       $('#saved-count').textContent=savedPhrases().length||'';
       if(view==='audio'&&previousHidden!==state.audioTextHidden)renderAudio();
